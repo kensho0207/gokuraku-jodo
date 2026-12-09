@@ -41,13 +41,13 @@
     "purchaseUrl": null,
     "front": "assets/oiran-front.png",
     "frontHook": [
-      0.522,
-      0.0304
+      0.5231,
+      0.0293
     ],
     "back": "assets/oiran-back.png",
     "backHook": [
-      0.4837,
-      0.0304
+      0.4849,
+      0.0293
     ]
   },
   {
