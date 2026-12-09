@@ -4,70 +4,117 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>極楽浄土 GOKURAKU JODO — RACK</title>
-<meta name="claude:search" content="ハンガーラック型のアパレルストア試作。白い背景に一本のレールが通り、ハンガーに掛かった服を横に送って選ぶと、同じ服が拡大して商品詳細に移る。詳細では表裏の切替、色・型の切替、サイズ選択、黒い購入ボタンを表示する。">
+<meta name="claude:search" content="ハンガーラック型のアパレルストア試作。白い背景のレールに服が横向きに並んで左右に循環し、タップした一着だけがこちらを向いて商品名と価格、着用イメージが下に出る。詳細でサイズを選んでカートに入れると、墨黒の画面で着用写真と明細が並ぶカートが開く。">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="site-header">
-  <a class="logo" href="#" aria-label="極楽浄土 トップ（ラック）">
+  <a class="logo" href="#" id="logo" aria-label="極楽浄土 トップ（ラック）">
     <span class="logo-ja">極楽浄土</span>
     <span class="logo-en">GOKURAKU JODO</span>
   </a>
-  <span class="header-meta" id="count"></span>
+  <button class="bag-btn" id="bagBtn" type="button">BAG <span id="bagCount">0</span></button>
 </header>
 
-<main>
-  <!-- ラック一覧 -->
-  <section class="rack" id="rack" aria-label="ラック一覧（横にスクロール）">
-    <div class="rack-scroller" id="scroller">
-      <div class="rack-track" id="track">
-        <div class="rail" id="rail" aria-hidden="true"></div>
-      </div>
-    </div>
-    <p class="rack-caption" id="caption" aria-live="polite"></p>
+<main id="home">
+  <!-- ラック -->
+  <section class="rack" id="rack" aria-label="ラック。左右にスワイプして服を送り、タップで選ぶ。矢印キーでも選べます" tabindex="0">
+    <div class="rail" id="rail" aria-hidden="true"></div>
+    <div class="rack-pool" id="pool" aria-hidden="true"></div>
   </section>
 
-  <!-- 商品詳細 -->
-  <section class="detail" id="detail" hidden aria-labelledby="d-name">
-    <div class="d-figure" id="dFigure">
-      <div class="d-stage" id="dStage">
-        <img id="dImgA" alt="" draggable="false">
-        <img id="dImgB" alt="" draggable="false">
+  <!-- ラック直下：選んだ服 -->
+  <section class="pick" id="pick" aria-live="polite">
+    <p class="pick-hint" id="pickHint">服をタップして選んでください</p>
+    <div class="pick-body" id="pickBody" hidden>
+      <div class="pick-text">
+        <h2 class="pick-name" id="pickName"></h2>
+        <p class="pick-meta" id="pickMeta"></p>
       </div>
-    </div>
-    <div class="d-info" id="dInfo">
-      <button class="d-back" id="dBack" type="button">← ラックへ戻る</button>
-      <p class="d-brand">GOKURAKU JODO</p>
-      <h1 class="d-name" id="d-name" tabindex="-1"></h1>
-      <p class="d-price" id="dPrice"></p>
-
-      <div class="d-group">
-        <p class="d-label">表示</p>
-        <div class="d-faces" id="dFaces" role="group" aria-label="表と裏"></div>
-      </div>
-
-      <div class="d-group" id="dColorGroup" hidden>
-        <p class="d-label">カラー</p>
-        <div class="d-opts" id="dColor" role="group" aria-label="カラー"></div>
-      </div>
-      <div class="d-group" id="dStyleGroup" hidden>
-        <p class="d-label">タイプ</p>
-        <div class="d-opts" id="dStyle" role="group" aria-label="タイプ"></div>
-      </div>
-
-      <div class="d-group">
-        <p class="d-label">サイズ <span class="d-note" id="dSizeNote"></span></p>
-        <div class="d-opts" id="dSize" role="group" aria-label="サイズ"></div>
-      </div>
-
-      <div class="d-buy-wrap">
-        <a class="d-buy" id="dBuy" role="button" aria-disabled="true">購入準備中</a>
-      </div>
-      <p class="d-small" id="dSmall"></p>
+      <p class="pick-price" id="pickPrice"></p>
+      <button class="pick-go" id="pickGo" type="button">商品を見る</button>
     </div>
   </section>
+
+  <!-- 下にスクロール：着用写真 -->
+  <section class="wear" id="wear" hidden>
+    <figure class="wear-fig">
+      <div class="wear-frame" id="wearFrame">
+        <img id="wearImg" alt="">
+        <span class="wear-tag" id="wearTag"></span>
+      </div>
+      <figcaption class="wear-cap" id="wearCap"></figcaption>
+    </figure>
+  </section>
+
+  <!-- 一覧（支援技術用） -->
+  <nav class="sr-only" aria-label="商品一覧">
+    <ul id="srList"></ul>
+  </nav>
 </main>
+
+<!-- 商品詳細 -->
+<section class="detail" id="detail" hidden aria-labelledby="d-name" role="dialog" aria-modal="true">
+  <div class="d-figure" id="dFigure">
+    <div class="d-stage" id="dStage">
+      <img id="dImgA" alt="" draggable="false">
+      <img id="dImgB" alt="" draggable="false">
+    </div>
+  </div>
+  <div class="d-info" id="dInfo">
+    <button class="d-back" id="dBack" type="button">← ラックへ戻る</button>
+    <p class="d-brand">GOKURAKU JODO</p>
+    <h1 class="d-name" id="d-name" tabindex="-1"></h1>
+    <p class="d-price" id="dPrice"></p>
+    <div class="d-group">
+      <p class="d-label">表示</p>
+      <div class="d-faces" id="dFaces" role="group" aria-label="表と裏"></div>
+    </div>
+    <div class="d-group" id="dColorGroup" hidden>
+      <p class="d-label">カラー</p>
+      <div class="d-opts" id="dColor" role="group" aria-label="カラー"></div>
+    </div>
+    <div class="d-group" id="dStyleGroup" hidden>
+      <p class="d-label">タイプ</p>
+      <div class="d-opts" id="dStyle" role="group" aria-label="タイプ"></div>
+    </div>
+    <div class="d-group">
+      <p class="d-label">サイズ <span class="d-note" id="dSizeNote"></span></p>
+      <div class="d-opts" id="dSize" role="group" aria-label="サイズ"></div>
+      <p class="d-err" id="dErr" role="alert"></p>
+    </div>
+    <div class="d-buy-wrap">
+      <button class="d-buy" id="dAdd" type="button">カートに入れる</button>
+    </div>
+    <p class="d-small" id="dSmall"></p>
+  </div>
+</section>
+
+<!-- カート -->
+<section class="bag" id="bag" hidden role="dialog" aria-modal="true" aria-labelledby="bagTitle">
+  <div class="bag-photo" id="bagPhoto">
+    <img id="bpA" alt="">
+    <img id="bpB" alt="" class="off">
+    <span class="bag-tag" id="bagTag"></span>
+  </div>
+  <div class="bag-side">
+    <div class="bag-head">
+      <h2 class="bag-title" id="bagTitle" tabindex="-1">BAG <span id="bagTitleCount"></span></h2>
+      <button class="bag-back" id="bagBack" type="button">← ラックへ戻る</button>
+    </div>
+    <ul class="bag-lines" id="bagLines"></ul>
+    <div class="bag-empty" id="bagEmpty" hidden>
+      <p>カートは空です。</p>
+      <button class="bag-empty-btn" id="bagEmptyBack" type="button">ラックへ戻る</button>
+    </div>
+    <div class="bag-foot" id="bagFoot">
+      <div class="bag-sum"><span>小計</span><strong id="bagSubtotal">¥0</strong></div>
+      <p class="bag-note" id="bagNote"></p>
+      <a class="bag-checkout" id="bagCheckout" role="button" aria-disabled="true">購入手続きへ</a>
+    </div>
+  </div>
+</section>
 
 <div class="fly-layer" id="flyLayer" aria-hidden="true"></div>
 <script src="app.js"></script>
