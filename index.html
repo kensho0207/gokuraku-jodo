@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>極楽浄土 GOKURAKU JODO — RACK</title>
+<meta name="claude:search" content="ハンガーラック型のアパレルストア試作。白い背景に一本のレールが通り、ハンガーに掛かった服を横に送って選ぶと、同じ服が拡大して商品詳細に移る。詳細では表裏の切替、色・型の切替、サイズ選択、黒い購入ボタンを表示する。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="#" aria-label="極楽浄土 トップ（ラック）">
+    <span class="logo-ja">極楽浄土</span>
+    <span class="logo-en">GOKURAKU JODO</span>
+  </a>
+  <span class="header-meta" id="count"></span>
+</header>
+
+<main>
+  <!-- ラック一覧 -->
+  <section class="rack" id="rack" aria-label="ラック一覧（横にスクロール）">
+    <div class="rack-scroller" id="scroller">
+      <div class="rack-track" id="track">
+        <div class="rail" id="rail" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="rack-caption" id="caption" aria-live="polite"></p>
+  </section>
+
+  <!-- 商品詳細 -->
+  <section class="detail" id="detail" hidden aria-labelledby="d-name">
+    <div class="d-figure" id="dFigure">
+      <div class="d-stage" id="dStage">
+        <img id="dImgA" alt="" draggable="false">
+        <img id="dImgB" alt="" draggable="false">
+      </div>
+    </div>
+    <div class="d-info" id="dInfo">
+      <button class="d-back" id="dBack" type="button">← ラックへ戻る</button>
+      <p class="d-brand">GOKURAKU JODO</p>
+      <h1 class="d-name" id="d-name" tabindex="-1"></h1>
+      <p class="d-price" id="dPrice"></p>
+
+      <div class="d-group">
+        <p class="d-label">表示</p>
+        <div class="d-faces" id="dFaces" role="group" aria-label="表と裏"></div>
+      </div>
+
+      <div class="d-group" id="dColorGroup" hidden>
+        <p class="d-label">カラー</p>
+        <div class="d-opts" id="dColor" role="group" aria-label="カラー"></div>
+      </div>
+      <div class="d-group" id="dStyleGroup" hidden>
+        <p class="d-label">タイプ</p>
+        <div class="d-opts" id="dStyle" role="group" aria-label="タイプ"></div>
+      </div>
+
+      <div class="d-group">
+        <p class="d-label">サイズ <span class="d-note" id="dSizeNote"></span></p>
+        <div class="d-opts" id="dSize" role="group" aria-label="サイズ"></div>
+      </div>
+
+      <div class="d-buy-wrap">
+        <a class="d-buy" id="dBuy" role="button" aria-disabled="true">購入準備中</a>
+      </div>
+      <p class="d-small" id="dSmall"></p>
+    </div>
+  </section>
+</main>
+
+<div class="fly-layer" id="flyLayer" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body>
+</html>

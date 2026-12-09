@@ -1,0 +1,196 @@
+/* ===== 極楽浄土 RACK — 見た目の調整値はここに集約 ===== */
+:root {
+  --bg: #ffffff;
+  --ink: #111111;
+  --muted: #8a8a8a;
+  --line: #e6e6e6;
+  --rail: #b9bbbe;          /* レール本体 */
+  --rail-hi: #e9eaec;       /* レール上面のハイライト */
+  --ease: cubic-bezier(.22,.61,.2,1);
+  --dur: 640ms;             /* 一覧⇄詳細 の移動時間（推定値） */
+  --header-h: 64px;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; }
+img { -webkit-user-drag: none; user-select: none; }
+
+/* ---------- header ---------- */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px; z-index: 20; pointer-events: none;
+}
+.site-header > * { pointer-events: auto; }
+.logo { display: flex; align-items: baseline; gap: 10px; color: var(--ink); text-decoration: none; }
+.logo-ja { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 600; font-size: 18px; letter-spacing: .12em; }
+.logo-en { font-size: 10px; letter-spacing: .22em; color: var(--muted); }
+.header-meta { font-size: 11px; letter-spacing: .18em; color: var(--muted); }
+
+/* ---------- rack ---------- */
+.rack { position: fixed; inset: 0; }
+.rack-scroller {
+  position: absolute; inset: 0;
+  overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  cursor: grab;
+}
+.rack-scroller.dragging { cursor: grabbing; }
+.rack-scroller::-webkit-scrollbar { display: none; }
+.rack-track { position: relative; height: 100%; }
+.rail {
+  position: absolute; left: 0; right: 0;
+  top: var(--railY); height: var(--railH); margin-top: calc(var(--railH) / -2);
+  border-radius: 999px;
+  background: linear-gradient(to bottom, var(--rail-hi) 0%, var(--rail) 45%, #9c9ea2 100%);
+  box-shadow: 0 1px 2px rgba(0,0,0,.10);
+}
+.garment {
+  position: absolute; top: 0; left: 0;
+  width: var(--S); height: var(--S);
+  padding: 0; border: 0; background: none; cursor: pointer;
+  /* 画像の透明部分ではなく服の範囲だけでクリック判定したいので pointer-events は img 側で制御 */
+  pointer-events: none;
+  outline: none;
+}
+.garment img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; display: block;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.07));
+  pointer-events: none;
+}
+.garment .hit { position: absolute; pointer-events: auto; }
+.garment:focus-visible .hit { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+.garment.is-hidden { visibility: hidden; }
+
+.rack-caption {
+  position: absolute; left: 0; right: 0; bottom: 28px; margin: 0;
+  text-align: center; font-size: 12px; letter-spacing: .16em; color: var(--ink);
+  min-height: 1.4em; pointer-events: none;
+  transition: opacity 200ms;
+}
+.rack.leaving .rack-track > :not(.is-flying-src),
+.rack.leaving .rack-caption { transition: opacity calc(var(--dur) * .45) linear; opacity: 0; }
+.rack.entering .rack-track > *,
+.rack.entering .rack-caption { opacity: 0; }
+.rack.entering.go .rack-track > *,
+.rack.entering.go .rack-caption { transition: opacity calc(var(--dur) * .5) linear calc(var(--dur) * .45); opacity: 1; }
+
+/* ---------- detail ---------- */
+.detail {
+  position: fixed; inset: 0;
+  display: grid; grid-template-columns: 58fr 42fr;
+  background: var(--bg);
+}
+.detail[hidden] { display: none; }
+.d-figure { position: relative; height: 100%; }
+.d-stage { position: absolute; }
+.d-stage img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,.08));
+  transition: opacity 260ms linear;
+}
+.d-stage img.off { opacity: 0; }
+.detail.flying .d-stage { visibility: hidden; }
+
+.d-info {
+  align-self: center;
+  width: min(380px, 100%);
+  padding: 0 0 0 8px;
+}
+.detail .d-info > * { transition: opacity 280ms linear, transform 280ms var(--ease); }
+.detail.info-hidden .d-info > * { opacity: 0; transform: translateY(6px); }
+.detail.info-hidden .d-info > *:nth-child(n) { transition-delay: 0ms; }
+
+.d-back {
+  background: none; border: 0; padding: 0; margin: 0 0 40px;
+  font-size: 12px; letter-spacing: .12em; color: var(--muted); cursor: pointer;
+}
+.d-back:hover, .d-back:focus-visible { color: var(--ink); }
+.d-brand { margin: 0 0 8px; font-size: 10px; letter-spacing: .24em; color: var(--muted); }
+.d-name { margin: 0 0 10px; font-size: 22px; font-weight: 600; letter-spacing: .06em; line-height: 1.45; outline: none; }
+.d-price { margin: 0 0 32px; font-size: 15px; letter-spacing: .06em; }
+.d-price .tbd { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.d-group { margin: 0 0 22px; }
+.d-label { margin: 0 0 10px; font-size: 11px; letter-spacing: .16em; color: var(--muted); }
+.d-note { letter-spacing: .04em; }
+
+.d-faces { display: flex; gap: 10px; }
+.d-face {
+  width: 76px; height: 76px; padding: 4px; border: 1px solid var(--line); border-radius: 2px;
+  background: #fff; cursor: pointer; position: relative;
+}
+.d-face img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.d-face span { position: absolute; left: 0; right: 0; bottom: -18px; font-size: 10px; letter-spacing: .14em; color: var(--muted); }
+.d-face[aria-pressed="true"] { border-color: var(--ink); }
+.d-face[aria-pressed="true"] span { color: var(--ink); }
+.d-faces + * { margin-top: 0; }
+.d-group:has(.d-faces) { margin-bottom: 36px; }
+
+.d-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.d-opt {
+  min-width: 52px; height: 38px; padding: 0 14px;
+  border: 1px solid var(--line); background: #fff; border-radius: 2px;
+  font-size: 12px; letter-spacing: .08em; cursor: pointer;
+}
+.d-opt[aria-pressed="true"] { border-color: var(--ink); }
+.d-opt:focus-visible, .d-face:focus-visible, .d-buy:focus-visible, .d-back:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.d-buy-wrap { margin-top: 30px; }
+.d-buy {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 54px; background: #111; color: #fff; text-decoration: none;
+  font-size: 13px; font-weight: 600; letter-spacing: .2em; border-radius: 2px; cursor: pointer;
+}
+.d-buy[aria-disabled="true"] { cursor: not-allowed; background: #111; color: rgba(255,255,255,.62); }
+.d-small { margin: 14px 0 0; font-size: 11px; line-height: 1.7; color: var(--muted); letter-spacing: .04em; }
+
+/* ---------- flying clone ---------- */
+.fly-layer { position: fixed; inset: 0; pointer-events: none; z-index: 30; }
+.fly {
+  position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform;
+}
+.fly img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.07));
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 760px) {
+  :root { --header-h: 54px; }
+  .site-header { padding: 0 18px; }
+  .logo-ja { font-size: 16px; }
+  .rack-caption { bottom: calc(22px + env(safe-area-inset-bottom)); }
+  .detail {
+    display: block; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    top: var(--header-h);
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  .d-figure { height: auto; }
+  .d-info { width: auto; padding: 4px 20px 0; }
+  .d-back {
+    position: fixed; top: 0; right: 0; height: 54px; padding: 0 18px; margin: 0; z-index: 25;
+  }
+  .in-detail .header-meta { visibility: hidden; }
+  .d-name { font-size: 19px; }
+  .d-price { margin-bottom: 24px; }
+  .d-buy-wrap {
+    position: fixed; left: 0; right: 0; bottom: 0; margin: 0; z-index: 25;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, #fff 70%, rgba(255,255,255,0));
+  }
+  .detail.info-hidden .d-buy-wrap { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 1ms; }
+  .detail .d-info > *, .d-stage img { transition-duration: 1ms !important; transform: none !important; }
+}
