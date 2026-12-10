@@ -1,0 +1,754 @@
+/* 極楽浄土 / GOKURAKU JODO — ストア本体（ラック・着画・詳細・バッグ・テスト決済・投票） */
+'use strict';
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const T = (k) => I18N.t(k);
+  const yen = (n) => I18N.yen(n);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const mod = (a, n) => ((a % n) + n) % n;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const ss = {
+    get(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  };
+  const { Cart, Market, Server } = Commerce;
+  let P = [], N = 0, byId = {};
+  const view = { name: 'home', id: null, pushed: false };
+
+  /* ================= ラック ================= */
+  const rack = {
+    el: $('rack'), cv: $('rackCanvas'), pos: 0, sel: null, open: false, v: 0, raf: 0,
+    slots: new Map(),          // k -> { yaw, off, tween }
+    geo: null, three: false,
+  };
+  const SIDE = 70 * Math.PI / 180;
+  const TURN_MS = 480;
+
+  function layout() {
+    const W = innerWidth, H = innerHeight, mobile = W <= 760;
+    const hdr = mobile ? 54 : 60;
+    const S = Math.round(mobile ? Math.min(W * 0.80, H * 0.45) : Math.min(H * 0.60, W * 0.34));
+    const railY = Math.round(hdr + (mobile ? 14 : 22));
+    const rackH = Math.round(railY + S * 0.99 + (mobile ? 26 : 30));
+    rack.geo = { W, H, mobile, S, railY, rackH, pitch: S * (mobile ? 0.25 : 0.235), open: S * (mobile ? 0.33 : 0.30) };
+    document.documentElement.style.setProperty('--rackH', rackH + 'px');
+    if (rack.three) Rack3D.resize(W, rackH, { S, railY });
+  }
+  const slotX = (k) => rack.geo.W / 2 + k * rack.geo.pitch - rack.pos;
+  function targetOf(k) {
+    const p = P[mod(k, N)];
+    const isSel = rack.open && rack.sel === k;
+    return {
+      yaw: isSel ? (p.rackView === 'back' ? Math.PI : 0) : SIDE,
+      off: rack.open && rack.sel !== null && k !== rack.sel ? Math.sign(k - rack.sel) * rack.geo.open : 0,
+    };
+  }
+  const ease = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function slotState(k, now) {
+    let s = rack.slots.get(k);
+    const tg = targetOf(k);
+    if (!s) { s = { yaw: tg.yaw, off: tg.off, from: null }; rack.slots.set(k, s); return s; }
+    if (s.to && (s.to.yaw !== tg.yaw || s.to.off !== tg.off)) { s.from = { yaw: s.yaw, off: s.off }; s.to = tg; s.t0 = now; }
+    else if (!s.to && (s.yaw !== tg.yaw || s.off !== tg.off)) { s.from = { yaw: s.yaw, off: s.off }; s.to = tg; s.t0 = now; }
+    if (s.to) {
+      const t = reduce.matches ? 1 : Math.min(1, (now - s.t0) / TURN_MS), e = ease(t);
+      s.yaw = s.from.yaw + (s.to.yaw - s.from.yaw) * e; s.off = s.from.off + (s.to.off - s.from.off) * e;
+      if (t >= 1) { s.yaw = s.to.yaw; s.off = s.to.off; s.to = null; }
+    }
+    return s;
+  }
+  function visibleRange() {
+    const g = rack.geo;
+    const k0 = Math.floor((rack.pos - g.W / 2 - g.S - g.open) / g.pitch);
+    const k1 = Math.ceil((rack.pos + g.W / 2 + g.S + g.open) / g.pitch);
+    return [k0, k1];
+  }
+  let animating = false;
+  function render() {
+    if (!rack.three || view.name !== 'home') return false;
+    const now = performance.now();
+    const [k0, k1] = visibleRange();
+    const inst = []; let busy = false;
+    for (let k = k0; k <= k1; k++) {
+      const s = slotState(k, now); if (s.to) busy = true;
+      inst.push({ id: P[mod(k, N)].id, x: slotX(k) + s.off, yaw: s.yaw, sel: rack.open && k === rack.sel, k });
+    }
+    for (const k of rack.slots.keys()) if (k < k0 - 4 || k > k1 + 4) rack.slots.delete(k);
+    // 選択中は最後に描く必要はない（深度テストで正しく重なる）
+    Rack3D.draw(inst);
+    return busy;
+  }
+  function kick() {
+    if (animating) return;
+    animating = true;
+    let last = performance.now();
+    const loop = (now) => {
+      const dt = Math.min(50, (now || performance.now()) - last); last = now || performance.now();
+      const inertia = Math.abs(rack.v) > 0.01 && view.name === 'home';
+      if (inertia) { rack.pos += rack.v * dt; rack.v *= Math.pow(0.94, dt / 16); } else rack.v = 0;
+      const busy = render();
+      if (busy || inertia) requestAnimationFrame(loop);
+      else { animating = false; saveRack(); }
+    };
+    requestAnimationFrame(loop);
+  }
+  function saveRack() { ss.set('grjd.rack.v5', { pos: Math.round(rack.pos * 10) / 10, sel: rack.sel, open: rack.open, y: Math.round(scrollY) }); }
+
+  function select(k, fromKey) {
+    rack.sel = k; rack.open = true;
+    // 正面を向いた服が画面端で切れるなら、その分だけ寄せる（自動送りはしない）
+    const half = rack.geo.S * 0.46, x = slotX(k);
+    if (x < half) animatePos(rack.pos - (half - x));
+    else if (x > rack.geo.W - half) animatePos(rack.pos + (x - (rack.geo.W - half)));
+    kick(); syncPick(); saveRack();
+    if (!rack.three) mark2d();
+  }
+  function closeSel() { if (!rack.open) return; rack.open = false; kick(); }
+  function animatePos(to) {
+    const from = rack.pos, t0 = performance.now(), dur = reduce.matches ? 1 : 420;
+    rack.v = 0;
+    const step = (now) => { const t = Math.min(1, (now - t0) / dur); rack.pos = from + (to - from) * ease(t); render(); if (t < 1) requestAnimationFrame(step); else saveRack(); };
+    requestAnimationFrame(step);
+  }
+  function nearestSlotOf(id) {
+    const i = byId[id].index;
+    const base = rack.sel !== null ? rack.sel : Math.round(rack.pos / rack.geo.pitch);
+    const d = mod(i - base, N);
+    return d <= N / 2 ? base + d : base + d - N;
+  }
+
+  function bindRack() {
+    const el = rack.el;
+    let g = null;
+    el.addEventListener('pointerdown', (e) => {
+      if (view.name !== 'home' || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      rack.v = 0;
+      g = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, pos: rack.pos, axis: null, s: [[e.timeStamp, e.clientX]] };
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!g || e.pointerId !== g.id) return;
+      const dx = e.clientX - g.x, dy = e.clientY - g.y;
+      if (!g.axis && (Math.abs(dx) > 7 || Math.abs(dy) > 7)) {
+        g.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        if (g.axis === 'x') { try { el.setPointerCapture(e.pointerId); } catch (_) {} el.classList.add('dragging'); closeSel(); }
+      }
+      if (g.axis === 'x') {
+        e.preventDefault();
+        rack.pos = g.pos - dx;
+        g.s.push([e.timeStamp, e.clientX]); if (g.s.length > 8) g.s.shift();
+        if (!rack.drawQ) { rack.drawQ = true; requestAnimationFrame(() => { rack.drawQ = false; render(); }); }   // 1フレーム1回だけ描く
+      }
+    });
+    const end = (e, cancel) => {
+      if (!g || e.pointerId !== g.id) return;
+      const gg = g; g = null; el.classList.remove('dragging');
+      if (gg.axis === 'x') {
+        // 指を離す直前 100ms の速度（イベント時刻で計算）
+        const b = gg.s[gg.s.length - 1];
+        let a = gg.s[0];
+        for (let i = gg.s.length - 2; i >= 0; i--) { a = gg.s[i]; if (b[0] - a[0] >= 16) break; }
+        const span = b[0] - a[0];
+        rack.v = (e.timeStamp - b[0] > 120 || span > 250 || span <= 0) ? 0 : -(b[1] - a[1]) / span;
+        rack.v = Math.max(-4, Math.min(4, rack.v));
+        if (reduce.matches) rack.v = 0;
+        kick();
+      } else if (!gg.axis && !cancel && e.timeStamp - gg.t < 600) tap(e.clientX, e.clientY);   // 指離しで商品は開かない
+    };
+    el.addEventListener('pointerup', (e) => end(e, false));
+    el.addEventListener('pointercancel', (e) => end(e, true));
+    el.addEventListener('wheel', (e) => {
+      if (view.name !== 'home') return;
+      const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!dx) return;
+      e.preventDefault(); closeSel(); rack.pos += dx; render(); clearTimeout(rack.wt); rack.wt = setTimeout(saveRack, 200);
+    }, { passive: false });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const base = rack.sel === null ? Math.round(rack.pos / rack.geo.pitch) - (e.key === 'ArrowRight' ? 1 : -1) : rack.sel;
+        select(base + (e.key === 'ArrowRight' ? 1 : -1), true);
+      } else if (e.key === 'Enter' && rack.sel !== null) { e.preventDefault(); openDetail(P[mod(rack.sel, N)].id); }
+    });
+  }
+  $('pickGo').addEventListener('click', () => { if (rack.sel !== null) openDetail(P[mod(rack.sel, N)].id); });
+  function tap(cx, cy) {
+    const r = rack.el.getBoundingClientRect(), y = cy - r.top, g = rack.geo;
+    if (y < g.railY - 10 || y > g.railY + g.S) return;
+    if (rack.open && rack.sel !== null && Math.abs(cx - slotX(rack.sel)) < g.S * 0.34) return;   // 選択中の服：自動で詳細へは飛ばない
+    const approx = Math.round((cx - g.W / 2 + rack.pos) / g.pitch);
+    let best = null, bd = Infinity;
+    for (let k = approx - 5; k <= approx + 5; k++) {
+      const s = rack.slots.get(k); const x = slotX(k) + (s ? s.off : targetOf(k).off);
+      const d = Math.abs(x - cx); if (d < bd) { bd = d; best = k; }
+    }
+    if (best !== null && bd < g.pitch * 1.1) select(best);
+  }
+
+  /* 3Dが使えない端末：陰影つき商品画像の横一覧（同じ選択操作） */
+  function build2d() {
+    rack.el.classList.add('no3d');
+    const strip = document.createElement('div'); strip.className = 'rack-2d';
+    P.forEach((p, i) => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.innerHTML = `<img src="${esc(Catalog.tex(p.id, p.rackView))}" alt="${esc(I18N.name(p))}" loading="lazy">`;
+      b.addEventListener('click', () => select(i));
+      strip.append(b);
+    });
+    rack.el.append(strip);
+  }
+  function mark2d() { rack.el.querySelectorAll('.rack-2d button').forEach((b, i) => b.setAttribute('aria-pressed', String(rack.sel !== null && mod(rack.sel, N) === i))); }
+
+  /* ================= 着画（ラック下・詳細・バッグ 共通） ================= */
+  function mediaInto(fig, p, opts = {}) {
+    const items = Catalog.resolve(p.id);
+    let idx = 0;
+    fig.innerHTML = '';
+    fig.classList.toggle('contain', !!opts.contain);
+    const img = document.createElement('img'); img.className = 'm-main'; img.decoding = 'async';
+    const label = document.createElement('span'); label.className = 'm-label';
+    const note = document.createElement('p'); note.className = 'm-note';
+    fig.append(img, label, note);
+    const show = (i, fade) => {
+      idx = i;
+      const it = items[i];
+      if (!it) {         // 着画がない／読み込めない場合は商品画像
+        img.src = p[p.rackView]; img.alt = `${I18N.name(p)} — ${T('productImage')}`;
+        label.className = 'm-label photo'; label.textContent = `${T('productImage')}`;
+        note.textContent = ''; fig.classList.add('contain'); fig.dataset.kind = 'product'; return;
+      }
+      fig.dataset.kind = it.kind; fig.dataset.src = it.src;
+      label.className = 'm-label ' + it.kind;
+      label.textContent = I18N.lang === 'ja' ? it.labelJa : it.labelEn;
+      note.textContent = it.kind === 'cg' ? T('cgNote') : '';
+      const apply = () => { img.src = it.src; img.alt = `${I18N.name(p)} — ${label.textContent}`; img.classList.remove('off'); };
+      if (fade && !reduce.matches) { img.classList.add('off'); setTimeout(apply, 160); } else apply();
+    };
+    img.onerror = () => { if (fig.dataset.kind !== 'product') show(items.length + 99); };
+    if (items.length > 1) {
+      const dots = document.createElement('div'); dots.className = 'm-dots';
+      items.forEach((it, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1;
+        b.setAttribute('aria-label', `${i + 1} / ${items.length}`);
+        b.setAttribute('aria-pressed', String(i === 0));
+        b.addEventListener('click', (e) => { e.stopPropagation(); show(i, true); dots.querySelectorAll('button').forEach((x, j) => x.setAttribute('aria-pressed', String(j === i))); });
+        dots.append(b);
+      });
+      fig.append(dots);
+    }
+    show(0, !!opts.fade);
+    return { show, get items() { return items; } };
+  }
+
+  /* ================= ラック直下 ================= */
+  function syncPick() {
+    const pick = $('pick');
+    if (rack.sel === null) { pick.hidden = true; return; }
+    const p = P[mod(rack.sel, N)];
+    pick.hidden = false;
+    $('pickName').textContent = I18N.name(p);
+    $('pickSub').textContent = [I18N.altName(p), T(p.color), T(p.style)].filter(Boolean).join(' · ');
+    $('pickPrice').textContent = yen(p.price);
+    $('pickGo').textContent = T('view');
+    if (pick.dataset.id !== p.id || pick.dataset.lang !== I18N.lang) { mediaInto($('pickMedia'), p, { fade: !!pick.dataset.id }); pick.dataset.id = p.id; pick.dataset.lang = I18N.lang; }
+    $('listGrid').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', String(b.dataset.id === p.id)));
+  }
+
+  /* ================= 文言 ================= */
+  function applyLang() {
+    document.documentElement.lang = I18N.lang;
+    document.querySelectorAll('[data-t]').forEach(e => e.textContent = T(e.dataset.t));
+    document.querySelectorAll('[data-back]').forEach(e => e.textContent = T('backToRack'));
+    $('langBtn').textContent = T('lang'); $('langBtn').setAttribute('aria-label', I18N.lang === 'ja' ? 'Switch to English' : '日本語に切り替え');
+    $('listLink').textContent = T('list').toUpperCase();
+    rack.el.setAttribute('aria-label', T('rackLabel'));
+    $('rackHint').textContent = T('rackHint');
+    $('motto').textContent = T('motto'); $('mottoAlt').textContent = I18N.other('motto');
+    $('mottoBody').textContent = T('mottoBody'); $('mottoBodyAlt').textContent = I18N.other('mottoBody');
+    $('storyTitle').textContent = I18N.lang === 'ja' ? '宵歩き — Night Wanderer' : 'Night Wanderer — 宵歩き';
+    $('storyBody').textContent = T('storyBody'); $('storyBodyAlt').textContent = I18N.other('storyBody');
+    $('storyChest').textContent = T('storyChest'); $('storyBack').textContent = T('storyBack');
+    document.querySelectorAll('.story-figs img')[0].alt = T('storyChest');
+    document.querySelectorAll('.story-figs img')[1].alt = T('storyBack');
+    $('storyNotes').textContent = T('storyNotes');
+    $('listTitle').textContent = I18N.lang === 'ja' ? '全13商品' : 'All 13 items';
+    $('footNote').textContent = I18N.lang === 'ja' ? 'プレビュー版。実際の販売・決済・寄付はまだ行っていません。' : 'Preview. No real sales, payments or donations are processed yet.';
+    $('footDonation').textContent = I18N.lang === 'ja' ? '10%寄付について' : 'About the 10% donation';
+    $('footLab').textContent = T('testAdmin');
+    $('tabPhoto').textContent = T('bagPhotoTab'); $('tabFit').textContent = T('bagFitTab');
+    $('dAdd').textContent = T('addToBag'); $('dFit').textContent = T('tryOn');
+    buildList(); syncPick(); updateBagCount();
+    if (view.name !== 'home') route(true);
+  }
+  function buildList() {
+    const ul = $('listGrid'); ul.innerHTML = '';
+    P.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<button type="button" data-id="${esc(p.id)}"><img src="${esc(Catalog.tex(p.id, p.rackView))}" alt="" loading="lazy"><span class="n"></span><span class="p"></span></button>`;
+      li.querySelector('.n').textContent = I18N.name(p);
+      li.querySelector('.p').textContent = yen(p.price);
+      li.querySelector('button').addEventListener('click', () => {
+        const k = nearestSlotOf(p.id); animatePos(k * rack.geo.pitch); select(k);
+        scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+      });
+      ul.append(li);
+    });
+  }
+
+  /* ================= ルーティング ================= */
+  const OVERLAYS = ['detail', 'bag', 'checkout', 'done', 'vote', 'donation', 'testlab'];
+  function parse() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (!h) return { name: 'home' };
+    if (h === 'list') return { name: 'list' };
+    if (h.startsWith('item-') && byId[h.slice(5)]) return { name: 'detail', id: h.slice(5) };
+    if (h === 'bag') return { name: 'bag' };
+    if (h === 'checkout') return { name: 'checkout' };
+    if (h.startsWith('order-')) return { name: 'done', id: h.slice(6) };
+    if (h.startsWith('vote-')) return { name: 'vote', id: h.slice(5) };
+    if (h === 'donation') return { name: 'donation' };
+    if (h === 'testlab') return { name: 'testlab' };
+    return { name: 'home' };
+  }
+  function go(hash, replace) {
+    if (replace) history.replaceState({ grjd: 1 }, '', hash || location.pathname + location.search);
+    else { history.pushState({ grjd: 1 }, '', hash || location.pathname + location.search); view.pushed = true; }
+    route(false);
+  }
+  function goBack() {
+    if (view.pushed && history.state && history.state.grjd) history.back();
+    else go('', true);
+  }
+  function showOverlay(name) {
+    OVERLAYS.forEach(n => { $(n).hidden = n !== name; });
+    document.body.classList.toggle('locked', !!name);
+    document.body.classList.toggle('in-view', !!name);
+    $('home').setAttribute('aria-hidden', name ? 'true' : 'false');
+    if (!name) { $('home').removeAttribute('aria-hidden'); }
+  }
+  function route() {
+    const r = parse();
+    if (r.name !== 'detail') closeFitPanel();
+    if (r.name === 'home' || r.name === 'list') {
+      const was = view.name;
+      view.name = 'home';
+      showOverlay(null);
+      render();
+      if (r.name === 'list') $('listView').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
+      else if (was !== 'home') { const s = ss.get('grjd.rack.v5'); if (s && Number.isFinite(s.y)) scrollTo(0, s.y); rack.el.focus({ preventScroll: true }); }
+      return;
+    }
+    if (view.name === 'home') saveRack();
+    view.name = r.name; view.id = r.id;
+    showOverlay(r.name);
+    ({ detail: renderDetail, bag: renderBag, checkout: renderCheckout, done: renderDone, vote: renderVote, donation: renderDonation, testlab: renderLab })[r.name](r.id);
+    $(r.name).scrollTop = 0;
+  }
+  addEventListener('popstate', () => route());
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!$('dFitPanel').hidden) { closeFitPanel(); return; }
+    if (view.name !== 'home') goBack();
+  });
+  document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', goBack));
+
+  /* ================= 詳細 ================= */
+  let dSize = null, dMedia = null, fitCtl = null;
+  function openDetail(id) { go('#item-' + id); }
+  function renderDetail(id) {
+    const p = byId[id];
+    // ラックの選択も同じ商品に（戻った時に同じ服）
+    if (rack.sel === null || P[mod(rack.sel, N)].id !== id) { rack.sel = nearestSlotOf(id); rack.open = true; syncPick(); saveRack(); }
+    if (dSize && !Catalog.sizesOf(p).includes(dSize)) dSize = null;
+    $('dName').textContent = I18N.name(p);
+    $('dAlt').textContent = I18N.altName(p);
+    $('dPrice').textContent = yen(p.price);
+    $('dPriceNote').textContent = T('priceNote');
+    dMedia = mediaInto($('dMedia'), p);
+    // サムネイル：着画 → 商品画像（表・裏）。商品画像は別タブで拡大
+    const th = $('dThumbs'); th.innerHTML = '';
+    dMedia.items.forEach((it, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(i === 0));
+      b.setAttribute('aria-label', (I18N.lang === 'ja' ? it.labelJa : it.labelEn) + ` ${i + 1}`);
+      b.innerHTML = `<img src="${esc(it.src)}" alt="" loading="lazy">`;
+      b.addEventListener('click', () => { dMedia.show(i, true); th.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+      th.append(b);
+    });
+    ['front', 'back'].forEach(f => {
+      const a = document.createElement('a'); a.className = 'prod'; a.href = p[f]; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', `${T('openImage')}（${T(f)}）↗`);
+      a.innerHTML = `<img src="${esc(Catalog.tex(p.id, f))}" alt="">`;
+      th.append(a);
+    });
+    // 色・型（同じ柄の4点）
+    const group = p.design ? P.filter(q => q.design === p.design) : [];
+    opts('dColor', 'dColorGroup', group, 'color', p);
+    opts('dStyle', 'dStyleGroup', group, 'style', p);
+    const sz = $('dSize'); sz.innerHTML = '';
+    const sizes = Catalog.sizesOf(p);
+    sizes.forEach(s => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = s; b.dataset.size = s;
+      const inv = Catalog.inventory(p, s);
+      if (inv === 0) { b.disabled = true; b.title = 'Sold out'; }
+      b.setAttribute('aria-pressed', String(dSize === s));
+      b.addEventListener('click', () => { dSize = s; $('dErr').textContent = ''; sz.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+      sz.append(b);
+    });
+    $('dDemo').textContent = sizes.some(s => Catalog.measurements(p, s)?.demo) ? T('demoSizes') : '';
+    $('dErr').textContent = '';
+    shipInfo($('dShip'));
+    $('dName').focus({ preventScroll: true });
+  }
+  function opts(listId, groupId, group, key, p) {
+    const list = $(listId), wrap = $(groupId);
+    const values = [...new Set(group.map(q => q[key]))];
+    wrap.hidden = values.length < 2; list.innerHTML = '';
+    values.forEach(v => {
+      const target = group.find(q => q[key] === v && ['color', 'style'].every(k => k === key || q[k] === p[k]));
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = T(v);
+      b.setAttribute('aria-pressed', String(p[key] === v)); b.disabled = !target;
+      b.addEventListener('click', () => { if (target && target.id !== p.id) go('#item-' + target.id, true); });
+      list.append(b);
+    });
+  }
+  function shipInfo(dl) {
+    const m = Market.current;
+    const row = (k, v) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`;
+    dl.innerHTML = [
+      row(T('shipTo'), I18N.lang === 'ja' ? m.nameJa : m.nameEn),
+      row(T('checkoutCurrency'), m.checkoutCurrency || `${T('notSet')}（JPY ${I18N.lang === 'ja' ? '表示' : 'shown'}）`),
+      row(T('shippingLine'), m.shipping || T('shippingTBD')),
+      row(T('dispatchLine'), m.dispatch || T('notSet')),
+      row(T('dutiesLine'), m.duties === 'none' ? (I18N.lang === 'ja' ? 'なし（国内）' : 'None (domestic)') : (m.duties || T('notSet'))),
+      row(T('returnsLine'), m.returnsUrl || T('notSet')),
+      row(T('contactLine'), T('notSet')),
+    ].join('');
+  }
+  $('dAdd').addEventListener('click', () => {
+    const p = byId[view.id];
+    if (!dSize) { $('dErr').textContent = T('chooseSize'); $('dSize').querySelector('.opt:not(:disabled)')?.focus(); return; }
+    Cart.add(p, dSize, 1);
+    updateBagCount();
+    go('#bag', true);           // 追加した一着を選んだ状態でバッグを開く（戻るとラックへ）
+  });
+  $('dFit').addEventListener('click', () => {
+    const p = byId[view.id];
+    const panel = $('dFitPanel'); panel.hidden = false; document.body.classList.add('fit-open');
+    const close = document.createElement('button'); close.type = 'button'; close.className = 'back'; close.textContent = '← ' + I18N.name(p);
+    close.addEventListener('click', closeFitPanel);
+    fitCtl && fitCtl.destroy();
+    const host = document.createElement('div');
+    panel.innerHTML = ''; panel.append(close, host);
+    fitCtl = Fit.mount(host, { product: p, size: dSize || undefined, cartSize: null, onApply: (s) => { dSize = s; renderDetailSize(); closeFitPanel(); } });
+    host.querySelector('.fit-apply').textContent = I18N.lang === 'ja' ? 'このサイズを選ぶ' : 'Choose this size';
+    close.focus();
+  });
+  function renderDetailSize() { $('dSize').querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.size === dSize))); }
+  function closeFitPanel() { const p = $('dFitPanel'); document.body.classList.remove('fit-open'); if (p.hidden) return; fitCtl && fitCtl.destroy(); fitCtl = null; p.hidden = true; p.innerHTML = ''; $('dFit').focus({ preventScroll: true }); }
+
+  /* ================= バッグ ================= */
+  let bagMedia = null, bagFitCtl = null, bagTab = 'photo';
+  function updateBagCount() { $('bagCount').textContent = Cart.count(); $('bagBtn').setAttribute('aria-label', `${T('bag')} ${Cart.count()}`); }
+  $('bagBtn').addEventListener('click', () => go('#bag'));
+  $('tabPhoto').addEventListener('click', () => setBagTab('photo'));
+  $('tabFit').addEventListener('click', () => setBagTab('fit'));
+  function setBagTab(t) {
+    bagTab = t;
+    $('tabPhoto').setAttribute('aria-selected', String(t === 'photo')); $('tabFit').setAttribute('aria-selected', String(t === 'fit'));
+    $('bagMedia').hidden = t !== 'photo'; $('bagFit').hidden = t !== 'fit';
+    if (t === 'fit') mountBagFit(); else { bagFitCtl && bagFitCtl.destroy(); bagFitCtl = null; }
+  }
+  function mountBagFit() {
+    const l = Cart.lines.find(x => Cart.key(x) === Cart.sel); if (!l) return;
+    bagFitCtl && bagFitCtl.destroy();
+    // 試着しても注文サイズは変えない。「このサイズをカートに反映」の時だけ明細を更新
+    bagFitCtl = Fit.mount($('bagFit'), { product: byId[l.id], size: l.size, cartSize: l.size, onApply: (s) => { const k = Cart.applySize(Cart.key(l), s); Cart.select(k); renderLines(); renderSum(); } });
+  }
+  function renderBag() {
+    $('bagTitle').innerHTML = `${esc(T('bag'))}<span>${Cart.count() ? Cart.count() + (I18N.lang === 'ja' ? '点' : ' items') : ''}</span>`;
+    const empty = !Cart.lines.length;
+    $('bagEmpty').hidden = !empty; $('bagFoot').hidden = empty;
+    $('bagLines').hidden = empty;
+    document.querySelector('.bag-stage').style.visibility = empty ? 'hidden' : '';
+    $('donateLine').textContent = T('donateLine'); $('donateToggle').textContent = T('seeCandidates');
+    $('emptyDonate').textContent = T('donateLine') + ' ' + T('seeCandidates') + ' →';
+    marketSelect();
+    renderLines(); renderSum(); setBagTab(bagTab === 'fit' && !empty ? 'fit' : 'photo');
+    showBagMedia(false);
+    $('bagTitle').focus({ preventScroll: true });
+  }
+  function showBagMedia(fade) {
+    const l = Cart.lines.find(x => Cart.key(x) === Cart.sel); if (!l) return;
+    const fig = $('bagMedia');
+    if (fade && !reduce.matches) { fig.style.transition = 'opacity 220ms linear'; fig.style.opacity = 0; setTimeout(() => { bagMedia = mediaInto(fig, byId[l.id], { contain: true }); fig.style.opacity = 1; }, 200); }
+    else bagMedia = mediaInto(fig, byId[l.id], { contain: true });
+    fig.dataset.line = Cart.key(l);
+  }
+  function renderLines() {
+    const ul = $('bagLines'); ul.innerHTML = '';
+    Cart.lines.forEach(l => {
+      const p = byId[l.id], k = Cart.key(l);
+      const li = document.createElement('li'); li.className = 'bl' + (k === Cart.sel ? ' sel' : ''); li.tabIndex = 0; li.dataset.key = k;
+      li.setAttribute('aria-current', String(k === Cart.sel));
+      const inv = Catalog.inventory(p, l.size);
+      li.innerHTML = `<div class="bl-thumb"><img src="${esc(Catalog.tex(p.id, p.rackView))}" alt=""></div>
+        <div><p class="bl-name"></p><p class="bl-spec"></p><p class="bl-unit"></p>${inv === 0 ? `<p class="bl-stock">Sold out</p>` : ''}</div>
+        <div class="bl-right"><span class="bl-total"></span>
+          <div class="qty" role="group"><button type="button" class="m" aria-label="${esc(T('qtyMinus'))}">−</button><output></output><button type="button" class="p" aria-label="${esc(T('qtyPlus'))}">＋</button></div>
+          <button type="button" class="bl-del">${esc(T('remove'))}</button></div>`;
+      li.querySelector('.bl-name').textContent = I18N.name(p);
+      li.querySelector('.bl-spec').textContent = [T(l.color), T(l.style), `${T('size')} ${l.size}`].filter(Boolean).join(' / ');
+      li.querySelector('.bl-unit').textContent = `${T('unit')} ${yen(p.price)}`;
+      li.querySelector('.bl-total').textContent = yen(p.price * l.qty);
+      li.querySelector('output').textContent = l.qty;
+      li.querySelector('.m').disabled = l.qty <= 1;
+      li.querySelector('.p').disabled = inv != null && l.qty >= inv;
+      li.querySelector('.m').addEventListener('click', (e) => { e.stopPropagation(); Cart.setQty(k, l.qty - 1); renderLines(); renderSum(); updateBagCount(); });
+      li.querySelector('.p').addEventListener('click', (e) => { e.stopPropagation(); Cart.setQty(k, l.qty + 1); renderLines(); renderSum(); updateBagCount(); });
+      li.querySelector('.bl-del').addEventListener('click', (e) => { e.stopPropagation(); Cart.remove(k); updateBagCount(); renderBag(); });
+      const pick = () => { if (Cart.sel === k) return; Cart.select(k); ul.querySelectorAll('.bl').forEach(x => { x.classList.toggle('sel', x.dataset.key === k); x.setAttribute('aria-current', String(x.dataset.key === k)); }); if (bagTab === 'fit') mountBagFit(); else showBagMedia(true); };
+      li.addEventListener('click', pick);
+      li.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === li) { e.preventDefault(); pick(); } });
+      ul.append(li);
+    });
+    $('bagTitle').querySelector('span') && ($('bagTitle').querySelector('span').textContent = Cart.count() ? Cart.count() + (I18N.lang === 'ja' ? '点' : ' items') : '');
+  }
+  function marketSelect() {
+    const sel = $('marketSel'); sel.innerHTML = '';
+    Catalog.shop.markets.forEach(m => { const o = document.createElement('option'); o.value = m.code; o.textContent = I18N.lang === 'ja' ? m.nameJa : m.nameEn; sel.append(o); });
+    sel.value = Market.code;
+  }
+  $('marketSel').addEventListener('change', (e) => { Market.set(e.target.value); renderSum(); });
+  function renderSum() {
+    const m = Market.current;
+    const sub = Cart.subtotal();
+    const ship = m.shipping;
+    $('bagSum').innerHTML = `<dt>${esc(T('subtotal'))}</dt><dd>${yen(sub)}</dd>
+      <dt>${esc(T('shippingLine'))}（${esc(I18N.lang === 'ja' ? m.nameJa : m.nameEn)}）</dt><dd>${ship ? esc(ship) : esc(I18N.lang === 'ja' ? '未登録' : 'not set')}</dd>
+      <dt>${esc(T('total'))}</dt><dd class="grand">${ship ? '' : yen(sub) + ' +'}</dd>
+      <dt></dt><dd class="muted" style="font-size:11px">${esc(ship ? '' : T('totalTBD'))} · ${esc(T('checkoutCurrency'))}: ${esc(m.checkoutCurrency || T('notSet'))}</dd>`;
+    $('bagMethods').textContent = `${T('methods')}: ` + m.methods.map(x => Commerce.METHODS[x][I18N.lang]).join(' · ');
+    $('bagCheckout').textContent = T('checkout');
+  }
+  $('donateToggle').addEventListener('click', () => {
+    const panel = $('donatePanel'), open = panel.hidden;
+    panel.hidden = !open; $('donateToggle').setAttribute('aria-expanded', String(open));
+    if (open) panel.innerHTML = candidatesHtml(true);
+  });
+  function currentMonth() { const m = Catalog.shop.donation.months; return Object.keys(m).sort().pop(); }
+  function candidatesHtml(short) {
+    const cs = Catalog.shop.donation.months[currentMonth()].candidates;
+    return `<p>${esc(T('donateLong'))}</p><p>${esc(T('donateCost'))}</p>
+      <p class="muted">${esc(T('candidatesProposal'))} — ${esc(currentMonth())}</p>
+      <ul class="cand">${cs.map(c => `<li><strong>${esc(I18N.lang === 'ja' ? c.nameJa : c.nameEn)}</strong><span>${esc(I18N.lang === 'ja' ? c.aboutJa : c.aboutEn)}</span><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(T('officialSite'))} ↗</a></li>`).join('')}</ul>
+      ${short ? `<p><a href="#donation">${esc(T('donateHow'))} →</a></p>` : ''}`;
+  }
+  $('bagCheckout').addEventListener('click', async () => {
+    if (!Cart.lines.length) return;
+    const r = await Commerce.startCheckout();
+    if (r.redirected) return;
+    go('#checkout');
+  });
+
+  /* ================= テスト用チェックアウト ================= */
+  function renderCheckout() {
+    const pl = Commerce.readCheckout();
+    const sum = $('coSummary'), form = $('coPay');
+    if (!pl) { sum.innerHTML = `<p>${esc(T('empty'))}</p>`; form.innerHTML = ''; return; }
+    const m = Catalog.shop.markets.find(x => x.code === pl.market);
+    const nm = (id) => I18N.name(byId[id]);
+    sum.innerHTML = `<table><thead><tr><th>${I18N.lang === 'ja' ? '商品' : 'Item'}</th><th>${esc(T('size'))}</th><th class="r">${I18N.lang === 'ja' ? '数量' : 'Qty'}</th><th class="r">${esc(T('unit'))}</th><th class="r">${I18N.lang === 'ja' ? '小計' : 'Line'}</th></tr></thead>
+      <tbody>${pl.lines.map(l => `<tr data-variant="${esc(l.merchandiseId)}"><td>${esc(nm(l.productId))}<br><span class="muted" style="font-size:11px">${esc([T(l.color), T(l.style)].join(' / '))} · ${esc(l.merchandiseId)}</span></td><td>${esc(l.size)}</td><td class="r">${l.quantity}</td><td class="r">${yen(l.unitPriceJPY)}</td><td class="r">${yen(l.unitPriceJPY * l.quantity)}</td></tr>`).join('')}
+      <tr><td colspan="4">${esc(T('subtotal'))}</td><td class="r" id="coSub">${yen(pl.subtotalJPY)}</td></tr>
+      <tr><td colspan="4">${esc(T('shippingLine'))} — ${esc(I18N.lang === 'ja' ? m.nameJa : m.nameEn)} <span class="muted">（${I18N.lang === 'ja' ? 'テスト用の仮送料' : 'test placeholder'}）</span></td><td class="r">${yen(m.testShipping)}</td></tr>
+      <tr class="tot"><td colspan="4">${esc(T('total'))}</td><td class="r" id="coTotal">${yen(pl.subtotalJPY + m.testShipping)}</td></tr></tbody></table>
+      <p class="muted" style="font-size:12px">${esc(T('checkoutCurrency'))}: ${esc(pl.currency || (T('notSet') + ' → JPY (test)'))}</p>`;
+    const methods = m.methods;
+    const cardBrands = methods.filter(x => x === 'visa' || x === 'mastercard');
+    const L = (ja, en) => I18N.lang === 'ja' ? ja : en;
+    form.innerHTML = `
+      <fieldset><legend>${esc(T('payWith'))}</legend>
+        ${cardBrands.length ? `<label><input type="radio" name="pm" value="card" checked> ${cardBrands.map(b => Commerce.METHODS[b].en).join(' / ')}</label>` : ''}
+        ${methods.includes('paypal') ? `<label><input type="radio" name="pm" value="paypal"> PayPal</label>` : ''}
+        ${methods.includes('paypay') ? `<label><input type="radio" name="pm" value="paypay"> PayPay</label>` : ''}
+        ${methods.includes('konbini') ? `<label><input type="radio" name="pm" value="konbini"> ${esc(Commerce.METHODS.konbini[I18N.lang])}</label>` : ''}
+        <p class="hint">${esc(L('この配送先で使えない手段は表示していません。', 'Methods not available for this destination are hidden.'))}</p>
+      </fieldset>
+      <fieldset id="coCard"><legend>${esc(T('testCard'))}</legend>
+        <select id="coCardSel">${Commerce.TEST_CARDS.filter(c => cardBrands.includes(c.brand)).map(c => `<option value="${c.id}">${Commerce.METHODS[c.brand].en} •••• ${c.last4} — ${L('発行国', 'issued in')} ${c.issuer}${c.issuer !== 'JP' ? L('（海外発行）', ' (foreign-issued)') : ''}${c.result === 'decline' ? L('・拒否される', ' · will decline') : ''}</option>`).join('')}</select>
+        <p class="hint">${esc(L('テスト用のカードを選ぶだけです。カード番号は入力・保存しません。', 'Pick a test card. No card number is entered or stored.'))}</p>
+      </fieldset>
+      <fieldset><legend>${esc(L('連絡先（テスト受信箱）', 'Contact (test inbox)'))}</legend>
+        <input type="email" id="coEmail" value="buyer@example.test" autocomplete="off">
+        <p class="hint">${esc(L('実際のメールは送りません。投票リンクはこのプレビューのテスト受信箱に届きます。', 'No real email is sent. The voting link appears in this preview’s test inbox.'))}</p>
+      </fieldset>
+      <p class="err" id="coErr" role="alert"></p>
+      <button type="submit" class="btn btn-light btn-block" id="coSubmit">${esc(T('payNow'))}</button>
+      <button type="button" class="back" data-back-bag>${esc(L('← バッグに戻る', '← Back to bag'))}</button>`;
+    const sync = () => { const v = form.querySelector('[name=pm]:checked')?.value; $('coCard').hidden = v !== 'card'; $('coSubmit').textContent = v === 'konbini' ? T('payPending') : T('payNow'); };
+    form.querySelectorAll('[name=pm]').forEach(r => r.addEventListener('change', sync)); sync();
+    form.querySelector('[data-back-bag]').addEventListener('click', () => go('#bag', true));
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = $('coSubmit'); if (btn.disabled) return; btn.disabled = true;     // 二重送信防止
+      const method = form.querySelector('[name=pm]:checked').value;
+      const card = method === 'card' ? Commerce.TEST_CARDS.find(c => c.id === $('coCardSel').value) : null;
+      const res = Server.createOrder(pl, method, { card, email: $('coEmail').value || 'buyer@example.test' });
+      if (res.error) { $('coErr').textContent = res.error === 'declined' ? T('declined') : res.error; btn.disabled = false; return; }
+      const o = res.order;
+      if (method !== 'konbini') await Server.webhook({ id: 'evt_' + o.id + '_paid', type: 'payment.paid', orderId: o.id });
+      Cart.clear(); updateBagCount();
+      try { sessionStorage.removeItem('grjd.checkout'); } catch (_) {}
+      go('#order-' + o.id, true);
+    };
+    $('coTitle').focus({ preventScroll: true });
+  }
+
+  /* ================= 注文完了 ================= */
+  function renderDone(id) {
+    const d = Server.db; const o = d.orders[id];
+    const L = (ja, en) => I18N.lang === 'ja' ? ja : en;
+    const box = $('doneBody');
+    if (!o) { box.innerHTML = `<p>${esc(T('voteInvalid'))}</p>`; return; }
+    const mail = d.inbox.filter(m => m.orderId === id);
+    box.innerHTML = `<p class="test-banner">${esc(T('testBanner'))}</p>
+      <h1 class="co-title" id="doneTitle" tabindex="-1">${esc(o.status === 'paid' ? T('paid') : o.status === 'pending' ? T('pending') : o.status)}</h1>
+      <p>${esc(T('orderNo'))}: <strong>${esc(o.id)}</strong> · <span class="status-chip ${esc(o.status)}">${esc(o.status)}</span> · ${esc(o.method)}${o.card ? ` (${esc(o.card.brand)} •••• ${esc(o.card.last4)}, ${esc(o.card.issuer)})` : ''}</p>
+      <table class="tbl"><tbody>${o.lines.map(l => `<tr><td>${esc(I18N.name(byId[l.productId]))}</td><td>${esc(l.size)}</td><td class="r">×${l.quantity}</td><td class="r">${yen(l.unitPriceJPY * l.quantity)}</td></tr>`).join('')}
+      <tr><td colspan="3">${esc(T('subtotal'))}</td><td class="r">${yen(o.subtotal)}</td></tr><tr><td colspan="3">${esc(T('shippingLine'))} (test)</td><td class="r">${yen(o.shipping)}</td></tr><tr><td colspan="3"><strong>${esc(T('total'))}</strong></td><td class="r"><strong>${yen(o.total)}</strong></td></tr></tbody></table>
+      ${o.status === 'pending' ? `<div class="note-box"><h3>${esc(L('コンビニでのお支払い', 'Pay at a convenience store'))}</h3><p>${esc(L('受付番号', 'Payment number'))}: ${esc(o.slip)}</p><p class="muted">${esc(L('入金が確認されるまで投票のご案内は届きません。', 'The voting link is sent only after the payment arrives.'))}</p>
+        <button type="button" class="btn btn-line" id="doneRecord">${esc(T('recordPayment'))}</button></div>` : ''}
+      <div class="inbox" id="doneInbox"><h3 style="margin:0 0 6px;font-size:13px">${esc(T('voteMail'))}</h3>${mail.length ? mail.map(m => `<p style="margin:4px 0">${esc(I18N.lang === 'ja' ? m.subjectJa : m.subjectEn)} → <a href="${esc(m.link)}">${esc(L('投票ページを開く', 'Open voting page'))}</a></p>`).join('') : `<p class="muted" style="margin:0">${esc(L('（まだ届いていません）', '(nothing yet)'))}</p>`}</div>
+      <p class="muted" style="font-size:12px">${esc(T('voteOptional'))}</p>
+      <p><a href="#">${esc(T('backToRack'))}</a></p>`;
+    const rec = $('doneRecord');
+    if (rec) rec.addEventListener('click', async () => { await Server.webhook({ id: 'evt_' + o.id + '_paid', type: 'payment.paid', orderId: o.id }); renderDone(id); });
+    $('doneTitle').focus({ preventScroll: true });
+  }
+
+  /* ================= 投票 ================= */
+  async function renderVote(token) {
+    const box = $('voteBody');
+    const L = (ja, en) => I18N.lang === 'ja' ? ja : en;
+    const chk = await Server.checkToken(token);
+    const month = chk.month || currentMonth();
+    const cs = (Catalog.shop.donation.months[month] || Catalog.shop.donation.months[currentMonth()]).candidates;
+    const err = { invalid: T('voteInvalid'), used: T('voteUsed'), not_paid: T('voteNotPaid'), expired: T('voteExpired'), refunded: T('voteRefunded') };
+    box.innerHTML = `<p class="test-banner">${esc(T('testBanner'))}</p>
+      <h1 class="co-title" id="voteTitle" tabindex="-1">${esc(T('voteTitle'))} — ${esc(month)}</h1>
+      <p>${esc(T('donateLong'))}</p>
+      ${chk.ok ? `<form id="voteForm"><ul class="vote-list">${cs.map(c => `<li><label><input type="radio" name="c" value="${esc(c.id)}"><span><strong>${esc(I18N.lang === 'ja' ? c.nameJa : c.nameEn)}</strong><br><span class="muted">${esc(I18N.lang === 'ja' ? c.aboutJa : c.aboutEn)}</span><br><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(T('officialSite'))} ↗</a></span></label></li>`).join('')}</ul>
+        <p class="err" id="voteErr" role="alert"></p>
+        <button type="submit" class="btn btn-light" id="voteSubmit">${esc(T('voteSubmit'))}</button></form>`
+        : `<div class="note-box"><p>${esc(err[chk.error] || T('voteInvalid'))}</p></div>`}
+      <p class="muted" style="font-size:12px">${esc(T('voteOptional'))} ${esc(L('候補は提案段階です（掲載条件を確認中）。', 'Candidates are proposals (listing terms being confirmed).'))}</p>
+      <p><a href="#donation">${esc(T('donateHow'))} →</a></p>`;
+    const f = $('voteForm');
+    if (f) f.onsubmit = async (e) => {
+      e.preventDefault();
+      const c = f.querySelector('[name=c]:checked'); if (!c) { $('voteErr').textContent = L('候補を選んでください。', 'Please choose an organization.'); return; }
+      $('voteSubmit').disabled = true;
+      const r = await Server.vote(token, c.value);
+      if (r.ok) { box.querySelector('#voteForm').outerHTML = `<div class="note-box" id="voteDone"><p>${esc(T('voteDone'))}</p></div>`; }
+      else { $('voteErr').textContent = err[r.error] || r.error; $('voteSubmit').disabled = r.error !== 'invalid_candidate'; }
+    };
+    $('voteTitle').focus({ preventScroll: true });
+  }
+
+  /* ================= 寄付の説明（誰でも閲覧） ================= */
+  function renderDonation() {
+    const L = (ja, en) => I18N.lang === 'ja' ? ja : en;
+    const month = currentMonth();
+    const tally = Server.tally(month);
+    const cs = Catalog.shop.donation.months[month].candidates;
+    const reps = Object.values(Server.db.reports || {});
+    $('donationBody').innerHTML = `<h1 class="co-title" id="donTitle" tabindex="-1">${esc(L('毎月の商品売上の10%を寄付', '10% of monthly merchandise sales'))}</h1>
+      <p>${esc(T('donateLong'))}</p><p>${esc(T('donateCost'))}</p>
+      <div class="note-box"><h3>${esc(L('集計方法（初期案・開始前に確定）', 'How it is calculated (draft, to be confirmed before launch)'))}</h3>
+        <ul style="margin:0;padding-left:1.2em;font-size:13px">
+          <li>${esc(L('対象：日本時間の暦月に入金・売上確定した商品代金（税抜）。値引き・返金を反映。送料・別徴収の税・関税は含めません。', 'Basis: merchandise sales confirmed in each calendar month (JST), excluding tax, after discounts and refunds. Shipping, separately collected taxes and duties are excluded.'))}</li>
+          <li>${esc(L('月全体で10%を計算。円未満は翌月へ繰り越します。', '10% is calculated on the whole month; fractions of a yen carry over.'))}</li>
+          <li>${esc(L('投票：お支払いが確認された注文につき1票（複数点でも1票）。締めは翌月7日 23:59 JST（案）。', 'Voting: one vote per paid order (even with several items). Closes on the 7th of the following month, 23:59 JST (draft).'))}</li>
+          <li>${esc(L('最多票の1団体へ。同票は等分。有効票0で対象売上がある月は候補へ等分。', 'The top organization receives the donation; ties split equally; if no valid votes, split equally among candidates.'))}</li>
+          <li>${esc(L('月次の報告：対象月・対象額・10%相当額・有効票・選定先・送金額・送金日（集計中／送金待ち／送金済み）。', 'Monthly report: month, eligible sales, 10% amount, valid votes, recipient, amount sent and date (counting / awaiting transfer / transferred).'))}</li>
+        </ul></div>
+      <h2 style="font-size:14px;letter-spacing:.14em">${esc(T('candidatesProposal'))} — ${esc(month)}</h2>
+      <ul class="cand">${cs.map(c => `<li><strong>${esc(I18N.lang === 'ja' ? c.nameJa : c.nameEn)}</strong><span>${esc(I18N.lang === 'ja' ? c.aboutJa : c.aboutEn)}</span><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(T('officialSite'))} ↗</a> <span class="muted">${esc(T('publicTally'))}: ${tally[c.id] || 0}（${esc(T('statusCollecting'))}・test）</span></li>`).join('')}</ul>
+      <p class="muted" style="font-size:12.5px">${esc(T('noCandidatesVote'))}</p>
+      <h2 style="font-size:14px;letter-spacing:.14em;margin-top:26px">${esc(L('活動報告', 'Reports'))}</h2>
+      ${reps.length ? `<table class="tbl"><thead><tr><th>${L('対象月', 'Month')}</th><th class="r">${L('対象額', 'Eligible')}</th><th class="r">10%</th><th>${L('選定先', 'Recipient')}</th><th>${L('状態', 'Status')}</th></tr></thead><tbody>${reps.map(r => `<tr><td>${esc(r.month)} (test)</td><td class="r">${yen(r.eligible)}</td><td class="r">${yen(r.amount)}</td><td>${esc(r.recipients.map(x => x.id + ' ' + yen(x.amount)).join(', ') || '—')}</td><td>${esc(r.status === 'awaiting_transfer' ? T('statusAwaiting') : r.status)}</td></tr>`).join('')}</tbody></table>` : `<p class="muted">${esc(L('寄付は開始前です。実施後に送金額・日付・結果を掲載します。', 'Donations have not started yet. Amounts, dates and results will be posted once they begin.'))}</p>`}
+      <p><button type="button" class="back" data-back-home>${esc(T('backToRack'))}</button></p>`;
+    $('donationBody').querySelector('[data-back-home]').addEventListener('click', goBack);
+    $('donTitle').focus({ preventScroll: true });
+  }
+
+  /* ================= テスト管理 ================= */
+  function renderLab() {
+    const d = Server.db; const L = (ja, en) => I18N.lang === 'ja' ? ja : en;
+    const month = currentMonth();
+    const orders = Object.values(d.orders).sort((a, b) => b.createdAt - a.createdAt);
+    $('labBody').innerHTML = `<p class="test-banner">${esc(L('テスト管理 — 架空注文だけを扱います。実購入とは別の環境です。', 'Test admin — fictional orders only, separate from real purchases.'))}</p>
+      <h1 class="co-title" id="labTitle" tabindex="-1">${esc(T('testAdmin'))}</h1>
+      <table class="tbl" id="labOrders"><thead><tr><th>${L('注文', 'Order')}</th><th>${L('状態', 'Status')}</th><th>${L('方法', 'Method')}</th><th class="r">${L('商品', 'Items')}</th><th>${L('投票', 'Vote')}</th><th>${L('操作', 'Actions')}</th></tr></thead><tbody>
+      ${orders.map(o => `<tr data-o="${esc(o.id)}"><td>${esc(o.id)}<br><span class="muted">${esc(o.month || '—')}</span></td><td><span class="status-chip ${esc(o.status)}">${esc(o.status)}</span></td><td>${esc(o.method)}</td><td class="r">${yen(o.subtotal)}</td><td>${d.votes[o.id] ? esc(d.votes[o.id].candidateId + (d.votes[o.id].void ? ' (void)' : '')) : '—'}</td>
+        <td><div class="lab-actions">
+          <button data-a="paid">${L('入金/確定通知', 'Paid event')}</button>
+          <button data-a="dup">${L('同じ通知をもう一度', 'Duplicate event')}</button>
+          <button data-a="refund.partial">${L('一部返金 ¥5,000', 'Partial refund ¥5,000')}</button>
+          <button data-a="refund.full">${L('全額返金', 'Full refund')}</button>
+          <button data-a="payment.expired">${L('未入金で期限切れ', 'Expire unpaid')}</button>
+          <button data-a="race">${L('同じリンクで同時に2票', 'Two votes at once')}</button>
+        </div></td></tr>`).join('') || `<tr><td colspan="6" class="muted">${L('まだ注文はありません。', 'No orders yet.')}</td></tr>`}
+      </tbody></table>
+      <h2 style="font-size:14px;margin-top:24px">${esc(T('testInbox'))}</h2>
+      <div class="log">${d.inbox.map(m => `${new Date(m.at).toISOString()} → ${esc(m.to)} ${esc(m.orderId)} <a href="${esc(m.link)}">${esc(m.link.slice(0, 18))}…</a>`).join('<br>') || '—'}</div>
+      <h2 style="font-size:14px;margin-top:24px">${L('月締め', 'Month close')} ${esc(month)}</h2>
+      <p class="muted" style="font-size:12px">${L('公開されるのは団体別の集計のみ。', 'Only per-organization totals are public.')} ${esc(JSON.stringify(Server.tally(month)))}</p>
+      <div class="lab-actions"><button id="labClose">${L('この月を締めて寄付額を計算', 'Close this month and compute')}</button> <button id="labReset">${L('テストデータを消去', 'Reset test data')}</button></div>
+      <pre class="log" id="labReport">${esc(d.reports[month] ? JSON.stringify(d.reports[month], null, 2) : '')}</pre>
+      <h2 style="font-size:14px;margin-top:24px">Log</h2>
+      <div class="log">${d.log.map(l => `${new Date(l.at).toISOString()} ${esc(l.msg)}`).join('<br>')}</div>
+      <p><button type="button" class="back" data-back-home>${esc(T('backToRack'))}</button></p>`;
+    const body = $('labBody');
+    body.querySelector('[data-back-home]').addEventListener('click', goBack);
+    body.querySelectorAll('[data-o]').forEach(tr => tr.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', async () => {
+      const id = tr.dataset.o, a = b.dataset.a;
+      if (a === 'paid' || a === 'dup') await Server.webhook({ id: 'evt_' + id + '_paid', type: 'payment.paid', orderId: id });
+      else if (a === 'race') {
+        const msg = Server.db.inbox.find(m => m.orderId === id);
+        if (msg) { const tok = msg.link.slice(6); const r = await Promise.all([Server.vote(tok, 'jspca'), Server.vote(tok, 'katariba')]); alertBox(JSON.stringify(r)); }
+      } else await Server.webhook({ id: 'evt_' + id + '_' + a + '_' + Date.now(), type: a, orderId: id, amount: 5000 });
+      renderLab();
+    })));
+    $('labClose').addEventListener('click', () => { Server.closeMonth(month); renderLab(); });
+    $('labReset').addEventListener('click', () => { Server.reset(); renderLab(); });
+    $('labTitle').focus({ preventScroll: true });
+  }
+  function alertBox(t) { const p = document.createElement('p'); p.className = 'note-box'; p.textContent = t; $('labBody').prepend(p); }
+
+  /* ================= 起動 ================= */
+  $('langBtn').addEventListener('click', () => { I18N.set(I18N.lang === 'ja' ? 'en' : 'ja'); applyLang(); });
+  $('logo').addEventListener('click', (e) => { e.preventDefault(); if (view.name !== 'home') go('', false); else scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }); });
+  let rT;
+  addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { const c = rack.pos / rack.geo.pitch; layout(); rack.pos = c * rack.geo.pitch; rack.slots.clear(); render(); }, 80); });
+
+  Catalog.load().then(({ products }) => {
+    P = products; N = P.length; P.forEach(p => byId[p.id] = p);
+    I18N.set(I18N.lang);
+    Cart.load(byId); Market.init(I18N.lang);
+    const saved = ss.get('grjd.rack.v5');
+    rack.three = !/[?&]no3d\b/.test(location.search) && Rack3D.init(rack.cv, P, Catalog.geo, Catalog.BASE, () => render());
+    layout();
+    if (!rack.three) build2d();
+    if (saved && Number.isFinite(saved.pos)) { rack.pos = saved.pos; if (Number.isInteger(saved.sel)) { rack.sel = saved.sel; rack.open = !!saved.open; } }
+    bindRack();
+    applyLang();
+    render();
+    route();
+    if (saved && Number.isFinite(saved.y) && view.name === 'home') requestAnimationFrame(() => scrollTo(0, saved.y));
+    addEventListener('scroll', () => { clearTimeout(rack.st); rack.st = setTimeout(() => { if (view.name === 'home') saveRack(); }, 150); }, { passive: true });
+    window.__grjd = { rack, select, slotX, nearestSlotOf, P, Cart, Server, view, go, Fit, get fit() { return bagFitCtl || fitCtl; }, dbg: () => ({ animating, v: rack.v }) };
+  }).catch(err => {
+    console.error(err);
+    document.body.insertAdjacentHTML('afterbegin', `<p style="padding:80px 20px;color:#f3ece1">Failed to load catalog.</p>`);
+  });
+})();

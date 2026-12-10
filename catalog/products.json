@@ -2,20 +2,15 @@
   {
     "id": "yoi",
     "name": "宵歩き",
-    "color": "black",
-    "style": "hoodie",
-    "price": 17200,
-    "stock": null,
-    "shipping": null,
-    "purchaseUrl": null,
-    "wearPhotos": [],
     "rackView": "back",
+    "price": 17200,
+    "purchaseUrl": null,
     "front": "assets/yoi-front.png",
-    "back": "assets/yoi-back.png",
     "frontHook": [
       0.4966,
       0.0293
     ],
+    "back": "assets/yoi-back.png",
     "backHook": [
       0.4983,
       0.0293
@@ -24,64 +19,53 @@
   {
     "id": "musha",
     "name": "武者",
-    "color": "black",
-    "style": "hoodie",
-    "price": 17200,
-    "stock": null,
-    "shipping": null,
-    "purchaseUrl": null,
-    "wearPhotos": [],
     "rackView": "back",
+    "price": 17200,
+    "purchaseUrl": null,
     "front": "assets/musha-front.png",
-    "back": "assets/musha-back.png",
     "frontHook": [
       0.5051,
       0.0248
     ],
+    "back": "assets/musha-back.png",
     "backHook": [
       0.4972,
       0.0237
+    ],
+    "wearPhotos": [
+      "wear/IMG_8822.jpeg"
     ]
   },
   {
     "id": "oiran",
-    "name": "花魁",
-    "color": "white",
-    "style": "hoodie",
-    "price": 17200,
-    "stock": null,
-    "shipping": null,
-    "purchaseUrl": null,
-    "wearPhotos": [],
+    "name": "花魁 白パーカー",
     "rackView": "back",
+    "price": 17200,
+    "purchaseUrl": null,
     "front": "assets/oiran-front.png",
-    "back": "assets/oiran-back.png",
     "frontHook": [
-      0.5231,
+      0.5214,
       0.0293
     ],
+    "back": "assets/oiran-back.png",
     "backHook": [
-      0.4849,
+      0.4848,
       0.0293
-    ]
+    ],
+    "color": "white"
   },
   {
     "id": "chochin",
     "name": "提灯ハイエナ",
-    "color": "black",
-    "style": "tee",
-    "price": 10500,
-    "stock": null,
-    "shipping": null,
-    "purchaseUrl": null,
-    "wearPhotos": [],
     "rackView": "front",
+    "price": 10500,
+    "purchaseUrl": null,
     "front": "assets/chochin-front.png",
-    "back": "assets/chochin-back.png",
     "frontHook": [
       0.5118,
       0.0259
     ],
+    "back": "assets/chochin-back.png",
     "backHook": [
       0.491,
       0.0259
@@ -90,20 +74,15 @@
   {
     "id": "cash",
     "name": "札束ハイエナ",
-    "color": "black",
-    "style": "tee",
-    "price": 10500,
-    "stock": null,
-    "shipping": null,
-    "purchaseUrl": null,
-    "wearPhotos": [],
     "rackView": "front",
+    "price": 10500,
+    "purchaseUrl": null,
     "front": "assets/cash-front.png",
-    "back": "assets/cash-back.png",
     "frontHook": [
       0.5079,
       0.0293
     ],
+    "back": "assets/cash-back.png",
     "backHook": [
       0.4932,
       0.0293
@@ -115,21 +94,21 @@
     "design": "grjd",
     "color": "white",
     "style": "tee",
-    "price": 10500,
-    "stock": null,
-    "shipping": null,
-    "purchaseUrl": null,
-    "wearPhotos": [],
     "rackView": "front",
+    "price": 10500,
+    "purchaseUrl": null,
     "front": "assets/grjd-tee-white-front.png",
-    "back": "assets/grjd-tee-white-back.png",
     "frontHook": [
       0.5032,
       0.0287
     ],
+    "back": "assets/grjd-tee-white-back.png",
     "backHook": [
       0.4983,
       0.0124
+    ],
+    "wearPhotos": [
+      "wear/00000610.webp"
     ]
   },
   {
@@ -138,21 +117,21 @@
     "design": "grjd",
     "color": "white",
     "style": "hoodie",
-    "price": 17200,
-    "stock": null,
-    "shipping": null,
-    "purchaseUrl": null,
-    "wearPhotos": [],
     "rackView": "front",
+    "price": 17200,
+    "purchaseUrl": null,
     "front": "assets/grjd-hoodie-white-front.png",
-    "back": "assets/grjd-hoodie-white-back.png",
     "frontHook": [
       0.5024,
       0.0287
     ],
+    "back": "assets/grjd-hoodie-white-back.png",
     "backHook": [
       0.4696,
       0.0259
+    ],
+    "wearPhotos": [
+      "wear/00000552.webp"
     ]
   },
   {
@@ -161,21 +140,22 @@
     "design": "grjd",
     "color": "black",
     "style": "tee",
-    "price": 10500,
-    "stock": null,
-    "shipping": null,
-    "purchaseUrl": null,
-    "wearPhotos": [],
     "rackView": "front",
+    "price": 10500,
+    "purchaseUrl": null,
     "front": "assets/grjd-tee-black-front.png",
-    "back": "assets/grjd-tee-black-back.png",
     "frontHook": [
       0.5016,
       0.0287
     ],
+    "back": "assets/grjd-tee-black-back.png",
     "backHook": [
       0.4605,
       0.0192
+    ],
+    "wearPhotos": [
+      "wear/00000600.webp",
+      "wear/00000608.webp"
     ]
   },
   {
@@ -184,18 +164,15 @@
     "design": "grjd",
     "color": "black",
     "style": "hoodie",
-    "price": 17200,
-    "stock": null,
-    "shipping": null,
-    "purchaseUrl": null,
-    "wearPhotos": [],
     "rackView": "front",
+    "price": 17200,
+    "purchaseUrl": null,
     "front": "assets/grjd-hoodie-black-front.png",
-    "back": "assets/grjd-hoodie-black-back.png",
     "frontHook": [
       0.5,
       0.0287
     ],
+    "back": "assets/grjd-hoodie-black-back.png",
     "backHook": [
       0.46,
       0.018
@@ -207,18 +184,15 @@
     "design": "coin",
     "color": "white",
     "style": "tee",
-    "price": 10500,
-    "stock": null,
-    "shipping": null,
-    "purchaseUrl": null,
-    "wearPhotos": [],
     "rackView": "front",
+    "price": 10500,
+    "purchaseUrl": null,
     "front": "assets/coin-tee-white-front.png",
-    "back": "assets/coin-tee-white-back.png",
     "frontHook": [
       0.5024,
       0.0287
     ],
+    "back": "assets/coin-tee-white-back.png",
     "backHook": [
       0.4352,
       0.0271
@@ -230,18 +204,15 @@
     "design": "coin",
     "color": "white",
     "style": "hoodie",
-    "price": 17200,
-    "stock": null,
-    "shipping": null,
-    "purchaseUrl": null,
-    "wearPhotos": [],
     "rackView": "front",
+    "price": 17200,
+    "purchaseUrl": null,
     "front": "assets/coin-hoodie-white-front.png",
-    "back": "assets/coin-hoodie-white-back.png",
     "frontHook": [
       0.5032,
       0.0287
     ],
+    "back": "assets/coin-hoodie-white-back.png",
     "backHook": [
       0.4572,
       0.0293
@@ -253,18 +224,15 @@
     "design": "coin",
     "color": "black",
     "style": "tee",
-    "price": 10500,
-    "stock": null,
-    "shipping": null,
-    "purchaseUrl": null,
-    "wearPhotos": [],
     "rackView": "front",
+    "price": 10500,
+    "purchaseUrl": null,
     "front": "assets/coin-tee-black-front.png",
-    "back": "assets/coin-tee-black-back.png",
     "frontHook": [
       0.5024,
       0.0287
     ],
+    "back": "assets/coin-tee-black-back.png",
     "backHook": [
       0.4701,
       0.0225
@@ -276,18 +244,15 @@
     "design": "coin",
     "color": "black",
     "style": "hoodie",
-    "price": 17200,
-    "stock": null,
-    "shipping": null,
-    "purchaseUrl": null,
-    "wearPhotos": [],
     "rackView": "front",
+    "price": 17200,
+    "purchaseUrl": null,
     "front": "assets/coin-hoodie-black-front.png",
-    "back": "assets/coin-hoodie-black-back.png",
     "frontHook": [
       0.5024,
       0.0287
     ],
+    "back": "assets/coin-hoodie-black-back.png",
     "backHook": [
       0.46,
       0.0271
