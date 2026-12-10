@@ -18,17 +18,48 @@
       "items": [
         {
           "kind": "photo",
+          "src": "wear/momotaro-hoodie-black.jpeg",
+          "view": "front",
+          "labelJa": "着用写真（前）",
+          "labelEn": "On-model photo · front"
+        },
+        {
+          "kind": "photo",
           "src": "wear/IMG_8822.jpeg",
           "view": "back",
-          "labelJa": "着用写真",
-          "labelEn": "On-model photo"
+          "labelJa": "着用写真（背中）",
+          "labelEn": "On-model photo · back"
         },
         {
           "kind": "photo",
           "src": "wear/musha-street.jpeg",
           "view": "back",
-          "labelJa": "着用写真",
-          "labelEn": "On-model photo"
+          "labelJa": "着用写真（背中）",
+          "labelEn": "On-model photo · back"
+        }
+      ]
+    },
+    {
+      "productId": "momotaro-tee-white",
+      "items": [
+        {
+          "kind": "photo",
+          "src": "wear/momotaro-tee-white.jpeg",
+          "view": "front",
+          "labelJa": "着用写真（前）",
+          "labelEn": "On-model photo · front"
+        }
+      ]
+    },
+    {
+      "productId": "momotaro-tee-black",
+      "items": [
+        {
+          "kind": "photo",
+          "src": "wear/momotaro-tee-black-closeup.jpeg",
+          "view": "front",
+          "labelJa": "着用写真（前・寄り）",
+          "labelEn": "On-model photo · front close-up"
         }
       ]
     },
@@ -41,6 +72,30 @@
           "view": "back",
           "labelJa": "着用イメージ（CG）",
           "labelEn": "Styling preview · CG"
+        }
+      ]
+    },
+    {
+      "productId": "oiran-tee-white",
+      "items": [
+        {
+          "kind": "photo",
+          "src": "wear/oiran-tee-white-product.jpeg",
+          "view": "front",
+          "labelJa": "商品写真（前）",
+          "labelEn": "Product photo · front"
+        }
+      ]
+    },
+    {
+      "productId": "oiran-tee-black",
+      "items": [
+        {
+          "kind": "photo",
+          "src": "wear/oiran-tee-black.jpeg",
+          "view": "front",
+          "labelJa": "着用写真（前）",
+          "labelEn": "On-model photo · front"
         }
       ]
     },

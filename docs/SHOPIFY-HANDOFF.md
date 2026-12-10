@@ -9,7 +9,7 @@
 | 2 | Shopify ペイメントの申込み（本人・事業確認、入金口座） | オーナー | Shopify 決済設定 | 有効化され、テストモードで決済できる | 未 |
 | 3 | PayPal の接続 | オーナー | Shopify 決済設定 | テスト注文で PayPal が選べる | 未 |
 | 4 | 国内の PayPay・コンビニ払い（KOMOJU 等の追加決済） | オーナー | KOMOJU 申込み＋Shopify 連携 | 日本宛のテスト注文で表示され、海外宛では表示されない | 未 |
-| 5 | 商品13点の登録（名称は日英、画像、説明） | オーナー＋Claude | Shopify 商品 | 13商品が下書きで揃う | 未 |
+| 5 | 商品17点の登録（名称は日英、画像、説明） | オーナー＋Claude | Shopify 商品 | 17商品が下書きで揃う | 未 |
 | 6 | **バリアント**（色・型・サイズ）と SKU | オーナー | Shopify 商品のバリアント | 実販売サイズだけが登録されている | 未 |
 | 7 | バリアントIDをサイトへ | Claude | `catalog/launch-inputs.template.json` → `variants[].commerceVariantId`（`gid://shopify/ProductVariant/…`） | テスト用ID `test-variant:…` が画面・決済画面に1件も出ない | 未 |
 | 8 | **在庫**（サイズ別） | オーナー | Shopify 在庫＋`variants[].inventory` | 売り切れサイズが選べない／数量上限が効く（サイトと Shopify の両方） | 未 |

@@ -130,7 +130,7 @@ window.Fit = (() => {
     const p = opts.product;
     const sizes = Catalog.sizesOf(p);
     const geo = Catalog.geo[p.id] || {};
-    const face = p.rackView;                       // 柄の面（宵歩き・武者・花魁は背中）
+    const face = p.rackView;                       // 柄の面（宵歩き・桃太郎・花魁は背中）
     const fromBack = face === 'back';
     const fabric = (fromBack ? geo.backFabric : geo.frontFabric) || [30, 30, 30];
     const hanger = (fromBack ? geo.backHanger : geo.frontHanger) || { y0: 0.17, y1: 0.17 };

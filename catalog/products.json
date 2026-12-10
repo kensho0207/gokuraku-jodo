@@ -18,7 +18,7 @@
   },
   {
     "id": "musha",
-    "name": "武者",
+    "name": "桃太郎 パーカー 黒",
     "rackView": "back",
     "price": 17200,
     "purchaseUrl": null,
@@ -33,12 +33,64 @@
       0.0237
     ],
     "wearPhotos": [
+      "wear/momotaro-hoodie-black.jpeg",
       "wear/IMG_8822.jpeg"
+    ],
+    "design": "momotaro",
+    "color": "black",
+    "style": "hoodie"
+  },
+  {
+    "id": "momotaro-tee-white",
+    "name": "桃太郎 半袖Tシャツ 白",
+    "design": "momotaro",
+    "color": "white",
+    "style": "tee",
+    "rackView": "back",
+    "price": 10500,
+    "purchaseUrl": null,
+    "front": "assets/momotaro-tee-white-front.png",
+    "frontHook": [
+      0.4983,
+      0.0124
+    ],
+    "back": "assets/momotaro-tee-white-back.png",
+    "backHook": [
+      0.4983,
+      0.0124
+    ],
+    "composite": true,
+    "wearPhotos": [
+      "wear/momotaro-tee-white.jpeg"
+    ]
+  },
+  {
+    "id": "momotaro-tee-black",
+    "name": "桃太郎 半袖Tシャツ 黒",
+    "design": "momotaro",
+    "color": "black",
+    "style": "tee",
+    "rackView": "back",
+    "price": 10500,
+    "purchaseUrl": null,
+    "front": "assets/momotaro-tee-black-front.png",
+    "frontHook": [
+      0.4605,
+      0.0192
+    ],
+    "back": "assets/momotaro-tee-black-back.png",
+    "backHook": [
+      0.4605,
+      0.0192
+    ],
+    "composite": true,
+    "wearPhotos": [
+      "wear/momotaro-tee-black-closeup.jpeg"
     ]
   },
   {
     "id": "oiran",
-    "name": "花魁 白パーカー",
+    "name": "花魁 パーカー 白",
     "rackView": "back",
     "price": 17200,
     "purchaseUrl": null,
@@ -52,7 +104,57 @@
       0.4848,
       0.0293
     ],
-    "color": "white"
+    "color": "white",
+    "design": "oiran",
+    "style": "hoodie"
+  },
+  {
+    "id": "oiran-tee-white",
+    "name": "花魁 半袖Tシャツ 白",
+    "design": "oiran",
+    "color": "white",
+    "style": "tee",
+    "rackView": "back",
+    "price": 10500,
+    "purchaseUrl": null,
+    "front": "assets/oiran-tee-white-front.png",
+    "frontHook": [
+      0.4983,
+      0.0124
+    ],
+    "back": "assets/oiran-tee-white-back.png",
+    "backHook": [
+      0.4983,
+      0.0124
+    ],
+    "composite": true,
+    "wearPhotos": [
+      "wear/oiran-tee-white-product.jpeg"
+    ]
+  },
+  {
+    "id": "oiran-tee-black",
+    "name": "花魁 半袖Tシャツ 黒",
+    "design": "oiran",
+    "color": "black",
+    "style": "tee",
+    "rackView": "back",
+    "price": 10500,
+    "purchaseUrl": null,
+    "front": "assets/oiran-tee-black-front.png",
+    "frontHook": [
+      0.4605,
+      0.0192
+    ],
+    "back": "assets/oiran-tee-black-back.png",
+    "backHook": [
+      0.4605,
+      0.0192
+    ],
+    "composite": true,
+    "wearPhotos": [
+      "wear/oiran-tee-black.jpeg"
+    ]
   },
   {
     "id": "chochin",

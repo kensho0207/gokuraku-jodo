@@ -3,8 +3,12 @@
 window.I18N = (() => {
   const NAMES_EN = {           // 英語名（仮）。正式英名があれば差し替え
     'yoi': 'Night Wanderer',
-    'musha': 'Musha — The Warrior',
-    'oiran': 'Oiran — White Hoodie',
+    'musha': 'Momotaro Hoodie — Black',
+    'momotaro-tee-white': 'Momotaro Tee — White',
+    'momotaro-tee-black': 'Momotaro Tee — Black',
+    'oiran': 'Oiran Hoodie — White',
+    'oiran-tee-white': 'Oiran Tee — White',
+    'oiran-tee-black': 'Oiran Tee — Black',
     'chochin': 'Lantern Hyena',
     'cash': 'Cash Hyena',
     'grjd-tee-white': 'Classic Hyena Tee — White',
