@@ -1,0 +1,84 @@
+{
+  "_note": "本番前にオーナーが入力・承認する値。null は未登録。test で始まる値はテスト環境専用。",
+  "mode": "test",
+  "priceCurrency": "JPY",
+  "pricesIncludeTax": null,
+  "taxRateForDonationCalc": 0.10,
+  "commerce": {
+    "provider": "test",
+    "shopify": { "storeDomain": null, "storefrontAccessToken": null, "apiVersion": "2025-07" },
+    "base": { "shopUrl": null, "productUrls": {} }
+  },
+  "sizes": {
+    "tee":    ["S", "M", "L", "XL"],
+    "hoodie": ["S", "M", "L", "XL"]
+  },
+  "demoMeasurements": {
+    "_note": "実寸未提供のためのデモ寸法（cm）。本番では採寸値に置き換え、demo を false にする。",
+    "demo": true,
+    "tee": {
+      "S":  { "length": 68, "chest": 52, "shoulder": 46, "sleeve": 21 },
+      "M":  { "length": 71, "chest": 55, "shoulder": 49, "sleeve": 22 },
+      "L":  { "length": 74, "chest": 58, "shoulder": 52, "sleeve": 23 },
+      "XL": { "length": 77, "chest": 61, "shoulder": 55, "sleeve": 24 }
+    },
+    "hoodie": {
+      "S":  { "length": 65, "chest": 57, "shoulder": 52, "sleeve": 56 },
+      "M":  { "length": 68, "chest": 60, "shoulder": 55, "sleeve": 58 },
+      "L":  { "length": 71, "chest": 63, "shoulder": 58, "sleeve": 60 },
+      "XL": { "length": 74, "chest": 66, "shoulder": 61, "sleeve": 62 }
+    }
+  },
+  "markets": [
+    { "code": "JP", "nameJa": "日本", "nameEn": "Japan", "checkoutCurrency": "JPY", "methods": ["visa", "mastercard", "paypay", "paypal", "konbini"], "shipping": null, "dispatch": null, "delivery": null, "duties": "none", "returnsUrl": null, "testShipping": 800 },
+    { "code": "US", "nameJa": "アメリカ", "nameEn": "United States", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 3200 },
+    { "code": "GB", "nameJa": "イギリス", "nameEn": "United Kingdom", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 3200 },
+    { "code": "DE", "nameJa": "ドイツ", "nameEn": "Germany", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 3200 },
+    { "code": "FR", "nameJa": "フランス", "nameEn": "France", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 3200 },
+    { "code": "AU", "nameJa": "オーストラリア", "nameEn": "Australia", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 3000 },
+    { "code": "CA", "nameJa": "カナダ", "nameEn": "Canada", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 3200 },
+    { "code": "TW", "nameJa": "台湾", "nameEn": "Taiwan", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 2000 },
+    { "code": "HK", "nameJa": "香港", "nameEn": "Hong Kong", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 2000 },
+    { "code": "SG", "nameJa": "シンガポール", "nameEn": "Singapore", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 2200 },
+    { "code": "KR", "nameJa": "韓国", "nameEn": "South Korea", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 2000 }
+  ],
+  "donation": {
+    "rate": 0.10,
+    "startMonth": null,
+    "timezone": "Asia/Tokyo",
+    "voteDeadline": "翌月7日 23:59 JST（初期案）",
+    "votesPerPaidOrder": 1,
+    "status": "proposal",
+    "months": {
+      "2026-12": {
+        "candidates": [
+          {
+            "id": "jspca",
+            "nameJa": "公益財団法人 日本動物愛護協会",
+            "nameEn": "Japan Society for the Prevention of Cruelty to Animals (JSPCA)",
+            "aboutJa": "動物の適正な飼育や動物福祉のための活動を支える。",
+            "aboutEn": "Supports responsible pet care and animal-welfare work in Japan.",
+            "url": "https://jspca.or.jp/kihu.html"
+          },
+          {
+            "id": "katariba",
+            "nameJa": "認定NPO法人カタリバ",
+            "nameEn": "Katariba (certified NPO)",
+            "aboutJa": "困難を抱える10代に居場所や学ぶ機会を届ける。",
+            "aboutEn": "Gives teenagers facing hardship a place to belong and chances to learn.",
+            "url": "https://www.katariba.or.jp/donate/"
+          },
+          {
+            "id": "pwj",
+            "nameJa": "ピースウィンズ・ジャパン",
+            "nameEn": "Peace Winds Japan",
+            "aboutJa": "災害時の緊急支援を支える（受付中の災害緊急支援の使途を選ぶ）。",
+            "aboutEn": "Supports emergency disaster relief (donation directed to an open disaster-relief appeal).",
+            "url": "https://peace-winds.org/support"
+          }
+        ]
+      }
+    },
+    "reports": []
+  }
+}
