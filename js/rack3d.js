@@ -316,8 +316,8 @@ window.Rack3D = (() => {
       sideTextures[kind] = loadTex(base + 'tex/cloth-' + kind + '-side.webp', done);
     }
     products.forEach(p => {
-      if (!geo[p.id]) return;
-      meshes[p.id] = buildGarment(p, geo[p.id]);
+      if (!geo[p.geometryTemplate || p.id]) return;
+      meshes[p.id] = buildGarment(p, geo[p.geometryTemplate || p.id]);
       pending += 2;
       textures[p.id] = {
         front: loadTex(base + 'tex/' + p.id + '-front.webp', done),

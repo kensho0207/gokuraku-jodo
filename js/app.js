@@ -21,7 +21,7 @@
     slots: new Map(),          // k -> { yaw, off, tween }
     geo: null, three: false,
   };
-  const SIDE = 70 * Math.PI / 180;
+  const SIDE = 64 * Math.PI / 180;
   const TURN_MS = 480;
 
   function layout() {
@@ -30,7 +30,7 @@
     const S = Math.round(mobile ? Math.min(W * 0.80, H * 0.45) : Math.min(H * 0.60, W * 0.34));
     const railY = Math.round(hdr + (mobile ? 14 : 22));
     const rackH = Math.round(railY + S * 0.99 + (mobile ? 26 : 30));
-    rack.geo = { W, H, mobile, S, railY, rackH, pitch: S * (mobile ? 0.25 : 0.235), open: S * (mobile ? 0.33 : 0.30) };
+    rack.geo = { W, H, mobile, S, railY, rackH, pitch: S * (mobile ? 0.56 : 0.52), open: S * (mobile ? 0.33 : 0.30) };
     document.documentElement.style.setProperty('--rackH', rackH + 'px');
     if (rack.three) Rack3D.resize(W, rackH, { S, railY });
   }
@@ -39,7 +39,7 @@
     const p = P[mod(k, N)];
     const isSel = rack.open && rack.sel === k;
     return {
-      yaw: isSel ? (p.rackView === 'back' ? Math.PI : 0) : SIDE,
+      yaw: isSel ? (p.rackView === 'back' ? Math.PI : 0) : (p.rackView === 'back' ? Math.PI - SIDE : SIDE),
       off: rack.open && rack.sel !== null && k !== rack.sel ? Math.sign(k - rack.sel) * rack.geo.open : 0,
     };
   }
@@ -629,7 +629,6 @@
     return owned;
   }
   function updateCollectionLink() {
-    $('myRackLink').hidden = ownedProducts().size === 0;
     $('myRackLink').textContent = I18N.lang === 'ja' ? 'マイラック' : 'My Rack';
   }
   function renderCollection() {
@@ -641,7 +640,7 @@
       box.innerHTML = heading + '<p>' + (ja ? '購入者の方は、入金確定後にラックを開けます。' : 'Your rack opens after a confirmed purchase.') + '</p>' + back;
     } else {
       const slots = P.map(p => owned.has(p.id)
-        ? '<li><a href="#item-' + esc(p.id) + '"><img src="catalog/collection/' + esc(p.id) + '.webp" alt=""><span>' + esc(I18N.name(p)) + '</span></a></li>'
+        ? '<li><a href="#item-' + esc(p.id) + '"><img src="catalog/' + esc(p.collectionImage || ('collection/' + p.id + '.webp')) + '" alt=""><span>' + esc(I18N.name(p)) + '</span></a></li>'
         : '<li class="unowned" aria-label="' + (ja ? '未所持' : 'Uncollected') + '"><span aria-hidden="true">?</span></li>');
       box.innerHTML = heading + '<p>' + owned.size + ' / ' + P.length + (ja ? ' 着をコレクション' : ' collected') + '</p><ul class="personal-rail">' + slots.join('') + '</ul>' + back;
       // 狭い画面では、最初に掛かっている服がレールの中央に来るように送る。

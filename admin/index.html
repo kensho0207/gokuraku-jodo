@@ -1,0 +1,9 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>商品管理 | 極楽浄土</title><link rel="stylesheet" href="style.css">
+<header><strong>極 楽 浄 土</strong><a href="../">ショップを見る ↗</a></header>
+<main><h1>商品管理</h1><label>編集する商品<select id="pick"></select></label>
+<form id="editor"><fieldset id="fields"><label id="baseLabel">型と色の見本<select id="base"></select></label>
+<label>商品名<input id="titleJa" required maxlength="100"></label><label>英語の商品名<input id="titleEn" maxlength="100"></label><label>価格（円）<input id="price" type="number" inputmode="numeric" min="1" max="9999999" step="1" required></label>
+<label>ラックでこちらを向く面<select id="face"><option value="front">表</option><option value="back">背中</option></select></label>
+<h2>商品画像</h2><p>前後は見本と同じ余白・形の透過画像を選んでください。着画には、この商品を着た男女ペアのCGを使います。</p><div id="pictures"></div>
+<details><summary>GitHubへの保存設定</summary><label>このリポジトリの更新用トークン<input type="password" id="key" autocomplete="off" spellcheck="false"></label><p>自分のGitHubアカウントで、このリポジトリだけに Contents の読み書きを許可した fine-grained token を使用します。入力はこのタブでのみ保持します。</p></details>
+<button id="save">変更を公開</button></fieldset></form><p id="status" role="status" aria-live="polite"></p></main><script src="editor.js"></script></html>

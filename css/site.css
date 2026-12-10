@@ -337,3 +337,9 @@ img { max-width: 100%; display: block; }
 .personal-rail { --slot: clamp(115px, 30vw, 175px); gap: 0; border-top: 0; }
 .personal-rail li { position: relative; flex-basis: var(--slot); }
 .personal-rail li::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--slot) / 30); height: 1px; background: #8a8175; pointer-events: none; }
+.hdr { display: grid; grid-template-columns: auto minmax(0,1fr) auto; }
+#myRackLink { justify-self: center; white-space: nowrap; }
+@media(max-width:540px) {
+  .hdr:has(#myRackLink) .hdr-nav { gap: 0; }
+  .hdr .hdr-btn { padding-inline: 6px; letter-spacing: .06em; }
+}

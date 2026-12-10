@@ -143,8 +143,8 @@ window.I18N = (() => {
     set(l) { lang = l === 'ja' ? 'ja' : 'en'; try { localStorage.setItem('grjd.lang', lang); } catch (e) {} document.documentElement.lang = lang; },
     t(k) { return (S[lang] && S[lang][k]) ?? S.ja[k] ?? k; },
     other(k) { const o = lang === 'ja' ? 'en' : 'ja'; return S[o][k]; },
-    name(p) { return lang === 'ja' ? p.name : (NAMES_EN[p.id] || p.name); },
-    altName(p) { return lang === 'ja' ? (NAMES_EN[p.id] || '') : p.name; },
+    name(p) { return lang === 'ja' ? p.name : (p.nameEn || NAMES_EN[p.id] || p.name); },
+    altName(p) { return lang === 'ja' ? (p.nameEn || NAMES_EN[p.id] || '') : p.name; },
     yen(n) { return '¥' + Number(n).toLocaleString('ja-JP'); },
   };
 })();
