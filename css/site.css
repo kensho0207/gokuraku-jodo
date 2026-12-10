@@ -343,3 +343,55 @@ img { max-width: 100%; display: block; }
   .hdr:has(#myRackLink) .hdr-nav { gap: 0; }
   .hdr .hdr-btn { padding-inline: 6px; letter-spacing: .06em; }
 }
+
+/* ---------- 画面を開いている間はヘッダーに地色を敷き、見出しと重ならないようにする ---------- */
+body.in-co .hdr { background: var(--floor); border-bottom: 1px solid var(--line); }
+
+/* ---------- クーポン ---------- */
+.coupon { padding: 16px 0 4px; display: grid; gap: 8px; }
+.coupon-label { margin: 0; font-size: 12px; letter-spacing: .14em; color: var(--muted); }
+.coupon-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin: 0; }
+.coupon-form input { min-height: 46px; min-width: 0; background: #0f0e10; border: 1px solid #4a4642; color: var(--ink); padding: 0 12px; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; border-radius: 0; }
+.coupon-form input::placeholder { text-transform: none; letter-spacing: .02em; color: #6f6962; }
+.coupon-form input:focus { outline: 2px solid var(--light); outline-offset: 1px; }
+.coupon-form .btn { min-height: 46px; padding: 0 22px; }
+.coupon-msg { margin: 0; font-size: 12px; line-height: 1.6; }
+.coupon-msg.err, .err { color: #ff8a73; }
+.coupon-applied { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; border: 1px solid #6e8f68; padding: 10px 12px; font-size: 12.5px; }
+.coupon-applied.warn { border-color: #b3734f; }
+.coupon-code { font-weight: 700; letter-spacing: .1em; }
+.coupon-state strong { color: var(--ink); white-space: nowrap; }
+.coupon-applied .link { min-height: 44px; padding: 0 6px; }
+.sum dd.disc, td.disc { color: #9fd49a; }
+
+/* ---------- 購入完了：その場で投票 ---------- */
+.done-meta { margin: 0 0 12px; font-size: 13.5px; }
+.done-vote { border: 1px solid var(--light); padding: 18px 18px 14px; margin: 18px 0; }
+.done-vote h2 { margin: 0 0 8px; font-family: var(--serif); font-size: 20px; }
+.done-vote .opt { font-family: var(--sans, inherit); font-size: 11px; letter-spacing: .12em; color: var(--muted); border: 1px solid var(--line); padding: 1px 6px; vertical-align: 3px; margin-left: 6px; }
+.done-vote > p { font-size: 13px; }
+.vote-state { padding: 10px 12px; background: #1c1a1d; border-left: 2px solid var(--light); outline: none; }
+.vote-state.ok { border-left-color: #6e8f68; }
+.vote-state.wait { border-left-color: #b3734f; }
+.pick-list { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 10px; }
+.pick-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; border: 1px solid var(--line); padding: 12px 12px 12px 14px; }
+.pick-list li.sel { border-color: var(--shu); background: rgba(217, 68, 43, .07); }
+.pick-list li.chosen { border-color: #6e8f68; }
+.pl-text strong { display: block; font-size: 14px; }
+.pl-text span { display: block; color: var(--muted); font-size: 12.5px; margin: 2px 0 4px; }
+.pl-text a { font-size: 12px; color: var(--light); }
+.pick-btn { min-width: 84px; min-height: 48px; padding: 0 14px; background: transparent; border: 1px solid #7d746a; color: var(--ink); font-size: 14px; letter-spacing: .08em; cursor: pointer; }
+.pick-btn[aria-pressed="true"] { background: var(--shu); border-color: var(--shu); color: #fff; font-weight: 600; }
+.pick-btn:focus-visible { outline: 2px solid var(--light); outline-offset: 2px; }
+.pick-mark { font-size: 12px; color: #9fd49a; border: 1px solid #6e8f68; padding: 6px 10px; white-space: nowrap; }
+#doneVoteSubmit { min-height: 52px; font-size: 15px; }
+#doneVoteSubmit:disabled { opacity: .45; cursor: default; }
+.done-vote .small, .small { font-size: 12px; }
+.done-order { margin: 6px 0 16px; }
+.done-order summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 13px; letter-spacing: .08em; }
+@media (max-width: 760px) {
+  .done-vote { padding: 16px 14px 12px; margin: 14px -4px; }
+  .pick-list li { padding: 12px 10px 12px 12px; gap: 10px; }
+  .pick-btn { min-width: 72px; }
+  .bag-side { padding-bottom: calc(var(--footH, 300px) + 20px); }
+}

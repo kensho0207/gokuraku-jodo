@@ -11,7 +11,10 @@
     get(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } },
     set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   };
-  const { Cart, Market, Server } = Commerce;
+  const { Cart, Market, Server, Coupon } = Commerce;
+  const LL = (ja, en) => I18N.lang === 'ja' ? ja : en;
+  const jstDate = (ts, withTime) => { const d = new Date(ts + 9 * 3600e3); const y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, day = d.getUTCDate(), hh = String(d.getUTCHours()).padStart(2, '0'), mm = String(d.getUTCMinutes()).padStart(2, '0');
+    return I18N.lang === 'ja' ? `${y}年${m}月${day}日${withTime ? ` ${hh}:${mm}` : ''}` : `${d.toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' })}${withTime ? ` ${hh}:${mm} JST` : ''}`; };
   let P = [], N = 0, byId = {};
   const view = { name: 'home', id: null, pushed: false };
 
@@ -323,6 +326,7 @@
     OVERLAYS.forEach(n => { $(n).hidden = n !== name; });
     document.body.classList.toggle('locked', !!name);
     document.body.classList.toggle('in-view', !!name);
+    document.body.classList.toggle('in-co', !!name && $(name).classList.contains('co'));   // 読み物の画面はヘッダーに地色
     $('home').setAttribute('aria-hidden', name ? 'true' : 'false');
     if (!name) { $('home').removeAttribute('aria-hidden'); }
   }
@@ -520,14 +524,73 @@
     sel.value = Market.code;
   }
   $('marketSel').addEventListener('change', (e) => { Market.set(e.target.value); renderSum(); });
+  const testMode = () => Catalog.shop.mode === 'test' || Catalog.shop.commerce.provider === 'test';
+  /* いまのカートのクーポン判定。テスト版はブラウザ内で、本番は決済開始時に Shopify が判定 */
+  function couponNow() {
+    const code = Coupon.code; if (!code) return null;
+    if (!testMode()) return { pendingShopify: true, code };
+    return Coupon.evaluate(code, Cart.subtotal(), Market.code);
+  }
+  function couponMessage(r) {
+    const d = r.def || {};
+    switch (r.error) {
+      case 'empty': return LL('クーポンコードを入力してください。', 'Please enter a coupon code.');
+      case 'not_found': return LL('このクーポンコードは見つかりません。入力内容をご確認ください。', 'We couldn’t find this coupon code. Please check and try again.');
+      case 'expired': return LL(`このクーポンは有効期限（${jstDate(Date.parse(d.endsAt))}）が過ぎています。`, `This coupon expired on ${jstDate(Date.parse(d.endsAt))}.`);
+      case 'not_started': return LL(`このクーポンは${jstDate(Date.parse(d.startsAt))}から使えます。`, `This coupon can be used from ${jstDate(Date.parse(d.startsAt))}.`);
+      case 'market': return LL('このクーポンは、選んでいる配送先では使えません。', 'This coupon can’t be used for the selected destination.');
+      case 'min_subtotal': return LL(`商品小計${yen(d.minSubtotalJPY)}以上で使えます（あと${yen(r.short)}）。`, `Available on merchandise subtotals of ${yen(d.minSubtotalJPY)} or more (${yen(r.short)} to go).`);
+      case 'empty_cart': return LL('カートに商品を入れてから適用してください。', 'Add an item before applying a coupon.');
+      case 'coupon_rejected': return LL('このクーポンは決済サービス側で使えないと判定されました。削除してから進んでください。', 'The checkout service declined this coupon. Remove it to continue.');
+      default: return LL('クーポンを確認できませんでした。', 'We couldn’t check this coupon.');
+    }
+  }
+  let couponNote = null;      // 直近の適用操作の結果（エラー表示用）
+  function renderCoupon() {
+    const box = $('couponBox'); if (!box) return;
+    const r = couponNow();
+    const lab = (d) => d ? esc(I18N.lang === 'ja' ? d.labelJa : d.labelEn) : '';
+    if (r && (r.ok || r.pendingShopify || r.error)) {
+      const ok = r.ok || r.pendingShopify;
+      box.innerHTML = `<p class="coupon-label">${esc(LL('クーポン', 'Coupon'))}</p>
+        <div class="coupon-applied ${ok ? '' : 'warn'}"><span class="coupon-code">${esc(r.code)}</span>
+          <span class="coupon-state">${r.ok ? `${esc(LL('適用中', 'Applied'))} · ${lab(r.def)} <strong>−${yen(r.amount)}</strong>` : r.pendingShopify ? esc(LL('決済画面で適用されます（割引額は決済サービスが確定）', 'Applied at checkout (the checkout service confirms the amount)')) : esc(LL('条件を満たしていないため、適用されていません', 'Not applied — conditions not met'))}</span>
+          <button type="button" class="link" id="couponRemove">${esc(LL('削除', 'Remove'))}</button></div>
+        ${r.error ? `<p class="coupon-msg err" role="alert">${esc(couponMessage(r))}</p>` : (couponNote && couponNote.error ? `<p class="coupon-msg err" role="alert">${esc(couponMessage(couponNote))}</p>` : '')}`;
+      $('couponRemove').addEventListener('click', () => { Coupon.clear(); couponNote = null; renderSum(); $('couponInput')?.focus(); });
+      return;
+    }
+    const keep = $('couponInput') ? $('couponInput').value : '';
+    box.innerHTML = `<label class="coupon-label" for="couponInput">${esc(LL('クーポンコード', 'Coupon code'))}</label>
+      <form class="coupon-form" id="couponForm" novalidate>
+        <input id="couponInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="${esc(LL('例：GRJD10', 'e.g. GRJD10'))}" aria-describedby="couponMsg">
+        <button type="submit" class="btn btn-line" id="couponApply">${esc(LL('適用', 'Apply'))}</button>
+      </form>
+      <p class="coupon-msg ${couponNote && couponNote.error ? 'err' : 'muted'}" id="couponMsg" role="${couponNote && couponNote.error ? 'alert' : 'status'}">${couponNote && couponNote.error ? esc(couponMessage(couponNote)) : (testMode() ? esc(LL('テスト用：GRJD10 / WELCOME1000（¥15,000以上）/ JAPAN500（日本のみ）/ AUTUMN2026（期限切れ）', 'Test codes: GRJD10 / WELCOME1000 (¥15,000+) / JAPAN500 (Japan only) / AUTUMN2026 (expired)')) : '')}</p>`;
+    $('couponInput').value = keep;
+    $('couponForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = $('couponInput').value;
+      if (!testMode()) { if (Coupon.norm(code)) { Coupon.set(code); couponNote = null; } else couponNote = { error: 'empty' }; renderSum(); return; }
+      const res = Coupon.evaluate(code, Cart.subtotal(), Market.code);
+      if (res.ok) { Coupon.set(res.code); couponNote = null; renderSum(); $('couponRemove')?.focus(); }
+      else { couponNote = res; renderSum(); const i = $('couponInput'); i.focus(); i.select(); }
+    });
+  }
   function renderSum() {
     const m = Market.current;
     const sub = Cart.subtotal();
-    const ship = m.shipping;
-    $('bagSum').innerHTML = `<dt>${esc(T('subtotal'))}</dt><dd>${yen(sub)}</dd>
-      <dt>${esc(T('shippingLine'))}（${esc(I18N.lang === 'ja' ? m.nameJa : m.nameEn)}）</dt><dd>${ship ? esc(ship) : esc(I18N.lang === 'ja' ? '未登録' : 'not set')}</dd>
-      <dt>${esc(T('total'))}</dt><dd class="grand">${ship ? '' : yen(sub) + ' +'}</dd>
-      <dt></dt><dd class="muted" style="font-size:11px">${esc(ship ? '' : T('totalTBD'))} · ${esc(T('checkoutCurrency'))}: ${esc(m.checkoutCurrency || T('notSet'))}</dd>`;
+    const r = couponNow();
+    const disc = r && r.ok ? r.amount : 0;
+    const ship = testMode() ? m.testShipping : null;       // 本番の送料は決済画面で配送先から確定
+    renderCoupon();
+    $('bagSum').innerHTML = `<dt>${esc(LL('商品小計（割引前）', 'Merchandise subtotal (before discount)'))}</dt><dd id="sumSub">${yen(sub)}</dd>
+      ${disc ? `<dt>${esc(LL('割引', 'Discount'))}（${esc(r.code)}）</dt><dd class="disc" id="sumDisc">−${yen(disc)}</dd>` : ''}
+      <dt>${esc(T('shippingLine'))}（${esc(I18N.lang === 'ja' ? m.nameJa : m.nameEn)}${ship != null ? esc(LL('・テスト用の仮送料', ' · test placeholder')) : ''}）</dt><dd id="sumShip">${ship != null ? yen(ship) : esc(LL('決済画面で確定', 'Calculated at checkout'))}</dd>
+      <dt>${esc(LL('支払い総額', 'Total'))}</dt><dd class="grand" id="sumTotal">${yen(sub - disc + (ship || 0))}${ship != null ? '' : ' +'}</dd>
+      <dt></dt><dd class="muted" style="font-size:11px">${esc(T('checkoutCurrency'))}: ${esc(m.checkoutCurrency || T('notSet'))}${disc ? ' · ' + esc(LL('寄付は割引後の商品代金が基準', 'Donation is based on merchandise after discount')) : ''}</dd>`;
+    // スマホでは下部の購入欄が固定表示。その高さだけ余白を取り、クーポン欄が隠れないようにする
+    requestAnimationFrame(() => { const f = $('bagFoot'); if (f && !f.hidden) $('bag').style.setProperty('--footH', f.offsetHeight + 'px'); });
     $('bagMethods').textContent = `${T('methods')}: ` + m.methods.map(x => Commerce.METHODS[x][I18N.lang]).join(' · ');
     $('bagCheckout').textContent = T('checkout');
   }
@@ -546,8 +609,13 @@
   }
   $('bagCheckout').addEventListener('click', async () => {
     if (!Cart.lines.length) return;
-    const r = await Commerce.startCheckout();
+    const btn = $('bagCheckout'); if (btn.disabled) return; btn.disabled = true;
+    let r;
+    try { r = await Commerce.startCheckout(); } catch (e) { r = { error: 'cart_failed' }; }
+    btn.disabled = false;
     if (r.redirected) return;
+    if (r.error === 'coupon_rejected') { couponNote = { error: 'coupon_rejected' }; renderSum(); $('couponBox').scrollIntoView({ block: 'center' }); return; }
+    if (r.error) { couponNote = null; alert(LL('決済画面を開けませんでした。時間をおいてもう一度お試しください。', 'We couldn’t open checkout. Please try again later.')); return; }
     go('#checkout');
   });
 
@@ -560,9 +628,10 @@
     const nm = (id) => I18N.name(byId[id]);
     sum.innerHTML = `<table><thead><tr><th>${I18N.lang === 'ja' ? '商品' : 'Item'}</th><th>${esc(T('size'))}</th><th class="r">${I18N.lang === 'ja' ? '数量' : 'Qty'}</th><th class="r">${esc(T('unit'))}</th><th class="r">${I18N.lang === 'ja' ? '小計' : 'Line'}</th></tr></thead>
       <tbody>${pl.lines.map(l => `<tr data-variant="${esc(l.merchandiseId)}"><td>${esc(nm(l.productId))}<br><span class="muted" style="font-size:11px">${esc([T(l.color), T(l.style)].join(' / '))} · ${esc(l.merchandiseId)}</span></td><td>${esc(l.size)}</td><td class="r">${l.quantity}</td><td class="r">${yen(l.unitPriceJPY)}</td><td class="r">${yen(l.unitPriceJPY * l.quantity)}</td></tr>`).join('')}
-      <tr><td colspan="4">${esc(T('subtotal'))}</td><td class="r" id="coSub">${yen(pl.subtotalJPY)}</td></tr>
+      <tr><td colspan="4">${esc(LL('商品小計（割引前）', 'Merchandise subtotal (before discount)'))}</td><td class="r" id="coSub">${yen(pl.subtotalJPY)}</td></tr>
+      ${pl.discountJPY ? `<tr><td colspan="4">${esc(LL('割引', 'Discount'))}（${esc(pl.discountCodes.join(', '))}）</td><td class="r disc" id="coDisc">−${yen(pl.discountJPY)}</td></tr>` : ''}
       <tr><td colspan="4">${esc(T('shippingLine'))} — ${esc(I18N.lang === 'ja' ? m.nameJa : m.nameEn)} <span class="muted">（${I18N.lang === 'ja' ? 'テスト用の仮送料' : 'test placeholder'}）</span></td><td class="r">${yen(m.testShipping)}</td></tr>
-      <tr class="tot"><td colspan="4">${esc(T('total'))}</td><td class="r" id="coTotal">${yen(pl.subtotalJPY + m.testShipping)}</td></tr></tbody></table>
+      <tr class="tot"><td colspan="4">${esc(LL('支払い総額', 'Total'))}</td><td class="r" id="coTotal">${yen(pl.subtotalJPY - (pl.discountJPY || 0) + m.testShipping)}</td></tr></tbody></table>
       <p class="muted" style="font-size:12px">${esc(T('checkoutCurrency'))}: ${esc(pl.currency || (T('notSet') + ' → JPY (test)'))}</p>`;
     const methods = m.methods;
     const cardBrands = methods.filter(x => x === 'visa' || x === 'mastercard');
@@ -600,8 +669,8 @@
       if (res.error) { $('coErr').textContent = res.error === 'declined' ? T('declined') : res.error; btn.disabled = false; return; }
       const o = res.order;
       if (o.collectionBuyer === buyer.key) ss.set('grjd.collection.buyer', buyer);
-      if (method !== 'konbini') await Server.webhook({ id: 'evt_' + o.id + '_paid', type: 'payment.paid', orderId: o.id });
-      Cart.clear(); updateBagCount();
+      if (method !== 'konbini') { const w = await Server.webhook({ id: 'evt_' + o.id + '_paid', type: 'payment.paid', orderId: o.id }); if (w.token) ss.set('grjd.vote.' + o.id, w.token); }
+      Cart.clear(); Coupon.clear(); couponNote = null; updateBagCount();
       try { sessionStorage.removeItem('grjd.checkout'); } catch (_) {}
       go('#order-' + o.id, true);
     };
@@ -623,7 +692,7 @@
     const owned = new Set();
     if (!buyer || Catalog.shop.mode !== 'test' || Catalog.shop.commerce.provider !== 'test') return owned;
     for (const o of Object.values(Server.db.orders)) {
-      if (o.collectionBuyer !== buyer.key || o.status !== 'paid' || o.refunded >= o.subtotal) continue;
+      if (o.collectionBuyer !== buyer.key || o.status !== 'paid' || o.refunded >= Commerce.netMerch(o)) continue;
       for (const line of o.lines) if (byId[line.productId]) owned.add(line.productId);
     }
     return owned;
@@ -652,27 +721,85 @@
     }
     $('collectionTitle').focus({ preventScroll: true });
   }
-  /* ================= 注文完了 ================= */
+  /* ================= 注文完了（その場で寄付先に投票） ================= */
   function renderDone(id) {
     const d = Server.db; const o = d.orders[id];
-    const L = (ja, en) => I18N.lang === 'ja' ? ja : en;
     const box = $('doneBody');
     if (!o) { box.innerHTML = `<p>${esc(T('voteInvalid'))}</p>`; return; }
-    const mail = d.inbox.filter(m => m.orderId === id);
+    const title = o.status === 'paid' ? T('paid') : o.status === 'pending' ? T('pending') : o.status === 'refunded' ? LL('返金済みのご注文', 'Refunded order') : o.status === 'expired' ? LL('お支払い期限切れ', 'Payment period ended') : o.status;
     box.innerHTML = `<p class="test-banner">${esc(T('testBanner'))}</p>
-      <h1 class="co-title" id="doneTitle" tabindex="-1">${esc(o.status === 'paid' ? T('paid') : o.status === 'pending' ? T('pending') : o.status)}</h1>
-      <p>${esc(T('orderNo'))}: <strong>${esc(o.id)}</strong> · <span class="status-chip ${esc(o.status)}">${esc(o.status)}</span> · ${esc(o.method)}${o.card ? ` (${esc(o.card.brand)} •••• ${esc(o.card.last4)}, ${esc(o.card.issuer)})` : ''}</p>
-      ${ownedProducts().size ? '<p><a class="btn" href="#collection">' + esc(L('マイラックを見る', 'Open my rack')) + '</a></p>' : ''}
-      <table class="tbl"><tbody>${o.lines.map(l => `<tr><td>${esc(I18N.name(byId[l.productId]))}</td><td>${esc(l.size)}</td><td class="r">×${l.quantity}</td><td class="r">${yen(l.unitPriceJPY * l.quantity)}</td></tr>`).join('')}
-      <tr><td colspan="3">${esc(T('subtotal'))}</td><td class="r">${yen(o.subtotal)}</td></tr><tr><td colspan="3">${esc(T('shippingLine'))} (test)</td><td class="r">${yen(o.shipping)}</td></tr><tr><td colspan="3"><strong>${esc(T('total'))}</strong></td><td class="r"><strong>${yen(o.total)}</strong></td></tr></tbody></table>
-      ${o.status === 'pending' ? `<div class="note-box"><h3>${esc(L('コンビニでのお支払い', 'Pay at a convenience store'))}</h3><p>${esc(L('受付番号', 'Payment number'))}: ${esc(o.slip)}</p><p class="muted">${esc(L('入金が確認されるまで投票のご案内は届きません。', 'The voting link is sent only after the payment arrives.'))}</p>
+      <h1 class="co-title" id="doneTitle" tabindex="-1">${esc(title)}</h1>
+      <p class="done-meta">${esc(T('orderNo'))}: <strong>${esc(o.id)}</strong> · <span class="status-chip ${esc(o.status)}">${esc(o.status)}</span> · ${esc(o.method)}${o.card ? ` (${esc(o.card.brand)} •••• ${esc(o.card.last4)}, ${esc(o.card.issuer)})` : ''}</p>
+      ${o.status === 'pending' ? `<div class="note-box"><h3>${esc(LL('コンビニでのお支払い', 'Pay at a convenience store'))}</h3><p>${esc(LL('受付番号', 'Payment number'))}: ${esc(o.slip)}</p>
         <button type="button" class="btn btn-line" id="doneRecord">${esc(T('recordPayment'))}</button></div>` : ''}
-      <div class="inbox" id="doneInbox"><h3 style="margin:0 0 6px;font-size:13px">${esc(T('voteMail'))}</h3>${mail.length ? mail.map(m => `<p style="margin:4px 0">${esc(I18N.lang === 'ja' ? m.subjectJa : m.subjectEn)} → <a href="${esc(m.link)}">${esc(L('投票ページを開く', 'Open voting page'))}</a></p>`).join('') : `<p class="muted" style="margin:0">${esc(L('（まだ届いていません）', '(nothing yet)'))}</p>`}</div>
-      <p class="muted" style="font-size:12px">${esc(T('voteOptional'))}</p>
+      <section class="done-vote" id="doneVote" aria-labelledby="doneVoteTitle"></section>
+      <details class="done-order"><summary>${esc(LL('ご注文の内容', 'Order details'))}</summary>
+      <table class="tbl"><tbody>${o.lines.map(l => `<tr><td>${esc(I18N.name(byId[l.productId]))}</td><td>${esc(l.size)}</td><td class="r">×${l.quantity}</td><td class="r">${yen(l.unitPriceJPY * l.quantity)}</td></tr>`).join('')}
+      <tr><td colspan="3">${esc(LL('商品小計（割引前）', 'Merchandise subtotal (before discount)'))}</td><td class="r">${yen(o.subtotal)}</td></tr>
+      ${o.discount ? `<tr><td colspan="3">${esc(LL('割引', 'Discount'))}（${esc((o.discountCodes || []).join(', '))}）</td><td class="r">−${yen(o.discount)}</td></tr>` : ''}
+      <tr><td colspan="3">${esc(T('shippingLine'))} (test)</td><td class="r">${yen(o.shipping)}</td></tr><tr><td colspan="3"><strong>${esc(LL('支払い総額', 'Total'))}</strong></td><td class="r"><strong>${yen(o.total)}</strong></td></tr></tbody></table></details>
+      ${ownedProducts().size ? '<p><a class="btn btn-line" href="#collection">' + esc(LL('マイラックを見る', 'Open my rack')) + '</a></p>' : ''}
       <p><a href="#">${esc(T('backToRack'))}</a></p>`;
+    renderDoneVote(o.id);
     const rec = $('doneRecord');
-    if (rec) rec.addEventListener('click', async () => { await Server.webhook({ id: 'evt_' + o.id + '_paid', type: 'payment.paid', orderId: o.id }); renderDone(id); });
+    if (rec) rec.addEventListener('click', async () => {
+      const w = await Server.webhook({ id: 'evt_' + o.id + '_paid', type: 'payment.paid', orderId: o.id });
+      if (w.token) ss.set('grjd.vote.' + o.id, w.token);
+      renderDone(id);
+    });
     $('doneTitle').focus({ preventScroll: true });
+  }
+  function renderDoneVote(orderId, flash) {
+    const sec = $('doneVote'); if (!sec) return;
+    const st = Server.voteState(orderId);
+    const token = ss.get('grjd.vote.' + orderId);
+    const month = st.month || currentMonth();
+    const cs = (Catalog.shop.donation.months[month] || Catalog.shop.donation.months[currentMonth()]).candidates;
+    const deadline = Server.deadlineOf(month);
+    const canVote = st.state === 'open' && !!token;
+    const chosen = st.state === 'voted' ? st.candidateId : null;
+    const nm = (c) => I18N.lang === 'ja' ? c.nameJa : c.nameEn;
+    const msg = {
+      open: token ? LL(`寄付先を1つ選んで「投票する」を押してください。1注文につき1票、締切は${jstDate(deadline, true)}です。`, `Choose one organization and press “Vote”. One vote per order; voting closes ${jstDate(deadline, true)}.`)
+                  : LL('このご注文の投票は、ご案内メールのリンクから行えます。', 'You can vote for this order from the link in your email.'),
+      not_paid: LL('コンビニでのお支払いが確認されると、この画面（またはご案内メール）から投票できます。', 'Once your convenience-store payment is confirmed, you can vote here or from the link in your email.'),
+      voted: chosen ? LL(`投票済みです：「${nm(cs.find(c => c.id === chosen) || { nameJa: chosen, nameEn: chosen })}」に投票しました。`, `Vote recorded: “${nm(cs.find(c => c.id === chosen) || { nameJa: chosen, nameEn: chosen })}”.`) : '',
+      expired: LL(`投票期間（${jstDate(deadline, true)}まで）は終了しました。`, `Voting closed on ${jstDate(deadline, true)}.`),
+      refunded: LL('返金済みのご注文のため、投票はできません。', 'This order was refunded, so it can’t be used to vote.'),
+      order_expired: LL('お支払い期限が過ぎたため、このご注文では投票できません。', 'The payment period for this order ended, so it can’t be used to vote.'),
+      order_cancelled: LL('キャンセルされたご注文のため、投票はできません。', 'This order was cancelled, so it can’t be used to vote.'),
+      invalid: T('voteInvalid'),
+    }[st.state] || '';
+    const tone = st.state === 'voted' ? 'ok' : (st.state === 'open' ? '' : 'wait');
+    sec.innerHTML = `<h2 id="doneVoteTitle">${esc(LL('寄付先に投票', 'Vote for the donation'))} <span class="opt">${esc(LL('任意', 'optional'))}</span></h2>
+      <p class="muted">${esc(LL('毎月の商品売上（割引後・税抜）の10%を寄付します。お支払いが確定したご注文につき1票で、最も票が多い団体に寄付します。', 'We donate 10% of monthly merchandise sales (after discounts, excluding tax). Each paid order has one vote; the organization with the most votes receives the donation.'))}</p>
+      <p class="vote-state ${tone}" id="doneVoteState" role="status" tabindex="-1">${flash ? esc(T('voteDone')) + ' ' : ''}${esc(msg)}</p>
+      <ul class="pick-list" id="doneVoteList">${cs.map(c => `<li class="${chosen === c.id ? 'chosen' : ''}" data-c="${esc(c.id)}">
+          <div class="pl-text"><strong>${esc(nm(c))}</strong><span>${esc(I18N.lang === 'ja' ? c.aboutJa : c.aboutEn)}</span><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(T('officialSite'))} ↗</a></div>
+          ${canVote ? `<button type="button" class="pick-btn" aria-pressed="false" aria-label="${esc(nm(c))}${esc(LL('を選ぶ', ' — choose'))}">${esc(LL('選ぶ', 'Choose'))}</button>` : chosen === c.id ? `<span class="pick-mark">${esc(LL('投票済み', 'Voted'))}</span>` : ''}
+        </li>`).join('')}</ul>
+      ${canVote ? `<p class="err" id="doneVoteErr" role="alert"></p><button type="button" class="btn btn-light btn-block" id="doneVoteSubmit" disabled>${esc(LL('投票する', 'Vote'))}</button>
+        <p class="muted small">${esc(LL('選んだ後は変更できません。投票しなくても、お買い物や配送には影響しません。', 'Votes can’t be changed afterwards. Not voting doesn’t affect your order or delivery.'))}</p>` : ''}
+      <p class="small"><a href="#donation">${esc(T('donateHow'))} →</a></p>`;
+    if (!canVote) { if (flash) $('doneVoteState').focus({ preventScroll: false }); return; }
+    let pick = null;
+    sec.querySelectorAll('.pick-btn').forEach(b => b.addEventListener('click', () => {
+      pick = b.closest('li').dataset.c;
+      sec.querySelectorAll('#doneVoteList li').forEach(li => {
+        const on = li.dataset.c === pick; li.classList.toggle('sel', on);
+        const bb = li.querySelector('.pick-btn'); bb.setAttribute('aria-pressed', String(on)); bb.textContent = on ? LL('選択中', 'Selected') : LL('選ぶ', 'Choose');
+      });
+      $('doneVoteSubmit').disabled = false; $('doneVoteErr').textContent = '';
+    }));
+    $('doneVoteSubmit').addEventListener('click', async () => {
+      if (!pick) { $('doneVoteErr').textContent = LL('候補を1つ選んでください。', 'Please choose one organization.'); return; }
+      const btn = $('doneVoteSubmit'); btn.disabled = true;                // 二重送信防止
+      const r = await Server.vote(token, pick);
+      if (r.ok || r.error === 'used') { renderDoneVote(orderId, r.ok); return; }
+      if (r.error === 'not_paid' || r.error === 'expired' || r.error === 'refunded') { renderDoneVote(orderId); return; }
+      $('doneVoteErr').textContent = r.error === 'invalid_candidate' ? LL('この候補は選べません。', 'This organization can’t be chosen.') : T('voteInvalid');
+      btn.disabled = false;
+    });
   }
 
   /* ================= 投票 ================= */

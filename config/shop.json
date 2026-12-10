@@ -3,47 +3,332 @@
   "mode": "test",
   "priceCurrency": "JPY",
   "pricesIncludeTax": null,
-  "taxRateForDonationCalc": 0.10,
+  "taxRateForDonationCalc": 0.1,
   "commerce": {
     "provider": "test",
-    "shopify": { "storeDomain": null, "storefrontAccessToken": null, "apiVersion": "2025-07" },
-    "base": { "shopUrl": null, "productUrls": {} }
+    "shopify": {
+      "storeDomain": null,
+      "storefrontAccessToken": null,
+      "apiVersion": "2025-07"
+    },
+    "base": {
+      "shopUrl": null,
+      "productUrls": {}
+    },
+    "testCoupons": [
+      {
+        "_note": "テスト環境専用のクーポン。本番では使えません。本番のクーポンは Shopify 管理画面の「ディスカウント」で発行し、割引額と条件は Shopify の判定が正です。"
+      },
+      {
+        "code": "GRJD10",
+        "labelJa": "商品代金10%オフ",
+        "labelEn": "10% off merchandise",
+        "type": "percent",
+        "value": 10,
+        "endsAt": "2027-12-31T23:59:59+09:00"
+      },
+      {
+        "code": "WELCOME1000",
+        "labelJa": "¥15,000以上で¥1,000オフ",
+        "labelEn": "¥1,000 off orders of ¥15,000+",
+        "type": "fixed",
+        "value": 1000,
+        "minSubtotalJPY": 15000,
+        "endsAt": "2027-12-31T23:59:59+09:00"
+      },
+      {
+        "code": "JAPAN500",
+        "labelJa": "日本への配送で¥500オフ",
+        "labelEn": "¥500 off for delivery in Japan",
+        "type": "fixed",
+        "value": 500,
+        "markets": [
+          "JP"
+        ],
+        "endsAt": "2027-12-31T23:59:59+09:00"
+      },
+      {
+        "code": "AUTUMN2026",
+        "labelJa": "秋の15%オフ（終了）",
+        "labelEn": "Autumn 15% off (ended)",
+        "type": "percent",
+        "value": 15,
+        "endsAt": "2026-11-30T23:59:59+09:00"
+      },
+      {
+        "code": "NEWYEAR2027",
+        "labelJa": "新年10%オフ（2027年1月1日から）",
+        "labelEn": "New Year 10% off (from 1 Jan 2027)",
+        "type": "percent",
+        "value": 10,
+        "startsAt": "2027-01-01T00:00:00+09:00",
+        "endsAt": "2027-01-15T23:59:59+09:00"
+      }
+    ]
   },
   "sizes": {
-    "tee":    ["S", "M", "L", "XL"],
-    "hoodie": ["S", "M", "L", "XL"]
+    "tee": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "hoodie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
   },
   "demoMeasurements": {
     "_note": "実寸未提供のためのデモ寸法（cm）。本番では採寸値に置き換え、demo を false にする。",
     "demo": true,
     "tee": {
-      "S":  { "length": 68, "chest": 52, "shoulder": 46, "sleeve": 21 },
-      "M":  { "length": 71, "chest": 55, "shoulder": 49, "sleeve": 22 },
-      "L":  { "length": 74, "chest": 58, "shoulder": 52, "sleeve": 23 },
-      "XL": { "length": 77, "chest": 61, "shoulder": 55, "sleeve": 24 }
+      "S": {
+        "length": 68,
+        "chest": 52,
+        "shoulder": 46,
+        "sleeve": 21
+      },
+      "M": {
+        "length": 71,
+        "chest": 55,
+        "shoulder": 49,
+        "sleeve": 22
+      },
+      "L": {
+        "length": 74,
+        "chest": 58,
+        "shoulder": 52,
+        "sleeve": 23
+      },
+      "XL": {
+        "length": 77,
+        "chest": 61,
+        "shoulder": 55,
+        "sleeve": 24
+      }
     },
     "hoodie": {
-      "S":  { "length": 65, "chest": 57, "shoulder": 52, "sleeve": 56 },
-      "M":  { "length": 68, "chest": 60, "shoulder": 55, "sleeve": 58 },
-      "L":  { "length": 71, "chest": 63, "shoulder": 58, "sleeve": 60 },
-      "XL": { "length": 74, "chest": 66, "shoulder": 61, "sleeve": 62 }
+      "S": {
+        "length": 65,
+        "chest": 57,
+        "shoulder": 52,
+        "sleeve": 56
+      },
+      "M": {
+        "length": 68,
+        "chest": 60,
+        "shoulder": 55,
+        "sleeve": 58
+      },
+      "L": {
+        "length": 71,
+        "chest": 63,
+        "shoulder": 58,
+        "sleeve": 60
+      },
+      "XL": {
+        "length": 74,
+        "chest": 66,
+        "shoulder": 61,
+        "sleeve": 62
+      }
     }
   },
   "markets": [
-    { "code": "JP", "nameJa": "日本", "nameEn": "Japan", "checkoutCurrency": "JPY", "methods": ["visa", "mastercard", "paypay", "paypal", "konbini"], "shipping": null, "dispatch": null, "delivery": null, "duties": "none", "returnsUrl": null, "testShipping": 800 },
-    { "code": "US", "nameJa": "アメリカ", "nameEn": "United States", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 3200 },
-    { "code": "GB", "nameJa": "イギリス", "nameEn": "United Kingdom", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 3200 },
-    { "code": "DE", "nameJa": "ドイツ", "nameEn": "Germany", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 3200 },
-    { "code": "FR", "nameJa": "フランス", "nameEn": "France", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 3200 },
-    { "code": "AU", "nameJa": "オーストラリア", "nameEn": "Australia", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 3000 },
-    { "code": "CA", "nameJa": "カナダ", "nameEn": "Canada", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 3200 },
-    { "code": "TW", "nameJa": "台湾", "nameEn": "Taiwan", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 2000 },
-    { "code": "HK", "nameJa": "香港", "nameEn": "Hong Kong", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 2000 },
-    { "code": "SG", "nameJa": "シンガポール", "nameEn": "Singapore", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 2200 },
-    { "code": "KR", "nameJa": "韓国", "nameEn": "South Korea", "checkoutCurrency": null, "methods": ["visa", "mastercard", "paypal"], "shipping": null, "dispatch": null, "delivery": null, "duties": null, "returnsUrl": null, "testShipping": 2000 }
+    {
+      "code": "JP",
+      "nameJa": "日本",
+      "nameEn": "Japan",
+      "checkoutCurrency": "JPY",
+      "methods": [
+        "visa",
+        "mastercard",
+        "paypay",
+        "paypal",
+        "konbini"
+      ],
+      "shipping": null,
+      "dispatch": null,
+      "delivery": null,
+      "duties": "none",
+      "returnsUrl": null,
+      "testShipping": 800
+    },
+    {
+      "code": "US",
+      "nameJa": "アメリカ",
+      "nameEn": "United States",
+      "checkoutCurrency": null,
+      "methods": [
+        "visa",
+        "mastercard",
+        "paypal"
+      ],
+      "shipping": null,
+      "dispatch": null,
+      "delivery": null,
+      "duties": null,
+      "returnsUrl": null,
+      "testShipping": 3200
+    },
+    {
+      "code": "GB",
+      "nameJa": "イギリス",
+      "nameEn": "United Kingdom",
+      "checkoutCurrency": null,
+      "methods": [
+        "visa",
+        "mastercard",
+        "paypal"
+      ],
+      "shipping": null,
+      "dispatch": null,
+      "delivery": null,
+      "duties": null,
+      "returnsUrl": null,
+      "testShipping": 3200
+    },
+    {
+      "code": "DE",
+      "nameJa": "ドイツ",
+      "nameEn": "Germany",
+      "checkoutCurrency": null,
+      "methods": [
+        "visa",
+        "mastercard",
+        "paypal"
+      ],
+      "shipping": null,
+      "dispatch": null,
+      "delivery": null,
+      "duties": null,
+      "returnsUrl": null,
+      "testShipping": 3200
+    },
+    {
+      "code": "FR",
+      "nameJa": "フランス",
+      "nameEn": "France",
+      "checkoutCurrency": null,
+      "methods": [
+        "visa",
+        "mastercard",
+        "paypal"
+      ],
+      "shipping": null,
+      "dispatch": null,
+      "delivery": null,
+      "duties": null,
+      "returnsUrl": null,
+      "testShipping": 3200
+    },
+    {
+      "code": "AU",
+      "nameJa": "オーストラリア",
+      "nameEn": "Australia",
+      "checkoutCurrency": null,
+      "methods": [
+        "visa",
+        "mastercard",
+        "paypal"
+      ],
+      "shipping": null,
+      "dispatch": null,
+      "delivery": null,
+      "duties": null,
+      "returnsUrl": null,
+      "testShipping": 3000
+    },
+    {
+      "code": "CA",
+      "nameJa": "カナダ",
+      "nameEn": "Canada",
+      "checkoutCurrency": null,
+      "methods": [
+        "visa",
+        "mastercard",
+        "paypal"
+      ],
+      "shipping": null,
+      "dispatch": null,
+      "delivery": null,
+      "duties": null,
+      "returnsUrl": null,
+      "testShipping": 3200
+    },
+    {
+      "code": "TW",
+      "nameJa": "台湾",
+      "nameEn": "Taiwan",
+      "checkoutCurrency": null,
+      "methods": [
+        "visa",
+        "mastercard",
+        "paypal"
+      ],
+      "shipping": null,
+      "dispatch": null,
+      "delivery": null,
+      "duties": null,
+      "returnsUrl": null,
+      "testShipping": 2000
+    },
+    {
+      "code": "HK",
+      "nameJa": "香港",
+      "nameEn": "Hong Kong",
+      "checkoutCurrency": null,
+      "methods": [
+        "visa",
+        "mastercard",
+        "paypal"
+      ],
+      "shipping": null,
+      "dispatch": null,
+      "delivery": null,
+      "duties": null,
+      "returnsUrl": null,
+      "testShipping": 2000
+    },
+    {
+      "code": "SG",
+      "nameJa": "シンガポール",
+      "nameEn": "Singapore",
+      "checkoutCurrency": null,
+      "methods": [
+        "visa",
+        "mastercard",
+        "paypal"
+      ],
+      "shipping": null,
+      "dispatch": null,
+      "delivery": null,
+      "duties": null,
+      "returnsUrl": null,
+      "testShipping": 2200
+    },
+    {
+      "code": "KR",
+      "nameJa": "韓国",
+      "nameEn": "South Korea",
+      "checkoutCurrency": null,
+      "methods": [
+        "visa",
+        "mastercard",
+        "paypal"
+      ],
+      "shipping": null,
+      "dispatch": null,
+      "delivery": null,
+      "duties": null,
+      "returnsUrl": null,
+      "testShipping": 2000
+    }
   ],
   "donation": {
-    "rate": 0.10,
+    "rate": 0.1,
     "startMonth": null,
     "timezone": "Asia/Tokyo",
     "voteDeadline": "翌月7日 23:59 JST（初期案）",

@@ -33,3 +33,8 @@ python3 -m http.server 8765      # リポジトリ直下で
 ```
 python3 tools/prep.py catalog catalog    # scipy, numpy, Pillow が必要
 ```
+
+
+## 本番販売までの資料
+- `docs/PRODUCTION-READINESS.md`：本番の置き場所（GitHub Pages は通販サイトに使えない点）、決済方法ごとの条件と用意するもの、Shopify の設定手順、クーポン、購入者だけが投票できる接続、テスト済み／接続後に確認する範囲
+- `docs/CUSTOM-DOMAIN.md`：独自ドメインの DNS 設定と HTTPS（ドメイン購入後の手順）
