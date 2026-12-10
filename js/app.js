@@ -235,8 +235,17 @@
       });
       fig.append(dots);
     }
+    // 商品画像（表・裏）を同じ枠の中に出す（別ページには移らない）
+    const showProduct = (face, fade) => {
+      fig.dataset.kind = 'product'; fig.dataset.src = p[face]; fig.classList.add('contain');
+      label.className = 'm-label photo'; label.textContent = `${T('productImage')}（${T(face)}）`;
+      note.textContent = '';
+      const apply = () => { img.src = p[face]; img.alt = `${I18N.name(p)} — ${label.textContent}`; img.classList.remove('off'); };
+      if (fade && !reduce.matches) { img.classList.add('off'); setTimeout(apply, 160); } else apply();
+    };
+    const showItem = (i, fade) => { fig.classList.toggle('contain', !!opts.contain); show(i, fade); };
     show(0, !!opts.fade);
-    return { show, get items() { return items; } };
+    return { show: showItem, showProduct, get items() { return items; } };
   }
 
   /* ================= ラック直下 ================= */
@@ -376,10 +385,12 @@
       th.append(b);
     });
     ['front', 'back'].forEach(f => {
-      const a = document.createElement('a'); a.className = 'prod'; a.href = p[f]; a.target = '_blank'; a.rel = 'noopener';
-      a.setAttribute('aria-label', `${T('openImage')}（${T(f)}）↗`);
-      a.innerHTML = `<img src="${esc(Catalog.tex(p.id, f))}" alt="">`;
-      th.append(a);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'prod'; b.dataset.face = f;
+      b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-label', `${T('productImage')}（${T(f)}）`);
+      b.innerHTML = `<img src="${esc(Catalog.tex(p.id, f))}" alt="">`;
+      b.addEventListener('click', () => { dMedia.showProduct(f, true); th.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+      th.append(b);
     });
     // 色・型（同じ柄の4点）
     const group = p.design ? P.filter(q => q.design === p.design) : [];
