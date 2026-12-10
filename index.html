@@ -1,177 +1,122 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>極楽浄土 / GOKURAKU JODO</title>
-<meta name="claude:search" content="Preview of the Gokuraku Jodo apparel store. Thirteen hoodies and tees hang side-on as 3D garments on a metal rail over an ink-black backdrop with a slow champagne light; tapping one turns its printed side to the viewer. Below the rack are the brand motto, the Night Wanderer lantern story, on-model photos or CG previews, a size comparison on a fixed figure, a dark bag, a test checkout and a buyer-only donation vote.">
-<meta name="robots" content="noindex">
+<title>極楽浄土 GOKURAKU JODO — RACK</title>
+<meta name="claude:search" content="ハンガーラック型のアパレルストア試作。白い背景のレールに服が横向きに並んで左右に循環し、タップした一着だけがこちらを向いて商品名と価格、着用イメージが下に出る。詳細でサイズを選んでカートに入れると、墨黒の画面で着用写真と明細が並ぶカートが開く。">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#listView">Skip to product list</a>
-<header class="hdr">
-  <a class="logo" href="#" id="logo"><span class="logo-ja">極楽浄土</span><span class="logo-en">GOKURAKU JODO</span></a>
-  <nav class="hdr-nav">
-    <button type="button" id="langBtn" class="hdr-btn" aria-label="Language"></button>
-    <a class="hdr-btn" href="#list" id="listLink"></a>
-    <button type="button" id="bagBtn" class="hdr-btn bag-btn"><span data-t="bag"></span> <span id="bagCount">0</span></button>
-  </nav>
+<header class="site-header">
+  <a class="logo" href="#" id="logo" aria-label="極楽浄土 トップ（ラック）">
+    <span class="logo-ja">極楽浄土</span>
+    <span class="logo-en">GOKURAKU JODO</span>
+  </a>
+  <button class="bag-btn" id="bagBtn" type="button">BAG <span id="bagCount">0</span></button>
 </header>
 
 <main id="home">
-  <section class="stage" id="stage">
-    <div class="stage-bg" aria-hidden="true"><div class="stage-light"></div><div class="stage-floor"></div></div>
-    <div class="rack" id="rack" tabindex="0" role="listbox" aria-roledescription="rack">
-      <canvas id="rackCanvas" aria-hidden="true"></canvas>
-    </div>
-    <p class="rack-hint" id="rackHint"></p>
+  <!-- ラック -->
+  <section class="rack" id="rack" aria-label="ラック。左右にスワイプして服を送り、タップで選ぶ。矢印キーでも選べます" tabindex="0">
+    <div class="rail" id="rail" aria-hidden="true"></div>
+    <div class="rack-pool" id="pool" aria-hidden="true"></div>
   </section>
 
-  <section class="below" id="below">
-    <!-- 選択時：商品名・価格・商品を見る＋着画 -->
-    <div class="pick" id="pick" hidden aria-live="polite">
-      <div class="pick-row">
-        <div class="pick-text">
-          <h2 class="pick-name" id="pickName"></h2>
-          <p class="pick-sub" id="pickSub"></p>
-        </div>
-        <p class="pick-price" id="pickPrice"></p>
-        <button type="button" class="btn btn-light" id="pickGo"></button>
+  <!-- ラック直下：選んだ服 -->
+  <section class="pick" id="pick" aria-live="polite">
+    <p class="pick-hint" id="pickHint">服をタップして選んでください</p>
+    <div class="pick-body" id="pickBody" hidden>
+      <div class="pick-text">
+        <h2 class="pick-name" id="pickName"></h2>
+        <p class="pick-meta" id="pickMeta"></p>
       </div>
-      <figure class="media" id="pickMedia"></figure>
+      <p class="pick-price" id="pickPrice"></p>
+      <button class="pick-go" id="pickGo" type="button">商品を見る</button>
     </div>
-
-    <!-- ブランドの言葉と柄のこだわり（未選択時から表示） -->
-    <article class="brand" id="brand">
-      <div class="brand-words">
-        <h1 class="motto" id="motto"></h1>
-        <p class="motto-alt" id="mottoAlt"></p>
-        <p class="motto-body" id="mottoBody"></p>
-        <p class="motto-body alt" id="mottoBodyAlt"></p>
-      </div>
-      <div class="brand-story">
-        <h2 class="story-title" id="storyTitle"></h2>
-        <p class="story-body" id="storyBody"></p>
-        <p class="story-body alt" id="storyBodyAlt"></p>
-        <div class="story-figs">
-          <figure><img src="catalog/story/yoi-chest-lantern.webp" alt="" loading="lazy" width="600" height="600"><figcaption id="storyChest"></figcaption></figure>
-          <figure><img src="catalog/story/yoi-back-hyena.webp" alt="" loading="lazy" width="600" height="600"><figcaption id="storyBack"></figcaption></figure>
-        </div>
-        <p class="story-notes" id="storyNotes"></p>
-      </div>
-    </article>
-
-    <!-- 通常の商品一覧（3D不可の端末・キーボード・軽い表示用） -->
-    <section class="list" id="listView" aria-labelledby="listTitle">
-      <h2 class="list-title" id="listTitle"></h2>
-      <ul class="list-grid" id="listGrid"></ul>
-    </section>
-    <footer class="foot">
-      <p id="footNote"></p>
-      <p><a href="#donation" id="footDonation"></a> · <a href="#testlab" id="footLab"></a></p>
-    </footer>
   </section>
+
+  <!-- 下にスクロール：着用写真 -->
+  <section class="wear" id="wear" hidden>
+    <figure class="wear-fig">
+      <div class="wear-frame" id="wearFrame">
+        <img id="wearImg" alt="">
+        <span class="wear-tag" id="wearTag"></span>
+      </div>
+      <figcaption class="wear-cap" id="wearCap"></figcaption>
+    </figure>
+  </section>
+
+  <!-- 一覧（支援技術用） -->
+  <nav class="sr-only" aria-label="商品一覧">
+    <ul id="srList"></ul>
+  </nav>
 </main>
 
 <!-- 商品詳細 -->
-<section class="view detail" id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="dName">
-  <div class="d-media">
-    <figure class="media big" id="dMedia"></figure>
-    <div class="d-thumbs" id="dThumbs" role="group"></div>
+<section class="detail" id="detail" hidden aria-labelledby="d-name" role="dialog" aria-modal="true">
+  <div class="d-figure" id="dFigure">
+    <div class="d-stage" id="dStage">
+      <img id="dImgA" alt="" draggable="false">
+      <img id="dImgB" alt="" draggable="false">
+    </div>
   </div>
-  <div class="d-info">
-    <button type="button" class="back" data-back></button>
-    <p class="d-brand">極楽浄土 / GOKURAKU JODO</p>
-    <h1 class="d-name" id="dName" tabindex="-1"></h1>
-    <p class="d-alt" id="dAlt"></p>
-    <p class="d-price"><span id="dPrice"></span> <span class="muted" id="dPriceNote"></span></p>
-    <div class="d-group" id="dColorGroup" hidden><p class="lbl" data-t="color"></p><div class="opts" id="dColor"></div></div>
-    <div class="d-group" id="dStyleGroup" hidden><p class="lbl" data-t="type"></p><div class="opts" id="dStyle"></div></div>
+  <div class="d-info" id="dInfo">
+    <button class="d-back" id="dBack" type="button">← ラックへ戻る</button>
+    <p class="d-brand">GOKURAKU JODO</p>
+    <h1 class="d-name" id="d-name" tabindex="-1"></h1>
+    <p class="d-price" id="dPrice"></p>
     <div class="d-group">
-      <p class="lbl"><span data-t="size"></span> <span class="demo-tag" id="dDemo"></span></p>
-      <div class="opts" id="dSize"></div>
-      <p class="err" id="dErr" role="alert"></p>
+      <p class="d-label">表示</p>
+      <div class="d-faces" id="dFaces" role="group" aria-label="表と裏"></div>
     </div>
-    <div class="d-actions">
-      <button type="button" class="btn btn-light btn-block" id="dAdd"></button>
-      <button type="button" class="btn btn-line btn-block" id="dFit"></button>
+    <div class="d-group" id="dColorGroup" hidden>
+      <p class="d-label">カラー</p>
+      <div class="d-opts" id="dColor" role="group" aria-label="カラー"></div>
     </div>
-    <dl class="ship" id="dShip"></dl>
+    <div class="d-group" id="dStyleGroup" hidden>
+      <p class="d-label">タイプ</p>
+      <div class="d-opts" id="dStyle" role="group" aria-label="タイプ"></div>
+    </div>
+    <div class="d-group">
+      <p class="d-label">サイズ <span class="d-note" id="dSizeNote"></span></p>
+      <div class="d-opts" id="dSize" role="group" aria-label="サイズ"></div>
+      <p class="d-err" id="dErr" role="alert"></p>
+    </div>
+    <div class="d-buy-wrap">
+      <button class="d-buy" id="dAdd" type="button">カートに入れる</button>
+    </div>
+    <p class="d-small" id="dSmall"></p>
   </div>
-  <div class="d-fit" id="dFitPanel" hidden></div>
 </section>
 
 <!-- カート -->
-<section class="view bag" id="bag" hidden role="dialog" aria-modal="true" aria-labelledby="bagTitle">
-  <div class="bag-stage">
-    <div class="bag-tabs" role="tablist">
-      <button type="button" role="tab" id="tabPhoto" aria-selected="true"></button>
-      <button type="button" role="tab" id="tabFit" aria-selected="false"></button>
-    </div>
-    <figure class="media full" id="bagMedia"></figure>
-    <div class="bag-fit" id="bagFit" hidden></div>
+<section class="bag" id="bag" hidden role="dialog" aria-modal="true" aria-labelledby="bagTitle">
+  <div class="bag-photo" id="bagPhoto">
+    <img id="bpA" alt="">
+    <img id="bpB" alt="" class="off">
+    <span class="bag-tag" id="bagTag"></span>
   </div>
   <div class="bag-side">
     <div class="bag-head">
-      <h2 class="bag-title" id="bagTitle" tabindex="-1"></h2>
-      <button type="button" class="back" data-back></button>
+      <h2 class="bag-title" id="bagTitle" tabindex="-1">BAG <span id="bagTitleCount"></span></h2>
+      <button class="bag-back" id="bagBack" type="button">← ラックへ戻る</button>
     </div>
     <ul class="bag-lines" id="bagLines"></ul>
-    <div class="bag-empty" id="bagEmpty" hidden><p data-t="empty"></p><button type="button" class="btn btn-line" data-back></button><p class="donate-line"><a href="#donation" id="emptyDonate"></a></p></div>
+    <div class="bag-empty" id="bagEmpty" hidden>
+      <p>カートは空です。</p>
+      <button class="bag-empty-btn" id="bagEmptyBack" type="button">ラックへ戻る</button>
+    </div>
     <div class="bag-foot" id="bagFoot">
-      <div class="bag-donate" id="bagDonate">
-        <p class="donate-line"><span id="donateLine"></span> <button type="button" class="link" id="donateToggle" aria-expanded="false"></button></p>
-        <div class="donate-panel" id="donatePanel" hidden></div>
-      </div>
-      <label class="market"><span data-t="shipTo"></span>
-        <select id="marketSel"></select></label>
-      <dl class="sum" id="bagSum"></dl>
-      <p class="methods" id="bagMethods"></p>
-      <button type="button" class="btn btn-light btn-block" id="bagCheckout"></button>
+      <div class="bag-sum"><span>小計</span><strong id="bagSubtotal">¥0</strong></div>
+      <p class="bag-note" id="bagNote"></p>
+      <a class="bag-checkout" id="bagCheckout" role="button" aria-disabled="true">購入手続きへ</a>
     </div>
   </div>
 </section>
 
-<!-- テスト用チェックアウト（隔離） -->
-<section class="view co" id="checkout" hidden role="dialog" aria-modal="true" aria-labelledby="coTitle">
-  <div class="co-wrap">
-    <p class="test-banner" data-t="testBanner"></p>
-    <h1 class="co-title" id="coTitle" tabindex="-1">Checkout · TEST</h1>
-    <div class="co-grid">
-      <div class="co-summary" id="coSummary"></div>
-      <form class="co-pay" id="coPay" novalidate></form>
-    </div>
-  </div>
-</section>
-
-<!-- 注文完了・テスト受信箱 -->
-<section class="view co" id="done" hidden role="dialog" aria-modal="true" aria-labelledby="doneTitle">
-  <div class="co-wrap" id="doneBody"></div>
-</section>
-
-<!-- 投票（購入者のリンクからのみ） -->
-<section class="view co" id="vote" hidden role="dialog" aria-modal="true" aria-labelledby="voteTitle">
-  <div class="co-wrap" id="voteBody"></div>
-</section>
-
-<!-- 寄付の説明・候補（誰でも閲覧） -->
-<section class="view co" id="donation" hidden role="dialog" aria-modal="true" aria-labelledby="donTitle">
-  <div class="co-wrap" id="donationBody"></div>
-</section>
-
-<!-- テスト管理（架空注文の入金・返金・月締め） -->
-<section class="view co" id="testlab" hidden role="dialog" aria-modal="true" aria-labelledby="labTitle">
-  <div class="co-wrap" id="labBody"></div>
-</section>
-
-<div class="fly" id="fly" aria-hidden="true"></div>
-<script src="js/i18n.js"></script>
-<script src="js/data.js"></script>
-<script src="js/commerce.js"></script>
-<script src="js/rack3d.js"></script>
-<script src="js/fit.js"></script>
-<script src="js/app.js"></script>
+<div class="fly-layer" id="flyLayer" aria-hidden="true"></div>
+<script src="app.js"></script>
 </body>
 </html>
