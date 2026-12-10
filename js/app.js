@@ -270,7 +270,7 @@
     document.querySelectorAll('.story-figs img')[0].alt = T('storyChest');
     document.querySelectorAll('.story-figs img')[1].alt = T('storyBack');
     $('storyNotes').textContent = T('storyNotes');
-    $('listTitle').textContent = I18N.lang === 'ja' ? '全13商品' : 'All 13 items';
+    $('listTitle').textContent = I18N.lang === 'ja' ? `全${P.length}商品` : `All ${P.length} items`;
     $('footNote').textContent = I18N.lang === 'ja' ? 'プレビュー版。実際の販売・決済・寄付はまだ行っていません。' : 'Preview. No real sales, payments or donations are processed yet.';
     $('footDonation').textContent = I18N.lang === 'ja' ? '10%寄付について' : 'About the 10% donation';
     $('footLab').textContent = T('testAdmin');

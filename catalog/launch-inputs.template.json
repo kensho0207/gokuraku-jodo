@@ -37,6 +37,27 @@
       "taxDisplay": null,
       "materialFromLabel": null,
       "careFromLabel": null,
+      "variants": [],
+      "design": "momotaro"
+    },
+    {
+      "id": "momotaro-tee-white",
+      "style": "tee",
+      "color": "white",
+      "displayPriceJPY": 10500,
+      "taxDisplay": null,
+      "materialFromLabel": null,
+      "careFromLabel": null,
+      "variants": []
+    },
+    {
+      "id": "momotaro-tee-black",
+      "style": "tee",
+      "color": "black",
+      "displayPriceJPY": 10500,
+      "taxDisplay": null,
+      "materialFromLabel": null,
+      "careFromLabel": null,
       "variants": []
     },
     {
@@ -44,6 +65,27 @@
       "style": "hoodie",
       "color": "white",
       "displayPriceJPY": 17200,
+      "taxDisplay": null,
+      "materialFromLabel": null,
+      "careFromLabel": null,
+      "variants": [],
+      "design": "oiran"
+    },
+    {
+      "id": "oiran-tee-white",
+      "style": "tee",
+      "color": "white",
+      "displayPriceJPY": 10500,
+      "taxDisplay": null,
+      "materialFromLabel": null,
+      "careFromLabel": null,
+      "variants": []
+    },
+    {
+      "id": "oiran-tee-black",
+      "style": "tee",
+      "color": "black",
+      "displayPriceJPY": 10500,
       "taxDisplay": null,
       "materialFromLabel": null,
       "careFromLabel": null,

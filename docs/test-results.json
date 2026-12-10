@@ -16,23 +16,23 @@
  {
   "no": 3,
   "area": "ラック",
-  "item": "pc: 右へ2周（13→1の境目も同じ間隔・順番）",
+  "item": "pc: 右へ2周（17→1の境目も同じ間隔・順番）",
   "pass": true,
-  "detail": "3024px / 1周 1497px"
+  "detail": "4032px / 1周 1958px"
  },
  {
   "no": 4,
   "area": "ラック",
   "item": "pc: 指を離した後も慣性で進む",
   "pass": true,
-  "detail": "1057"
+  "detail": "1059"
  },
  {
   "no": 5,
   "area": "ラック",
-  "item": "pc: 左へ2周（1→13も同じ間隔・順番）",
+  "item": "pc: 左へ2周（1→17も同じ間隔・順番）",
   "pass": true,
-  "detail": "3021px"
+  "detail": "4031px"
  },
  {
   "no": 6,
@@ -46,7 +46,7 @@
   "area": "ラック",
   "item": "pc: 境目の宵歩きをタップ → 約0.5秒で背中の柄がこちらへ、両隣が開く",
   "pass": true,
-  "detail": "途中yaw=1.2217304763960306 最終=[3.141592653589793, -147, 147, 'yoi', 719.9999755859374]"
+  "detail": "途中yaw=1.2217304763960306 最終=[3.141592653589793, -147, 147, 'yoi', 719.9999755859378]"
  },
  {
   "no": 8,
@@ -58,14 +58,14 @@
  {
   "no": 9,
   "area": "着画",
-  "item": "pc: 全13商品でラック下と詳細に同じ商品・色・型の着画（実写→CGの順）",
+  "item": "pc: 全17商品でラック下と詳細に同じ商品・色・型の着画（実写→CGの順）",
   "pass": true,
   "detail": "[]"
  },
  {
   "no": 10,
   "area": "着画",
-  "item": "pc: 全13商品でバッグの明細を選ぶと同じ商品の着画（クロスフェード）",
+  "item": "pc: 全17商品でバッグの明細を選ぶと同じ商品の着画（クロスフェード）",
   "pass": true,
   "detail": "[]"
  },
@@ -88,14 +88,14 @@
   "area": "サイズ比較",
   "item": "pc: サイズ比較 L→XL で人物は固定、裾・袖口・身幅だけ動く／デモ寸法表示／カートは L のまま",
   "pass": true,
-  "detail": "[{'head': 50, 'feet': 1070, 'figW': 300, 'hem': 628, 'body': 287, 'cuff': 644, 'demo': True, 'cart': 'L'}, {'head': 50, 'feet': 1070, 'figW': 300, 'hem': 645, 'body': 301, 'cuff': 663, 'demo': True, 'cart': 'L'}]"
+  "detail": "[{'head': 50, 'feet': 1070, 'figW': 300, 'hem': 628, 'body': 287, 'cuff': 644, 'demo': Tru…"
  },
  {
   "no": 14,
   "area": "サイズ比較",
   "item": "pc: 身長を上げると裾・袖が相対的に短く、体重を上げると身幅のゆとりが小さく見える（入力は保存しない）",
   "pass": true,
-  "detail": "[{'head': 50, 'feet': 1070, 'figW': 300, 'hem': 615, 'body': 270, 'cuff': 624, 'demo': True, 'cart': 'L'}, {'head': 50, 'feet': 1070, 'figW': 300, 'hem': 645, 'body': 263, 'cuff': 652, 'demo': True, 'cart': 'L'}]"
+  "detail": "[{'head': 50, 'feet': 1070, 'figW': 300, 'hem': 615, 'body': 270, 'cuff': 624, 'demo': Tru…"
  },
  {
   "no": 15,
@@ -116,7 +116,7 @@
   "area": "復帰",
   "item": "pc: ラックへ戻ると同じ服・同じ位置が選択されている",
   "pass": true,
-  "detail": "[[2499.2999999999997, 26], ['home', 2499.2999999999997, 26, True]]"
+  "detail": "[[3420.5000000000005, 34], ['home', 3420.5000000000005, 34, True]]"
  },
  {
   "no": 18,
@@ -151,7 +151,7 @@
   "area": "決済",
   "item": "pc: US宛：サイズ・数量・合計が決済画面へ／国内専用手段（PayPay・コンビニ）は出ない",
   "pass": true,
-  "detail": "[['test-variant:grjd-tee-black:M|M|2', 'test-variant:yoi:XL|XL|1'], '¥38,200', '¥41,400', ['card', 'paypal'], ['visa-jp', 'visa-gb', 'mc-us', 'visa-decline']]"
+  "detail": "[['test-variant:grjd-tee-black:M|M|2', 'test-variant:yoi:XL|XL|1'], '¥38,200', '¥41,400', …"
  },
  {
   "no": 23,
@@ -219,9 +219,9 @@
  {
   "no": 32,
   "area": "ラック",
-  "item": "sp: 右へ2周（13→1の境目も同じ間隔・順番）",
+  "item": "sp: 右へ2周（17→1の境目も同じ間隔・順番）",
   "pass": true,
-  "detail": "2184px / 1周 1014px"
+  "detail": "2730px / 1周 1326px"
  },
  {
   "no": 33,
@@ -233,9 +233,9 @@
  {
   "no": 34,
   "area": "ラック",
-  "item": "sp: 左へ2周（1→13も同じ間隔・順番）",
+  "item": "sp: 左へ2周（1→17も同じ間隔・順番）",
   "pass": true,
-  "detail": "2179px"
+  "detail": "2727px"
  },
  {
   "no": 35,
@@ -249,7 +249,7 @@
   "area": "ラック",
   "item": "sp: 境目の宵歩きをタップ → 約0.5秒で背中の柄がこちらへ、両隣が開く",
   "pass": true,
-  "detail": "途中yaw=1.2217304763960306 最終=[3.141592653589793, -102.96000000000001, 102.96000000000001, 'yoi', 195]"
+  "detail": "途中yaw=1.2217304763960306 最終=[3.141592653589793, -102.96000000000001, 102.96000000000001, '…"
  },
  {
   "no": 37,
@@ -261,14 +261,14 @@
  {
   "no": 38,
   "area": "着画",
-  "item": "sp: 全13商品でラック下と詳細に同じ商品・色・型の着画（実写→CGの順）",
+  "item": "sp: 全17商品でラック下と詳細に同じ商品・色・型の着画（実写→CGの順）",
   "pass": true,
   "detail": "[]"
  },
  {
   "no": 39,
   "area": "着画",
-  "item": "sp: 全13商品でバッグの明細を選ぶと同じ商品の着画（クロスフェード）",
+  "item": "sp: 全17商品でバッグの明細を選ぶと同じ商品の着画（クロスフェード）",
   "pass": true,
   "detail": "[]"
  },
@@ -291,14 +291,14 @@
   "area": "サイズ比較",
   "item": "sp: サイズ比較 L→XL で人物は固定、裾・袖口・身幅だけ動く／デモ寸法表示／カートは L のまま",
   "pass": true,
-  "detail": "[{'head': 50, 'feet': 1070, 'figW': 300, 'hem': 628, 'body': 287, 'cuff': 644, 'demo': True, 'cart': 'L'}, {'head': 50, 'feet': 1070, 'figW': 300, 'hem': 645, 'body': 301, 'cuff': 663, 'demo': True, 'cart': 'L'}]"
+  "detail": "[{'head': 50, 'feet': 1070, 'figW': 300, 'hem': 628, 'body': 287, 'cuff': 644, 'demo': Tru…"
  },
  {
   "no": 43,
   "area": "サイズ比較",
   "item": "sp: 身長を上げると裾・袖が相対的に短く、体重を上げると身幅のゆとりが小さく見える（入力は保存しない）",
   "pass": true,
-  "detail": "[{'head': 50, 'feet': 1070, 'figW': 300, 'hem': 615, 'body': 270, 'cuff': 624, 'demo': True, 'cart': 'L'}, {'head': 50, 'feet': 1070, 'figW': 300, 'hem': 645, 'body': 263, 'cuff': 652, 'demo': True, 'cart': 'L'}]"
+  "detail": "[{'head': 50, 'feet': 1070, 'figW': 300, 'hem': 615, 'body': 270, 'cuff': 624, 'demo': Tru…"
  },
  {
   "no": 44,
@@ -319,7 +319,7 @@
   "area": "復帰",
   "item": "sp: ラックへ戻ると同じ服・同じ位置が選択されている",
   "pass": true,
-  "detail": "[[2990.52, 39], ['home', 2990.52, 39, True]]"
+  "detail": "[[3926.52, 51], ['home', 3926.52, 51, True]]"
  },
  {
   "no": 47,
@@ -354,7 +354,7 @@
   "area": "決済",
   "item": "sp: US宛：サイズ・数量・合計が決済画面へ／国内専用手段（PayPay・コンビニ）は出ない",
   "pass": true,
-  "detail": "[['test-variant:grjd-tee-black:M|M|2', 'test-variant:yoi:XL|XL|1'], '¥38,200', '¥41,400', ['card', 'paypal'], ['visa-jp', 'visa-gb', 'mc-us', 'visa-decline']]"
+  "detail": "[['test-variant:grjd-tee-black:M|M|2', 'test-variant:yoi:XL|XL|1'], '¥38,200', '¥41,400', …"
  },
  {
   "no": 52,
@@ -480,7 +480,7 @@
   "area": "サイズ比較",
   "item": "server: 月締めの対象額と10%（税抜換算・送料除外・返金反映）",
   "pass": true,
-  "detail": "{'month': '2026-12', 'eligible': 59909, 'rate': 0.1, 'amount': 5990, 'carryOut': 0.9, 'votes': {'jspca': 1, 'katariba': 0, 'pwj': 1}, 'recipients': [{'id': 'jspca', 'amount': 2995}, {'id': 'pwj', 'amount': 2995}], 'status': 'awaiting_transfer', 'closedAt': 1796873427538, 'taxBasis': '税込価格から税抜換算（仮）'}"
+  "detail": "{'month': '2026-12', 'eligible': 59909, 'rate': 0.1, 'amount': 5990, 'carryOut': 0.9, 'vot…"
  },
  {
   "no": 70,
@@ -512,20 +512,34 @@
  },
  {
   "no": 74,
+  "area": "色・型",
+  "item": "桃太郎：パーカー黒→Tシャツ黒→Tシャツ白へ切り替え、着画も追従",
+  "pass": true,
+  "detail": "[['桃太郎 パーカー 黒', ['パーカー:false', '半袖Tシャツ:false'], ['黒:false', '白:true']], '#item-momotaro-te…"
+ },
+ {
+  "no": 75,
+  "area": "色・型",
+  "item": "花魁：パーカーは白のみ（黒は押せない）",
+  "pass": true,
+  "detail": "['花魁 パーカー 白', ['白:false', '黒:true']]"
+ },
+ {
+  "no": 76,
   "area": "カート",
   "item": "browser back: 縦位置を復元",
   "pass": true,
   "detail": "500"
  },
  {
-  "no": 75,
+  "no": 77,
   "area": "代替表示",
   "item": "3D不使用：同じ選択操作の画像一覧（英語表示）",
   "pass": true,
-  "detail": "[13, 'en', 'A world you make your own.']"
+  "detail": "[17, 'en', 'A world you make your own.']"
  },
  {
-  "no": 76,
+  "no": 78,
   "area": "代替表示",
   "item": "画像読み込み失敗：同じ商品の商品画像に切替",
   "pass": true,
