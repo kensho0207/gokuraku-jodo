@@ -21,7 +21,9 @@
     slots: new Map(),          // k -> { yaw, off, tween }
     geo: null, three: false,
   };
-  const SIDE = 70 * Math.PI / 180;
+  // 掛けている服は斜め55°。背中に柄がある服は背中側を同じ向きに傾け、柄がチラッと見えるようにする。
+  const SIDE = 55 * Math.PI / 180;
+  const restYaw = (p) => p.rackView === 'back' ? Math.PI + SIDE : SIDE;
   const TURN_MS = 480;
 
   function layout() {
@@ -30,7 +32,7 @@
     const S = Math.round(mobile ? Math.min(W * 0.80, H * 0.45) : Math.min(H * 0.60, W * 0.34));
     const railY = Math.round(hdr + (mobile ? 14 : 22));
     const rackH = Math.round(railY + S * 0.99 + (mobile ? 26 : 30));
-    rack.geo = { W, H, mobile, S, railY, rackH, pitch: S * (mobile ? 0.25 : 0.235), open: S * (mobile ? 0.33 : 0.30) };
+    rack.geo = { W, H, mobile, S, railY, rackH, pitch: S * (mobile ? 0.36 : 0.38), open: S * (mobile ? 0.33 : 0.30) };
     document.documentElement.style.setProperty('--rackH', rackH + 'px');
     if (rack.three) Rack3D.resize(W, rackH, { S, railY });
   }
@@ -39,7 +41,7 @@
     const p = P[mod(k, N)];
     const isSel = rack.open && rack.sel === k;
     return {
-      yaw: isSel ? (p.rackView === 'back' ? Math.PI : 0) : SIDE,
+      yaw: isSel ? (p.rackView === 'back' ? Math.PI : 0) : restYaw(p),
       off: rack.open && rack.sel !== null && k !== rack.sel ? Math.sign(k - rack.sel) * rack.geo.open : 0,
     };
   }
