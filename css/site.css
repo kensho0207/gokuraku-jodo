@@ -322,3 +322,18 @@ img { max-width: 100%; display: block; }
   .stage-light { animation: none; transform: translateX(60%); }
   *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
 }
+
+/* Paired looks sit fully inside the image area at every breakpoint. */
+.media[data-kind="cg"] img.m-main { object-fit: contain; object-position: center; }
+#storyGiving { display: inline-block; margin-top: 1rem; padding: .7rem 0; color: var(--accent, #cbb78f); }
+#myRackLink[hidden] { display: none; }
+.personal-rail { display: flex; overflow-x: auto; list-style: none; padding: .65rem 0 1rem; gap: .4rem; border-top: 2px solid #867766; scroll-snap-type: x proximity; }
+.personal-rail li { flex: 0 0 clamp(115px, 30vw, 175px); text-align: center; scroll-snap-align: start; }
+.personal-rail a { display: grid; text-decoration: none; }
+.personal-rail img { width: 100%; }
+.personal-rail .unowned { align-self: stretch; display: grid; place-items: center; color: #b6a68a; font: 28px Georgia, serif; }
+@media(max-width:540px) { .hdr:has(#myRackLink:not([hidden])) .hdr-nav { gap: .55rem; } }
+
+.personal-rail { --slot: clamp(115px, 30vw, 175px); gap: 0; border-top: 0; }
+.personal-rail li { position: relative; flex-basis: var(--slot); }
+.personal-rail li::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--slot) / 30); height: 1px; background: #8a8175; pointer-events: none; }

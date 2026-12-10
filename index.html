@@ -15,6 +15,7 @@
   <a class="logo" href="#" id="logo"><span class="logo-ja">極楽浄土</span><span class="logo-en">GOKURAKU JODO</span></a>
   <nav class="hdr-nav">
     <button type="button" id="langBtn" class="hdr-btn" aria-label="Language"></button>
+    <a class="hdr-btn" id="myRackLink" href="#collection" hidden>My Rack</a>
     <a class="hdr-btn" href="#list" id="listLink"></a>
     <button type="button" id="bagBtn" class="hdr-btn bag-btn"><span data-t="bag"></span> <span id="bagCount">0</span></button>
   </nav>
@@ -55,10 +56,7 @@
         <h2 class="story-title" id="storyTitle"></h2>
         <p class="story-body" id="storyBody"></p>
         <p class="story-body alt" id="storyBodyAlt"></p>
-        <div class="story-figs">
-          <figure><img src="catalog/story/yoi-chest-lantern.webp" alt="" loading="lazy" width="600" height="600"><figcaption id="storyChest"></figcaption></figure>
-          <figure><img src="catalog/story/yoi-back-hyena.webp" alt="" loading="lazy" width="600" height="600"><figcaption id="storyBack"></figcaption></figure>
-        </div>
+        <a id="storyGiving" href="#donation"></a>
         <p class="story-notes" id="storyNotes"></p>
       </div>
     </article>
@@ -160,6 +158,8 @@
 <section class="view co" id="donation" hidden role="dialog" aria-modal="true" aria-labelledby="donTitle">
   <div class="co-wrap" id="donationBody"></div>
 </section>
+
+<section class="view co" id="collection" hidden role="dialog" aria-modal="true" aria-labelledby="collectionTitle"><div class="co-wrap" id="collectionBody"></div></section>
 
 <!-- テスト管理（架空注文の入金・返金・月締め） -->
 <section class="view co" id="testlab" hidden role="dialog" aria-modal="true" aria-labelledby="labTitle">

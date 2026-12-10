@@ -6,10 +6,10 @@
       "items": [
         {
           "kind": "cg",
-          "src": "illustrations/yoi.webp",
           "view": "back",
-          "labelJa": "着用イメージ（CG）",
-          "labelEn": "Styling preview · CG"
+          "src": "display/pair-yoi.webp",
+          "labelJa": "男女の着用イメージ（CG）",
+          "labelEn": "Two-model styling preview (CG)"
         }
       ]
     },
@@ -17,25 +17,11 @@
       "productId": "musha",
       "items": [
         {
-          "kind": "photo",
-          "src": "wear/momotaro-hoodie-black.jpeg",
-          "view": "front",
-          "labelJa": "着用写真（前）",
-          "labelEn": "On-model photo · front"
-        },
-        {
-          "kind": "photo",
-          "src": "wear/IMG_8822.jpeg",
+          "kind": "cg",
           "view": "back",
-          "labelJa": "着用写真（背中）",
-          "labelEn": "On-model photo · back"
-        },
-        {
-          "kind": "photo",
-          "src": "wear/musha-street.jpeg",
-          "view": "back",
-          "labelJa": "着用写真（背中）",
-          "labelEn": "On-model photo · back"
+          "src": "display/pair-musha.webp",
+          "labelJa": "男女の着用イメージ（CG）",
+          "labelEn": "Two-model styling preview (CG)"
         }
       ]
     },
@@ -43,11 +29,11 @@
       "productId": "momotaro-tee-white",
       "items": [
         {
-          "kind": "photo",
-          "src": "wear/momotaro-tee-white.jpeg",
-          "view": "front",
-          "labelJa": "着用写真（前）",
-          "labelEn": "On-model photo · front"
+          "kind": "cg",
+          "view": "back",
+          "src": "display/pair-momotaro-tee-white.webp",
+          "labelJa": "男女の着用イメージ（CG）",
+          "labelEn": "Two-model styling preview (CG)"
         }
       ]
     },
@@ -55,11 +41,11 @@
       "productId": "momotaro-tee-black",
       "items": [
         {
-          "kind": "photo",
-          "src": "wear/momotaro-tee-black-closeup.jpeg",
-          "view": "front",
-          "labelJa": "着用写真（前・寄り）",
-          "labelEn": "On-model photo · front close-up"
+          "kind": "cg",
+          "view": "back",
+          "src": "display/pair-momotaro-tee-black.webp",
+          "labelJa": "男女の着用イメージ（CG）",
+          "labelEn": "Two-model styling preview (CG)"
         }
       ]
     },
@@ -68,10 +54,10 @@
       "items": [
         {
           "kind": "cg",
-          "src": "illustrations/oiran.webp",
           "view": "back",
-          "labelJa": "着用イメージ（CG）",
-          "labelEn": "Styling preview · CG"
+          "src": "display/pair-oiran.webp",
+          "labelJa": "男女の着用イメージ（CG）",
+          "labelEn": "Two-model styling preview (CG)"
         }
       ]
     },
@@ -79,11 +65,11 @@
       "productId": "oiran-tee-white",
       "items": [
         {
-          "kind": "photo",
-          "src": "wear/oiran-tee-white-product.jpeg",
-          "view": "front",
-          "labelJa": "商品写真（前）",
-          "labelEn": "Product photo · front"
+          "kind": "cg",
+          "view": "back",
+          "src": "display/pair-oiran-tee-white.webp",
+          "labelJa": "男女の着用イメージ（CG）",
+          "labelEn": "Two-model styling preview (CG)"
         }
       ]
     },
@@ -91,11 +77,11 @@
       "productId": "oiran-tee-black",
       "items": [
         {
-          "kind": "photo",
-          "src": "wear/oiran-tee-black.jpeg",
-          "view": "front",
-          "labelJa": "着用写真（前）",
-          "labelEn": "On-model photo · front"
+          "kind": "cg",
+          "view": "back",
+          "src": "display/pair-oiran-tee-black.webp",
+          "labelJa": "男女の着用イメージ（CG）",
+          "labelEn": "Two-model styling preview (CG)"
         }
       ]
     },
@@ -104,10 +90,10 @@
       "items": [
         {
           "kind": "cg",
-          "src": "illustrations/chochin.webp",
           "view": "front",
-          "labelJa": "着用イメージ（CG）",
-          "labelEn": "Styling preview · CG"
+          "src": "display/pair-chochin.webp",
+          "labelJa": "男女の着用イメージ（CG）",
+          "labelEn": "Two-model styling preview (CG)"
         }
       ]
     },
@@ -116,10 +102,10 @@
       "items": [
         {
           "kind": "cg",
-          "src": "illustrations/cash.webp",
           "view": "front",
-          "labelJa": "着用イメージ（CG）",
-          "labelEn": "Styling preview · CG"
+          "src": "display/pair-cash.webp",
+          "labelJa": "男女の着用イメージ（CG）",
+          "labelEn": "Two-model styling preview (CG)"
         }
       ]
     },
@@ -127,11 +113,11 @@
       "productId": "grjd-tee-white",
       "items": [
         {
-          "kind": "photo",
-          "src": "wear/00000610.webp",
+          "kind": "cg",
           "view": "front",
-          "labelJa": "着用写真",
-          "labelEn": "On-model photo"
+          "src": "display/pair-grjd-tee-white.webp",
+          "labelJa": "男女の着用イメージ（CG）",
+          "labelEn": "Two-model styling preview (CG)"
         }
       ]
     },
@@ -139,11 +125,11 @@
       "productId": "grjd-hoodie-white",
       "items": [
         {
-          "kind": "photo",
-          "src": "wear/00000552.webp",
+          "kind": "cg",
           "view": "front",
-          "labelJa": "着用写真",
-          "labelEn": "On-model photo"
+          "src": "display/pair-grjd-hoodie-white.webp",
+          "labelJa": "男女の着用イメージ（CG）",
+          "labelEn": "Two-model styling preview (CG)"
         }
       ]
     },
@@ -151,18 +137,11 @@
       "productId": "grjd-tee-black",
       "items": [
         {
-          "kind": "photo",
-          "src": "wear/00000600.webp",
+          "kind": "cg",
           "view": "front",
-          "labelJa": "着用写真",
-          "labelEn": "On-model photo"
-        },
-        {
-          "kind": "photo",
-          "src": "wear/00000608.webp",
-          "view": "front",
-          "labelJa": "着用写真",
-          "labelEn": "On-model photo"
+          "src": "display/pair-grjd-tee-black.webp",
+          "labelJa": "男女の着用イメージ（CG）",
+          "labelEn": "Two-model styling preview (CG)"
         }
       ]
     },
@@ -171,10 +150,10 @@
       "items": [
         {
           "kind": "cg",
-          "src": "illustrations/grjd-hoodie-black.webp",
           "view": "front",
-          "labelJa": "着用イメージ（CG）",
-          "labelEn": "Styling preview · CG"
+          "src": "display/pair-grjd-hoodie-black.webp",
+          "labelJa": "男女の着用イメージ（CG）",
+          "labelEn": "Two-model styling preview (CG)"
         }
       ]
     },
@@ -183,10 +162,10 @@
       "items": [
         {
           "kind": "cg",
-          "src": "illustrations/coin-tee-white.webp",
           "view": "front",
-          "labelJa": "着用イメージ（CG）",
-          "labelEn": "Styling preview · CG"
+          "src": "display/pair-coin-tee-white.webp",
+          "labelJa": "男女の着用イメージ（CG）",
+          "labelEn": "Two-model styling preview (CG)"
         }
       ]
     },
@@ -195,10 +174,10 @@
       "items": [
         {
           "kind": "cg",
-          "src": "illustrations/coin-hoodie-white.webp",
           "view": "front",
-          "labelJa": "着用イメージ（CG）",
-          "labelEn": "Styling preview · CG"
+          "src": "display/pair-coin-hoodie-white.webp",
+          "labelJa": "男女の着用イメージ（CG）",
+          "labelEn": "Two-model styling preview (CG)"
         }
       ]
     },
@@ -207,10 +186,10 @@
       "items": [
         {
           "kind": "cg",
-          "src": "illustrations/coin-tee-black.webp",
           "view": "front",
-          "labelJa": "着用イメージ（CG）",
-          "labelEn": "Styling preview · CG"
+          "src": "display/pair-coin-tee-black.webp",
+          "labelJa": "男女の着用イメージ（CG）",
+          "labelEn": "Two-model styling preview (CG)"
         }
       ]
     },
@@ -219,10 +198,10 @@
       "items": [
         {
           "kind": "cg",
-          "src": "illustrations/coin-hoodie-black.webp",
           "view": "front",
-          "labelJa": "着用イメージ（CG）",
-          "labelEn": "Styling preview · CG"
+          "src": "display/pair-coin-hoodie-black.webp",
+          "labelJa": "男女の着用イメージ（CG）",
+          "labelEn": "Two-model styling preview (CG)"
         }
       ]
     }
