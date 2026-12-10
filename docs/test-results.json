@@ -1,0 +1,534 @@
+[
+ {
+  "no": 1,
+  "area": "ラック下",
+  "item": "pc: 初期は未選択で、ラック直下に「自ら苦しみのない世界を創り出す」",
+  "pass": true,
+  "detail": "[None, True, 631, '自ら苦しみのない世界を創り出す']"
+ },
+ {
+  "no": 2,
+  "area": "ラック",
+  "item": "pc: 3D描画（WebGL）で表示",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 3,
+  "area": "ラック",
+  "item": "pc: 右へ2周（13→1の境目も同じ間隔・順番）",
+  "pass": true,
+  "detail": "3024px / 1周 1497px"
+ },
+ {
+  "no": 4,
+  "area": "ラック",
+  "item": "pc: 指を離した後も慣性で進む",
+  "pass": true,
+  "detail": "1057"
+ },
+ {
+  "no": 5,
+  "area": "ラック",
+  "item": "pc: 左へ2周（1→13も同じ間隔・順番）",
+  "pass": true,
+  "detail": "3021px"
+ },
+ {
+  "no": 6,
+  "area": "ラック",
+  "item": "pc: ドラッグの指離しで商品は開かない",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 7,
+  "area": "ラック",
+  "item": "pc: 境目の宵歩きをタップ → 約0.5秒で背中の柄がこちらへ、両隣が開く",
+  "pass": true,
+  "detail": "途中yaw=1.2217304763960306 最終=[3.141592653589793, -147, 147, 'yoi', 719.9999755859374]"
+ },
+ {
+  "no": 8,
+  "area": "ラック下",
+  "item": "pc: ラック直下に商品名・価格・CG着画（自動で詳細へ飛ばない）",
+  "pass": true,
+  "detail": "['宵歩き', '¥17,200', 'cg', 'catalog/display/yoi.webp', '着用イメージ（CG）', 'home', 0]"
+ },
+ {
+  "no": 9,
+  "area": "着画",
+  "item": "pc: 全13商品でラック下と詳細に同じ商品・色・型の着画（実写→CGの順）",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "no": 10,
+  "area": "着画",
+  "item": "pc: 全13商品でバッグの明細を選ぶと同じ商品の着画（クロスフェード）",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "no": 11,
+  "area": "カート",
+  "item": "pc: サイズ未選択ではカートに入らない",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 12,
+  "area": "カート",
+  "item": "pc: カートを開いた瞬間に追加した宵歩き（黒パーカーL）の全身CG",
+  "pass": true,
+  "detail": "['bag', 'cg', 'catalog/display/yoi.webp', '黒 / パーカー / サイズ L']"
+ },
+ {
+  "no": 13,
+  "area": "サイズ比較",
+  "item": "pc: サイズ比較 L→XL で人物は固定、裾・袖口・身幅だけ動く／デモ寸法表示／カートは L のまま",
+  "pass": true,
+  "detail": "[{'head': 50, 'feet': 1070, 'figW': 300, 'hem': 628, 'body': 287, 'cuff': 644, 'demo': True, 'cart': 'L'}, {'head': 50, 'feet': 1070, 'figW': 300, 'hem': 645, 'body': 301, 'cuff': 663, 'demo': True, 'cart': 'L'}]"
+ },
+ {
+  "no": 14,
+  "area": "サイズ比較",
+  "item": "pc: 身長を上げると裾・袖が相対的に短く、体重を上げると身幅のゆとりが小さく見える（入力は保存しない）",
+  "pass": true,
+  "detail": "[{'head': 50, 'feet': 1070, 'figW': 300, 'hem': 615, 'body': 270, 'cuff': 624, 'demo': True, 'cart': 'L'}, {'head': 50, 'feet': 1070, 'figW': 300, 'hem': 645, 'body': 263, 'cuff': 652, 'demo': True, 'cart': 'L'}]"
+ },
+ {
+  "no": 15,
+  "area": "サイズ比較",
+  "item": "pc: ft·in / lb に切替",
+  "pass": true,
+  "detail": "ft:5,in:8,lb:187"
+ },
+ {
+  "no": 16,
+  "area": "サイズ比較",
+  "item": "pc: 「このサイズをカートに反映」で明細だけ XL に更新",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 17,
+  "area": "復帰",
+  "item": "pc: ラックへ戻ると同じ服・同じ位置が選択されている",
+  "pass": true,
+  "detail": "[[2499.2999999999997, 26], ['home', 2499.2999999999997, 26, True]]"
+ },
+ {
+  "no": 18,
+  "area": "カート",
+  "item": "pc: パーカー＋半袖で商品小計 ¥27,700、追加した黒Tの実写",
+  "pass": true,
+  "detail": "['photo', 'catalog/display/00000600.webp', 27700, 2]"
+ },
+ {
+  "no": 19,
+  "area": "カート",
+  "item": "pc: 同じ仕様は数量加算・別サイズは別明細",
+  "pass": true,
+  "detail": "[['grjd-tee-black', 'L', 1], ['grjd-tee-black', 'M', 2], ['yoi', 'XL', 1]]"
+ },
+ {
+  "no": 20,
+  "area": "カート",
+  "item": "pc: 削除・数量変更後に再読み込みしても復元（¥27,700）",
+  "pass": true,
+  "detail": "['bag', 27700, 2]"
+ },
+ {
+  "no": 21,
+  "area": "カート",
+  "item": "pc: カートに10%寄付の一行と候補3団体（購入ボタンは保持）",
+  "pass": true,
+  "detail": "['毎月の商品売上の10%を寄付します。', 3, 'flex']"
+ },
+ {
+  "no": 22,
+  "area": "決済",
+  "item": "pc: US宛：サイズ・数量・合計が決済画面へ／国内専用手段（PayPay・コンビニ）は出ない",
+  "pass": true,
+  "detail": "[['test-variant:grjd-tee-black:M|M|2', 'test-variant:yoi:XL|XL|1'], '¥38,200', '¥41,400', ['card', 'paypal'], ['visa-jp', 'visa-gb', 'mc-us', 'visa-decline']]"
+ },
+ {
+  "no": 23,
+  "area": "決済",
+  "item": "pc: 拒否カードはエラー表示・バッグと選択を保持",
+  "pass": true,
+  "detail": "['カードが承認されませんでした。カートと選択は保持されています。', 2, '#checkout']"
+ },
+ {
+  "no": 24,
+  "area": "決済",
+  "item": "pc: 海外発行カード（英国Visa・テスト）で支払確定 → 投票リンク発行",
+  "pass": true,
+  "detail": "['#order-T1001', 'paid', True, 0]"
+ },
+ {
+  "no": 25,
+  "area": "投票",
+  "item": "pc: 購入者の投票を1票受理",
+  "pass": true,
+  "detail": "[True, '{\"jspca\":0,\"katariba\":1,\"pwj\":0}']"
+ },
+ {
+  "no": 26,
+  "area": "投票",
+  "item": "pc: 同じリンクを再度開くと「受付済み」",
+  "pass": true,
+  "detail": "この注文の投票はすでに受け付けています。"
+ },
+ {
+  "no": 27,
+  "area": "決済",
+  "item": "pc: コンビニは受付時に投票不可 → 入金記録で案内が1回だけ発行",
+  "pass": true,
+  "detail": "[['pending', False], ['paid', 1]]"
+ },
+ {
+  "no": 28,
+  "area": "投票",
+  "item": "pc: 訪問者は候補とルールを閲覧でき、投票はできない",
+  "pass": true,
+  "detail": "[[3, False], 'この投票リンクは使用できません。']"
+ },
+ {
+  "no": 29,
+  "area": "品質",
+  "item": "pc: コンソールエラーなし",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "no": 30,
+  "area": "ラック下",
+  "item": "sp: 初期は未選択で、ラック直下に「自ら苦しみのない世界を創り出す」",
+  "pass": true,
+  "detail": "[None, True, 425, '自ら苦しみのない世界を創り出す']"
+ },
+ {
+  "no": 31,
+  "area": "ラック",
+  "item": "sp: 3D描画（WebGL）で表示",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 32,
+  "area": "ラック",
+  "item": "sp: 右へ2周（13→1の境目も同じ間隔・順番）",
+  "pass": true,
+  "detail": "2184px / 1周 1014px"
+ },
+ {
+  "no": 33,
+  "area": "ラック",
+  "item": "sp: 指を離した後も慣性で進む",
+  "pass": true,
+  "detail": "1057"
+ },
+ {
+  "no": 34,
+  "area": "ラック",
+  "item": "sp: 左へ2周（1→13も同じ間隔・順番）",
+  "pass": true,
+  "detail": "2179px"
+ },
+ {
+  "no": 35,
+  "area": "ラック",
+  "item": "sp: ドラッグの指離しで商品は開かない",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 36,
+  "area": "ラック",
+  "item": "sp: 境目の宵歩きをタップ → 約0.5秒で背中の柄がこちらへ、両隣が開く",
+  "pass": true,
+  "detail": "途中yaw=1.2217304763960306 最終=[3.141592653589793, -102.96000000000001, 102.96000000000001, 'yoi', 195]"
+ },
+ {
+  "no": 37,
+  "area": "ラック下",
+  "item": "sp: ラック直下に商品名・価格・CG着画（自動で詳細へ飛ばない）",
+  "pass": true,
+  "detail": "['宵歩き', '¥17,200', 'cg', 'catalog/display/yoi.webp', '着用イメージ（CG）', 'home', 0]"
+ },
+ {
+  "no": 38,
+  "area": "着画",
+  "item": "sp: 全13商品でラック下と詳細に同じ商品・色・型の着画（実写→CGの順）",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "no": 39,
+  "area": "着画",
+  "item": "sp: 全13商品でバッグの明細を選ぶと同じ商品の着画（クロスフェード）",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "no": 40,
+  "area": "カート",
+  "item": "sp: サイズ未選択ではカートに入らない",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 41,
+  "area": "カート",
+  "item": "sp: カートを開いた瞬間に追加した宵歩き（黒パーカーL）の全身CG",
+  "pass": true,
+  "detail": "['bag', 'cg', 'catalog/display/yoi.webp', '黒 / パーカー / サイズ L']"
+ },
+ {
+  "no": 42,
+  "area": "サイズ比較",
+  "item": "sp: サイズ比較 L→XL で人物は固定、裾・袖口・身幅だけ動く／デモ寸法表示／カートは L のまま",
+  "pass": true,
+  "detail": "[{'head': 50, 'feet': 1070, 'figW': 300, 'hem': 628, 'body': 287, 'cuff': 644, 'demo': True, 'cart': 'L'}, {'head': 50, 'feet': 1070, 'figW': 300, 'hem': 645, 'body': 301, 'cuff': 663, 'demo': True, 'cart': 'L'}]"
+ },
+ {
+  "no": 43,
+  "area": "サイズ比較",
+  "item": "sp: 身長を上げると裾・袖が相対的に短く、体重を上げると身幅のゆとりが小さく見える（入力は保存しない）",
+  "pass": true,
+  "detail": "[{'head': 50, 'feet': 1070, 'figW': 300, 'hem': 615, 'body': 270, 'cuff': 624, 'demo': True, 'cart': 'L'}, {'head': 50, 'feet': 1070, 'figW': 300, 'hem': 645, 'body': 263, 'cuff': 652, 'demo': True, 'cart': 'L'}]"
+ },
+ {
+  "no": 44,
+  "area": "サイズ比較",
+  "item": "sp: ft·in / lb に切替",
+  "pass": true,
+  "detail": "ft:5,in:8,lb:187"
+ },
+ {
+  "no": 45,
+  "area": "サイズ比較",
+  "item": "sp: 「このサイズをカートに反映」で明細だけ XL に更新",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 46,
+  "area": "復帰",
+  "item": "sp: ラックへ戻ると同じ服・同じ位置が選択されている",
+  "pass": true,
+  "detail": "[[2990.52, 39], ['home', 2990.52, 39, True]]"
+ },
+ {
+  "no": 47,
+  "area": "カート",
+  "item": "sp: パーカー＋半袖で商品小計 ¥27,700、追加した黒Tの実写",
+  "pass": true,
+  "detail": "['photo', 'catalog/display/00000600.webp', 27700, 2]"
+ },
+ {
+  "no": 48,
+  "area": "カート",
+  "item": "sp: 同じ仕様は数量加算・別サイズは別明細",
+  "pass": true,
+  "detail": "[['grjd-tee-black', 'L', 1], ['grjd-tee-black', 'M', 2], ['yoi', 'XL', 1]]"
+ },
+ {
+  "no": 49,
+  "area": "カート",
+  "item": "sp: 削除・数量変更後に再読み込みしても復元（¥27,700）",
+  "pass": true,
+  "detail": "['bag', 27700, 2]"
+ },
+ {
+  "no": 50,
+  "area": "カート",
+  "item": "sp: カートに10%寄付の一行と候補3団体（購入ボタンは保持）",
+  "pass": true,
+  "detail": "['毎月の商品売上の10%を寄付します。', 3, 'flex']"
+ },
+ {
+  "no": 51,
+  "area": "決済",
+  "item": "sp: US宛：サイズ・数量・合計が決済画面へ／国内専用手段（PayPay・コンビニ）は出ない",
+  "pass": true,
+  "detail": "[['test-variant:grjd-tee-black:M|M|2', 'test-variant:yoi:XL|XL|1'], '¥38,200', '¥41,400', ['card', 'paypal'], ['visa-jp', 'visa-gb', 'mc-us', 'visa-decline']]"
+ },
+ {
+  "no": 52,
+  "area": "決済",
+  "item": "sp: 拒否カードはエラー表示・バッグと選択を保持",
+  "pass": true,
+  "detail": "['カードが承認されませんでした。カートと選択は保持されています。', 2, '#checkout']"
+ },
+ {
+  "no": 53,
+  "area": "決済",
+  "item": "sp: 海外発行カード（英国Visa・テスト）で支払確定 → 投票リンク発行",
+  "pass": true,
+  "detail": "['#order-T1001', 'paid', True, 0]"
+ },
+ {
+  "no": 54,
+  "area": "投票",
+  "item": "sp: 購入者の投票を1票受理",
+  "pass": true,
+  "detail": "[True, '{\"jspca\":0,\"katariba\":1,\"pwj\":0}']"
+ },
+ {
+  "no": 55,
+  "area": "投票",
+  "item": "sp: 同じリンクを再度開くと「受付済み」",
+  "pass": true,
+  "detail": "この注文の投票はすでに受け付けています。"
+ },
+ {
+  "no": 56,
+  "area": "決済",
+  "item": "sp: コンビニは受付時に投票不可 → 入金記録で案内が1回だけ発行",
+  "pass": true,
+  "detail": "[['pending', False], ['paid', 1]]"
+ },
+ {
+  "no": 57,
+  "area": "投票",
+  "item": "sp: 訪問者は候補とルールを閲覧でき、投票はできない",
+  "pass": true,
+  "detail": "[[3, False], 'この投票リンクは使用できません。']"
+ },
+ {
+  "no": 58,
+  "area": "品質",
+  "item": "sp: コンソールエラーなし",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "no": 59,
+  "area": "投票・寄付計算",
+  "item": "server: duplicateCheckout",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 60,
+  "area": "サイズ比較",
+  "item": "server: oneTokenAfterDupEvents",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 61,
+  "area": "投票・寄付計算",
+  "item": "server: tokenStoredHashed",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 62,
+  "area": "投票・寄付計算",
+  "item": "server: raceOneVote",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 63,
+  "area": "投票・寄付計算",
+  "item": "server: konbiniNoToken",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 64,
+  "area": "投票・寄付計算",
+  "item": "server: expiredNoToken",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 65,
+  "area": "投票・寄付計算",
+  "item": "server: fullRefundVoids",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 66,
+  "area": "投票・寄付計算",
+  "item": "server: partialRefundStillOneVote",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 67,
+  "area": "投票・寄付計算",
+  "item": "server: expiredLink",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 68,
+  "area": "投票・寄付計算",
+  "item": "server: allocMatches",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "no": 69,
+  "area": "サイズ比較",
+  "item": "server: 月締めの対象額と10%（税抜換算・送料除外・返金反映）",
+  "pass": true,
+  "detail": "{'month': '2026-12', 'eligible': 59909, 'rate': 0.1, 'amount': 5990, 'carryOut': 0.9, 'votes': {'jspca': 1, 'katariba': 0, 'pwj': 1}, 'recipients': [{'id': 'jspca', 'amount': 2995}, {'id': 'pwj', 'amount': 2995}], 'status': 'awaiting_transfer', 'closedAt': 1796873427538, 'taxBasis': '税込価格から税抜換算（仮）'}"
+ },
+ {
+  "no": 70,
+  "area": "投票・寄付計算",
+  "item": "server: 同票は首位同士で等分（jspca 1 / pwj 1）",
+  "pass": true,
+  "detail": "[{'id': 'jspca', 'amount': 2995}, {'id': 'pwj', 'amount': 2995}]"
+ },
+ {
+  "no": 71,
+  "area": "操作性",
+  "item": "keyboard+reduced: ←→で選択、動きを抑える設定では即座に正面",
+  "pass": true,
+  "detail": "[True, True]"
+ },
+ {
+  "no": 72,
+  "area": "操作性",
+  "item": "keyboard: Enterで詳細、Escで戻りラックにフォーカス",
+  "pass": true,
+  "detail": "['detail', ['home', 'rack']]"
+ },
+ {
+  "no": 73,
+  "area": "操作性",
+  "item": "reduced: 背景の光の流れを停止",
+  "pass": true,
+  "detail": "none"
+ },
+ {
+  "no": 74,
+  "area": "カート",
+  "item": "browser back: 縦位置を復元",
+  "pass": true,
+  "detail": "500"
+ },
+ {
+  "no": 75,
+  "area": "代替表示",
+  "item": "3D不使用：同じ選択操作の画像一覧（英語表示）",
+  "pass": true,
+  "detail": "[13, 'en', 'A world you make your own.']"
+ },
+ {
+  "no": 76,
+  "area": "代替表示",
+  "item": "画像読み込み失敗：同じ商品の商品画像に切替",
+  "pass": true,
+  "detail": "['Classic Hyena Hoodie — White', 'product', 'Product image']"
+ }
+]
