@@ -264,12 +264,12 @@
     $('rackHint').textContent = T('rackHint');
     $('motto').textContent = T('motto'); $('mottoAlt').textContent = I18N.other('motto');
     $('mottoBody').textContent = T('mottoBody'); $('mottoBodyAlt').textContent = I18N.other('mottoBody');
-    $('storyTitle').textContent = I18N.lang === 'ja' ? '宵歩き — Night Wanderer' : 'Night Wanderer — 宵歩き';
-    $('storyBody').textContent = T('storyBody'); $('storyBodyAlt').textContent = I18N.other('storyBody');
-    $('storyChest').textContent = T('storyChest'); $('storyBack').textContent = T('storyBack');
-    document.querySelectorAll('.story-figs img')[0].alt = T('storyChest');
-    document.querySelectorAll('.story-figs img')[1].alt = T('storyBack');
-    $('storyNotes').textContent = T('storyNotes');
+    const japanese = I18N.lang === 'ja';
+    $('storyTitle').textContent = japanese ? '一着からつながる寄付' : 'Giving through each piece';
+    $('storyBody').textContent = japanese ? '極楽浄土は毎月、商品売上の10%を寄付する方針です。寄付先は、お支払いが確定した購入者の投票で決めます。' : 'We plan to donate 10% of monthly merchandise sales. Customers with a confirmed payment can vote on where it goes.';
+    $('storyBodyAlt').textContent = japanese ? 'We plan to donate 10% of monthly merchandise sales. Buyers help choose the recipient.' : '毎月の商品売上の10%を寄付し、購入者の投票で寄付先を決める方針です。';
+    $('storyGiving').textContent = japanese ? '寄付の仕組み・候補を見る →' : 'How giving and voting work →';
+    $('storyNotes').textContent = japanese ? 'プレビュー期間中は候補と投票の流れをご覧いただけます。' : 'Explore the proposed recipients and voting process in this preview.';
     $('listTitle').textContent = I18N.lang === 'ja' ? `全${P.length}商品` : `All ${P.length} items`;
     $('footNote').textContent = I18N.lang === 'ja' ? 'プレビュー版。実際の販売・決済・寄付はまだ行っていません。' : 'Preview. No real sales, payments or donations are processed yet.';
     $('footDonation').textContent = I18N.lang === 'ja' ? '10%寄付について' : 'About the 10% donation';
@@ -295,7 +295,7 @@
   }
 
   /* ================= ルーティング ================= */
-  const OVERLAYS = ['detail', 'bag', 'checkout', 'done', 'vote', 'donation', 'testlab'];
+  const OVERLAYS = ['detail', 'bag', 'checkout', 'done', 'vote', 'donation', 'collection', 'testlab'];
   function parse() {
     const h = decodeURIComponent(location.hash.slice(1));
     if (!h) return { name: 'home' };
@@ -306,6 +306,7 @@
     if (h.startsWith('order-')) return { name: 'done', id: h.slice(6) };
     if (h.startsWith('vote-')) return { name: 'vote', id: h.slice(5) };
     if (h === 'donation') return { name: 'donation' };
+    if (h === 'collection') return { name: 'collection' };
     if (h === 'testlab') return { name: 'testlab' };
     return { name: 'home' };
   }
@@ -326,6 +327,7 @@
     if (!name) { $('home').removeAttribute('aria-hidden'); }
   }
   function route() {
+    updateCollectionLink();
     const r = parse();
     if (r.name !== 'detail') closeFitPanel();
     if (r.name === 'home' || r.name === 'list') {
@@ -340,7 +342,7 @@
     if (view.name === 'home') saveRack();
     view.name = r.name; view.id = r.id;
     showOverlay(r.name);
-    ({ detail: renderDetail, bag: renderBag, checkout: renderCheckout, done: renderDone, vote: renderVote, donation: renderDonation, testlab: renderLab })[r.name](r.id);
+    ({ detail: renderDetail, bag: renderBag, checkout: renderCheckout, done: renderDone, vote: renderVote, donation: renderDonation, collection: renderCollection, testlab: renderLab })[r.name](r.id);
     $(r.name).scrollTop = 0;
   }
   addEventListener('popstate', () => route());
@@ -592,9 +594,12 @@
       const btn = $('coSubmit'); if (btn.disabled) return; btn.disabled = true;     // 二重送信防止
       const method = form.querySelector('[name=pm]:checked').value;
       const card = method === 'card' ? Commerce.TEST_CARDS.find(c => c.id === $('coCardSel').value) : null;
-      const res = Server.createOrder(pl, method, { card, email: $('coEmail').value || 'buyer@example.test' });
+      const email = $('coEmail').value || 'buyer@example.test';
+      const buyer = previewBuyer(email);
+      const res = Server.createOrder(pl, method, { card, email, collectionBuyer: buyer.key });
       if (res.error) { $('coErr').textContent = res.error === 'declined' ? T('declined') : res.error; btn.disabled = false; return; }
       const o = res.order;
+      if (o.collectionBuyer === buyer.key) ss.set('grjd.collection.buyer', buyer);
       if (method !== 'konbini') await Server.webhook({ id: 'evt_' + o.id + '_paid', type: 'payment.paid', orderId: o.id });
       Cart.clear(); updateBagCount();
       try { sessionStorage.removeItem('grjd.checkout'); } catch (_) {}
@@ -603,6 +608,51 @@
     $('coTitle').focus({ preventScroll: true });
   }
 
+  // Local test checkout. A fresh identity never inherits orders by entering an email.
+  function previewBuyer(email) {
+    let buyer = ss.get('grjd.collection.buyer');
+    const normalized = email.trim().toLowerCase();
+    if (!buyer || buyer.email !== normalized) {
+      buyer = { email: normalized, key: crypto.randomUUID() };
+
+    }
+    return buyer;
+  }
+  function ownedProducts() {
+    const buyer = ss.get('grjd.collection.buyer');
+    const owned = new Set();
+    if (!buyer || Catalog.shop.mode !== 'test' || Catalog.shop.commerce.provider !== 'test') return owned;
+    for (const o of Object.values(Server.db.orders)) {
+      if (o.collectionBuyer !== buyer.key || o.status !== 'paid' || o.refunded >= o.subtotal) continue;
+      for (const line of o.lines) if (byId[line.productId]) owned.add(line.productId);
+    }
+    return owned;
+  }
+  function updateCollectionLink() {
+    $('myRackLink').hidden = ownedProducts().size === 0;
+    $('myRackLink').textContent = I18N.lang === 'ja' ? 'マイラック' : 'My Rack';
+  }
+  function renderCollection() {
+    const owned = ownedProducts(), ja = I18N.lang === 'ja';
+    const box = $('collectionBody');
+    const heading = '<h1 id="collectionTitle" class="co-title" tabindex="-1">' + (ja ? 'マイラック' : 'My Rack') + '</h1>';
+    const back = '<p><a href="#">' + esc(T('backToRack')) + '</a></p>';
+    if (!owned.size) {
+      box.innerHTML = heading + '<p>' + (ja ? '購入者の方は、入金確定後にラックを開けます。' : 'Your rack opens after a confirmed purchase.') + '</p>' + back;
+    } else {
+      const slots = P.map(p => owned.has(p.id)
+        ? '<li><a href="#item-' + esc(p.id) + '"><img src="catalog/collection/' + esc(p.id) + '.webp" alt=""><span>' + esc(I18N.name(p)) + '</span></a></li>'
+        : '<li class="unowned" aria-label="' + (ja ? '未所持' : 'Uncollected') + '"><span aria-hidden="true">?</span></li>');
+      box.innerHTML = heading + '<p>' + owned.size + ' / ' + P.length + (ja ? ' 着をコレクション' : ' collected') + '</p><ul class="personal-rail">' + slots.join('') + '</ul>' + back;
+      // 狭い画面では、最初に掛かっている服がレールの中央に来るように送る。
+      const rail = box.querySelector('.personal-rail'), first = rail.querySelector('a');
+      if (first) {
+        const r = rail.getBoundingClientRect(), li = first.parentElement.getBoundingClientRect();
+        rail.scrollLeft = Math.max(0, li.left - r.left + rail.scrollLeft - (r.width - li.width) / 2);
+      }
+    }
+    $('collectionTitle').focus({ preventScroll: true });
+  }
   /* ================= 注文完了 ================= */
   function renderDone(id) {
     const d = Server.db; const o = d.orders[id];
@@ -613,6 +663,7 @@
     box.innerHTML = `<p class="test-banner">${esc(T('testBanner'))}</p>
       <h1 class="co-title" id="doneTitle" tabindex="-1">${esc(o.status === 'paid' ? T('paid') : o.status === 'pending' ? T('pending') : o.status)}</h1>
       <p>${esc(T('orderNo'))}: <strong>${esc(o.id)}</strong> · <span class="status-chip ${esc(o.status)}">${esc(o.status)}</span> · ${esc(o.method)}${o.card ? ` (${esc(o.card.brand)} •••• ${esc(o.card.last4)}, ${esc(o.card.issuer)})` : ''}</p>
+      ${ownedProducts().size ? '<p><a class="btn" href="#collection">' + esc(L('マイラックを見る', 'Open my rack')) + '</a></p>' : ''}
       <table class="tbl"><tbody>${o.lines.map(l => `<tr><td>${esc(I18N.name(byId[l.productId]))}</td><td>${esc(l.size)}</td><td class="r">×${l.quantity}</td><td class="r">${yen(l.unitPriceJPY * l.quantity)}</td></tr>`).join('')}
       <tr><td colspan="3">${esc(T('subtotal'))}</td><td class="r">${yen(o.subtotal)}</td></tr><tr><td colspan="3">${esc(T('shippingLine'))} (test)</td><td class="r">${yen(o.shipping)}</td></tr><tr><td colspan="3"><strong>${esc(T('total'))}</strong></td><td class="r"><strong>${yen(o.total)}</strong></td></tr></tbody></table>
       ${o.status === 'pending' ? `<div class="note-box"><h3>${esc(L('コンビニでのお支払い', 'Pay at a convenience store'))}</h3><p>${esc(L('受付番号', 'Payment number'))}: ${esc(o.slip)}</p><p class="muted">${esc(L('入金が確認されるまで投票のご案内は届きません。', 'The voting link is sent only after the payment arrives.'))}</p>
@@ -726,7 +777,7 @@
   function alertBox(t) { const p = document.createElement('p'); p.className = 'note-box'; p.textContent = t; $('labBody').prepend(p); }
 
   /* ================= 起動 ================= */
-  $('langBtn').addEventListener('click', () => { I18N.set(I18N.lang === 'ja' ? 'en' : 'ja'); applyLang(); });
+  $('langBtn').addEventListener('click', () => { I18N.set(I18N.lang === 'ja' ? 'en' : 'ja'); applyLang(); updateCollectionLink(); });
   $('logo').addEventListener('click', (e) => { e.preventDefault(); if (view.name !== 'home') go('', false); else scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }); });
   let rT;
   addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { const c = rack.pos / rack.geo.pitch; layout(); rack.pos = c * rack.geo.pitch; rack.slots.clear(); render(); }, 80); });

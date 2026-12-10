@@ -25,7 +25,7 @@
   "area": "ラック",
   "item": "pc: 指を離した後も慣性で進む",
   "pass": true,
-  "detail": "1059"
+  "detail": "1052"
  },
  {
   "no": 5,
@@ -50,10 +50,10 @@
  },
  {
   "no": 8,
-  "area": "ラック下",
-  "item": "pc: ラック直下に商品名・価格・CG着画（自動で詳細へ飛ばない）",
+  "area": "着画",
+  "item": "pc: ラック直下に商品名・価格・男女の着用イメージCG（自動で詳細へ飛ばない）",
   "pass": true,
-  "detail": "['宵歩き', '¥17,200', 'cg', 'catalog/display/yoi.webp', '着用イメージ（CG）', 'home', 0]"
+  "detail": "['宵歩き', '¥17,200', 'cg', 'catalog/display/pair-yoi.webp', '男女の着用イメージ（CG）', 'home', 0]"
  },
  {
   "no": 9,
@@ -78,10 +78,10 @@
  },
  {
   "no": 12,
-  "area": "カート",
-  "item": "pc: カートを開いた瞬間に追加した宵歩き（黒パーカーL）の全身CG",
+  "area": "着画",
+  "item": "pc: カートを開いた瞬間に追加した宵歩き（黒パーカーL）の男女CG",
   "pass": true,
-  "detail": "['bag', 'cg', 'catalog/display/yoi.webp', '黒 / パーカー / サイズ L']"
+  "detail": "['bag', 'cg', 'catalog/display/pair-yoi.webp', '黒 / パーカー / サイズ L']"
  },
  {
   "no": 13,
@@ -120,10 +120,10 @@
  },
  {
   "no": 18,
-  "area": "カート",
-  "item": "pc: パーカー＋半袖で商品小計 ¥27,700、追加した黒Tの実写",
+  "area": "着画",
+  "item": "pc: パーカー＋半袖で商品小計 ¥27,700、追加した黒Tの男女CG",
   "pass": true,
-  "detail": "['photo', 'catalog/display/00000600.webp', 27700, 2]"
+  "detail": "['cg', 'catalog/display/pair-grjd-tee-black.webp', 27700, 2]"
  },
  {
   "no": 19,
@@ -228,14 +228,14 @@
   "area": "ラック",
   "item": "sp: 指を離した後も慣性で進む",
   "pass": true,
-  "detail": "1057"
+  "detail": "1052"
  },
  {
   "no": 34,
   "area": "ラック",
   "item": "sp: 左へ2周（1→17も同じ間隔・順番）",
   "pass": true,
-  "detail": "2727px"
+  "detail": "2726px"
  },
  {
   "no": 35,
@@ -249,14 +249,14 @@
   "area": "ラック",
   "item": "sp: 境目の宵歩きをタップ → 約0.5秒で背中の柄がこちらへ、両隣が開く",
   "pass": true,
-  "detail": "途中yaw=1.2217304763960306 最終=[3.141592653589793, -102.96000000000001, 102.96000000000001, '…"
+  "detail": "途中yaw=3.03898553210533 最終=[3.141592653589793, -102.96000000000001, 102.96000000000001, 'yo…"
  },
  {
   "no": 37,
-  "area": "ラック下",
-  "item": "sp: ラック直下に商品名・価格・CG着画（自動で詳細へ飛ばない）",
+  "area": "着画",
+  "item": "sp: ラック直下に商品名・価格・男女の着用イメージCG（自動で詳細へ飛ばない）",
   "pass": true,
-  "detail": "['宵歩き', '¥17,200', 'cg', 'catalog/display/yoi.webp', '着用イメージ（CG）', 'home', 0]"
+  "detail": "['宵歩き', '¥17,200', 'cg', 'catalog/display/pair-yoi.webp', '男女の着用イメージ（CG）', 'home', 0]"
  },
  {
   "no": 38,
@@ -281,10 +281,10 @@
  },
  {
   "no": 41,
-  "area": "カート",
-  "item": "sp: カートを開いた瞬間に追加した宵歩き（黒パーカーL）の全身CG",
+  "area": "着画",
+  "item": "sp: カートを開いた瞬間に追加した宵歩き（黒パーカーL）の男女CG",
   "pass": true,
-  "detail": "['bag', 'cg', 'catalog/display/yoi.webp', '黒 / パーカー / サイズ L']"
+  "detail": "['bag', 'cg', 'catalog/display/pair-yoi.webp', '黒 / パーカー / サイズ L']"
  },
  {
   "no": 42,
@@ -323,10 +323,10 @@
  },
  {
   "no": 47,
-  "area": "カート",
-  "item": "sp: パーカー＋半袖で商品小計 ¥27,700、追加した黒Tの実写",
+  "area": "着画",
+  "item": "sp: パーカー＋半袖で商品小計 ¥27,700、追加した黒Tの男女CG",
   "pass": true,
-  "detail": "['photo', 'catalog/display/00000600.webp', 27700, 2]"
+  "detail": "['cg', 'catalog/display/pair-grjd-tee-black.webp', 27700, 2]"
  },
  {
   "no": 48,
@@ -544,5 +544,187 @@
   "item": "画像読み込み失敗：同じ商品の商品画像に切替",
   "pass": true,
   "detail": "['Classic Hyena Hoodie — White', 'product', 'Product image']"
+ },
+ {
+  "no": 79,
+  "area": "マイラック",
+  "item": "pc: ラック下は理念＋寄付の案内（10%・入金確定後の購入者投票・候補への導線、宵歩きの紹介は無し）",
+  "pass": true,
+  "detail": "['自ら苦しみのない世界を創り出す', '一着からつながる寄付', '極楽浄土は毎月、商品売上の10%を寄付する方針です。寄付先は、お支払いが確定した購入者の投票で決めます。', …"
+ },
+ {
+  "no": 80,
+  "area": "ラック下・寄付",
+  "item": "pc: 寄付の案内から候補3団体へ",
+  "pass": true,
+  "detail": "['#donation', 3, False]"
+ },
+ {
+  "no": 81,
+  "area": "ラック下・寄付",
+  "item": "pc: 英語でも寄付の案内（10%・投票・候補）",
+  "pass": true,
+  "detail": "['Giving through each piece', 'We plan to donate 10% of monthly merchandise sales. Custome…"
+ },
+ {
+  "no": 82,
+  "area": "着画",
+  "item": "pc: 全17商品でラック下と詳細に同じSKUの男女CG（「着用イメージ」表示、元の商品画像の表裏を開ける）",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "no": 83,
+  "area": "着画",
+  "item": "pc: カートの明細ごとに同じSKUの男女CG",
+  "pass": true,
+  "detail": "[['oiran', 'cg', 'catalog/display/pair-oiran.webp'], ['coin-tee-black', 'cg', 'catalog/dis…"
+ },
+ {
+  "no": 84,
+  "area": "マイラック",
+  "item": "pc: 未購入はマイラックのリンクなし・ラック非表示（案内のみ）",
+  "pass": true,
+  "detail": "{'n': 0, 'owned': [], 'imgs': [], 'q': [], 'qImg': False, 'link': False, 'text': 'マイラック購入者…"
+ },
+ {
+  "no": 85,
+  "area": "マイラック",
+  "item": "pc: 入金確定でマイラック：17枠、購入した1着だけ掛かり残り16枠は「？」のみ（サイズ・数量で重複しない）",
+  "pass": true,
+  "detail": "['T1001', True, {'n': 17, 'owned': ['#item-oiran'], 'imgs': ['catalog/collection/oiran.web…"
+ },
+ {
+  "no": 86,
+  "area": "マイラック",
+  "item": "pc: マイラックの服から商品詳細へ",
+  "pass": true,
+  "detail": "['#item-oiran', '花魁 パーカー 白']"
+ },
+ {
+  "no": 87,
+  "area": "マイラック",
+  "item": "pc: 未入金（コンビニ受付）は掛からず、入金確定後に掛かる",
+  "pass": true,
+  "detail": "['T1002', ['#item-oiran'], ['#item-oiran', '#item-chochin']]"
+ },
+ {
+  "no": 88,
+  "area": "マイラック",
+  "item": "pc: 全額返金した注文の服は外れる",
+  "pass": true,
+  "detail": "['#item-oiran']"
+ },
+ {
+  "no": 89,
+  "area": "マイラック",
+  "item": "pc: 無効な購入者識別ではマイラックを開けない",
+  "pass": true,
+  "detail": "{'n': 0, 'owned': [], 'imgs': [], 'q': [], 'qImg': False, 'link': False, 'text': 'マイラック購入者…"
+ },
+ {
+  "no": 90,
+  "area": "操作性",
+  "item": "pc: v7 コンソールエラーなし",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "no": 91,
+  "area": "マイラック",
+  "item": "pc: 別の購入者（別タブ）は他人の服が見えない／同じメールを入力しても引き継がない",
+  "pass": true,
+  "detail": "[0, ['#item-yoi']]"
+ },
+ {
+  "no": 92,
+  "area": "マイラック",
+  "item": "sp: ラック下は理念＋寄付の案内（10%・入金確定後の購入者投票・候補への導線、宵歩きの紹介は無し）",
+  "pass": true,
+  "detail": "['自ら苦しみのない世界を創り出す', '一着からつながる寄付', '極楽浄土は毎月、商品売上の10%を寄付する方針です。寄付先は、お支払いが確定した購入者の投票で決めます。', …"
+ },
+ {
+  "no": 93,
+  "area": "ラック下・寄付",
+  "item": "sp: 寄付の案内から候補3団体へ",
+  "pass": true,
+  "detail": "['#donation', 3, False]"
+ },
+ {
+  "no": 94,
+  "area": "ラック下・寄付",
+  "item": "sp: 英語でも寄付の案内（10%・投票・候補）",
+  "pass": true,
+  "detail": "['Giving through each piece', 'We plan to donate 10% of monthly merchandise sales. Custome…"
+ },
+ {
+  "no": 95,
+  "area": "着画",
+  "item": "sp: 全17商品でラック下と詳細に同じSKUの男女CG（「着用イメージ」表示、元の商品画像の表裏を開ける）",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "no": 96,
+  "area": "着画",
+  "item": "sp: カートの明細ごとに同じSKUの男女CG",
+  "pass": true,
+  "detail": "[['oiran', 'cg', 'catalog/display/pair-oiran.webp'], ['coin-tee-black', 'cg', 'catalog/dis…"
+ },
+ {
+  "no": 97,
+  "area": "マイラック",
+  "item": "sp: 未購入はマイラックのリンクなし・ラック非表示（案内のみ）",
+  "pass": true,
+  "detail": "{'n': 0, 'owned': [], 'imgs': [], 'q': [], 'qImg': False, 'link': False, 'text': 'マイラック購入者…"
+ },
+ {
+  "no": 98,
+  "area": "マイラック",
+  "item": "sp: 入金確定でマイラック：17枠、購入した1着だけ掛かり残り16枠は「？」のみ（サイズ・数量で重複しない）",
+  "pass": true,
+  "detail": "['T1001', True, {'n': 17, 'owned': ['#item-oiran'], 'imgs': ['catalog/collection/oiran.web…"
+ },
+ {
+  "no": 99,
+  "area": "マイラック",
+  "item": "sp: マイラックの服から商品詳細へ",
+  "pass": true,
+  "detail": "['#item-oiran', '花魁 パーカー 白']"
+ },
+ {
+  "no": 100,
+  "area": "マイラック",
+  "item": "sp: 未入金（コンビニ受付）は掛からず、入金確定後に掛かる",
+  "pass": true,
+  "detail": "['T1002', ['#item-oiran'], ['#item-oiran', '#item-chochin']]"
+ },
+ {
+  "no": 101,
+  "area": "マイラック",
+  "item": "sp: 全額返金した注文の服は外れる",
+  "pass": true,
+  "detail": "['#item-oiran']"
+ },
+ {
+  "no": 102,
+  "area": "マイラック",
+  "item": "sp: 無効な購入者識別ではマイラックを開けない",
+  "pass": true,
+  "detail": "{'n': 0, 'owned': [], 'imgs': [], 'q': [], 'qImg': False, 'link': False, 'text': 'マイラック購入者…"
+ },
+ {
+  "no": 103,
+  "area": "操作性",
+  "item": "sp: v7 コンソールエラーなし",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "no": 104,
+  "area": "マイラック",
+  "item": "sp: 別の購入者（別タブ）は他人の服が見えない／同じメールを入力しても引き継がない",
+  "pass": true,
+  "detail": "[0, ['#item-yoi']]"
  }
 ]

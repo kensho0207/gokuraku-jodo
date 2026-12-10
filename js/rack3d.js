@@ -1,15 +1,12 @@
-/* 立体ラック（WebGL1・外部ライブラリなし）
- * 各服＝商品シルエットから作った「前面＋背面」の閉じた布メッシュ。
- *   前面には表、背面には裏の商品画像（ハンガー除去済み）を貼る。肩・袖・裾は縁へ向かって丸く、
- *   パーカーは胴を厚く、フード部分を後方へふくらませる。
- * ハンガー（木部）は服と一緒に回り、金属フックはレールに掛かったまま回らない。
- * 座標：ワールド1単位＝CSSピクセル、y は下向き。z=0 の面が画面ピクセルと一致する。
+/* 極楽浄土 / WebGL1 商品ラック。
+ * 前後は各商品の写真、横は型別の無地の綿素材を同じ布メッシュに投影する。
+ * 金属フックを固定し、木のハンガーと服を一緒に回す。y は下向き。
  */
 'use strict';
 window.Rack3D = (() => {
   let gl = null, canvas = null, dpr = 1, W = 0, H = 0, D = 0;
   let progG = null, progS = null;
-  const meshes = {}, textures = {};
+  const meshes = {}, textures = {}, sideTextures = {};
   let shared = null;          // レール・フック（px 単位）
   let onReady = () => {};
   let S = 400, railY = 100, railR = 3, wireR = 1.6;
@@ -36,40 +33,47 @@ window.Rack3D = (() => {
   };
 
   /* ---------- シェーダ ---------- */
+  // 商品画像と無地の側面素材を、同じ立体上に位置合わせする。
   const VS = `
-    attribute vec3 aPos; attribute vec3 aNor; attribute vec2 aUV; attribute vec2 aUVb;
-    uniform mat4 uPV; uniform mat4 uModel; uniform mat4 uRot;
-    varying vec3 vN; varying vec3 vW; varying vec2 vUV; varying vec2 vUVb; varying float vY; varying vec3 vLN;
-    void main(){
-      vLN = aNor;
-      vec4 w = uModel * vec4(aPos, 1.0);
-      vW = w.xyz; vN = (uRot * vec4(aNor, 0.0)).xyz; vUV = aUV; vUVb = aUVb; vY = aUV.y;
-      gl_Position = uPV * w;
+    attribute vec3 aPos; attribute vec4 aSection; attribute vec2 aUV; attribute vec2 aUVb;
+    uniform mat4 uPV; uniform mat4 uModel; uniform vec4 uProjection; uniform vec2 uSight;
+    varying vec2 vFront; varying vec2 vBack; varying vec2 vSide; varying float vAcross;
+    void main() {
+      vFront = aUV; vBack = aUVb;
+      float midSide = (aSection.z + aSection.w) * 0.5;
+      float spanSide = (aSection.w - aSection.z) * 0.5;
+      vec2 center = vec2(aSection.x, (midSide - uProjection.x) * uProjection.y);
+      float radius = max(0.0002, length(vec2(aSection.y, spanSide * uProjection.y) * uSight));
+      float across = dot(aPos.xz - center, uSight) / radius;
+      vAcross = 0.5 + 0.5 * across * (uSight.y < 0.0 ? -1.0 : 1.0);
+      vSide = vec2(mix(aSection.z, aSection.w, vAcross), (aPos.y - uProjection.z) * uProjection.w);
+      // 袖口の位置を側面資料に寄せる。裾の下で左右の袖の間に生地が伸びるのを防ぐ。
+      float profileX = (vSide.x - uProjection.x) * uProjection.y * (uSight.y < 0.0 ? -1.0 : 1.0);
+      float adjust = smoothstep(0.32, 0.96, abs(uSight.y)) * (0.38 + 0.60 * smoothstep(0.79, 0.96, vSide.y));
+      vec3 draped = aPos;
+      draped.xz += uSight * adjust * (profileX - dot(aPos.xz, uSight));
+      gl_Position = uPV * uModel * vec4(draped, 1.0);
     }`;
   const FS = `
     precision mediump float;
-    uniform sampler2D uTex; uniform sampler2D uMask; uniform float uBack; uniform vec3 uBase; uniform vec3 uEye;
-    uniform vec3 uKey; uniform vec3 uRim; uniform float uSel;
-    varying vec3 vN; varying vec3 vW; varying vec2 vUV; varying vec2 vUVb; varying float vY; varying vec3 vLN;
-    void main(){
-      float facing = abs(normalize(vLN).z);
-      if (texture2D(uMask, vUV).r < 0.5 && facing > 0.8) discard;
-      vec4 t = uBack > 0.5 ? texture2D(uTex, vUVb) : texture2D(uTex, vUV);
-      vec3 tex = t.a > 0.5 ? t.rgb : uBase;
-      // 側面（縁の丸み）は柄を引き伸ばさず、布の地色にする
-      vec3 base = mix(uBase * 0.96, tex, smoothstep(0.32, 0.78, facing));
-      vec3 N = normalize(vN); vec3 V = normalize(uEye - vW);
-      if (dot(N, V) < 0.0) N = -N;
-      float key = max(dot(N, uKey), 0.0);
-      float fill = max(dot(N, normalize(vec3(0.6, -0.1, 0.8))), 0.0);
-      float up = clamp(-N.y * 0.5 + 0.5, 0.0, 1.0);
-      float light = 0.36 + 0.62 * key + 0.16 * fill + 0.08 * up;
-      float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0);
-      float shoulder = smoothstep(0.55, 0.12, vY);
-      vec3 col = base * light + uRim * fres * (0.18 + 0.30 * shoulder);
-      vec3 H = normalize(uKey + V);
-      col += vec3(0.05) * pow(max(dot(N, H), 0.0), 18.0);
-      gl_FragColor = vec4(min(col, vec3(1.0)), 1.0);
+    uniform sampler2D uFace; uniform sampler2D uSide;
+    uniform vec3 uBase; uniform float uBack; uniform float uReveal; uniform float uHasSide;
+    varying vec2 vFront; varying vec2 vBack; varying vec2 vSide; varying float vAcross;
+    void main() {
+      vec4 face = texture2D(uFace, mix(vFront, vBack, uBack));
+      vec4 side = texture2D(uSide, vSide);
+      float across = mix(vAcross, 1.0 - vAcross, uBack);
+      float w = uHasSide * (1.0 - smoothstep(uReveal - 0.18, uReveal + 0.18, across));
+      // 綿の折れ目の陰影は撮影風の側面素材から取得。白い生地のハイライトを圧縮する。
+      float dark = 1.0 - smoothstep(0.12, 0.6, dot(uBase, vec3(0.2126,0.7152,0.0722)));
+      vec3 mid = uBase * mix(0.97, 1.0, dark) + vec3(0.012 * dark);
+      float light = side.r;
+      vec3 low = mid * pow(clamp(light / 0.565, 0.14, 1.0), 1.13);
+      vec3 high = min(vec3(0.99), mid + vec3(mix(0.15, 0.25, dark)));
+      vec3 cotton = mix(low, high, clamp((light - 0.565) / 0.39, 0.0, 1.0));
+      float alpha = mix(face.a, side.a, w);
+      if (alpha < 0.40) discard;
+      gl_FragColor = vec4(mix(face.rgb, cotton, w * side.a / max(0.001, alpha)), 1.0);
     }`;
   const VS2 = `
     attribute vec3 aPos; attribute vec3 aNor;
@@ -114,98 +118,102 @@ window.Rack3D = (() => {
   }
 
   /* ---------- 服のメッシュ ---------- */
+  // 型別側面の輪郭。各行の左右端は、側面素材の横座標（0–255）。
+  const profiles = {
+    hoodie: {"aspect": 0.286, "anchor": 0.53, "rows": [97, 141, 59, 159, 31, 171, 18, 179, 17, 186, 17, 191, 19, 197, 18, 201, 14, 203, 9, 204, 4, 207, 2, 210, 2, 214, 3, 218, 8, 221, 13, 225, 15, 228, 17, 231, 24, 233, 37, 234, 57, 235, 56, 235, 54, 236, 53, 237, 52, 237, 51, 238, 50, 239, 49, 239, 48, 240, 47, 241, 46, 242, 45, 242, 44, 243, 44, 243, 43, 244, 42, 245, 41, 247, 40, 248, 39, 249, 38, 250, 37, 250, 37, 251, 36, 252, 35, 252, 34, 252, 33, 253, 33, 253, 32, 253, 32, 253, 32, 253, 32, 253, 32, 253, 33, 252, 33, 250, 34, 246, 36, 243, 42, 243, 44, 244, 45, 244, 44, 238, 45, 203, 62, 195, 113, 194, 135, 195, 136, 193]},
+    tee: {"aspect": 0.21, "anchor": 0.45, "rows": [74, 102, 63, 122, 54, 135, 48, 149, 42, 163, 37, 172, 31, 174, 27, 177, 23, 180, 20, 184, 17, 189, 15, 193, 13, 198, 12, 203, 11, 207, 11, 210, 10, 212, 9, 212, 9, 213, 9, 214, 8, 214, 8, 216, 8, 217, 7, 218, 7, 219, 7, 220, 7, 221, 6, 222, 6, 223, 6, 224, 6, 226, 6, 227, 5, 228, 5, 229, 5, 230, 5, 230, 5, 232, 4, 233, 4, 233, 4, 234, 4, 235, 3, 236, 3, 237, 3, 238, 3, 239, 3, 240, 3, 241, 2, 242, 2, 242, 2, 243, 2, 244, 2, 245, 2, 246, 2, 247, 2, 247, 2, 248, 2, 249, 2, 250, 3, 251, 3, 252, 2, 253, 2, 247, 2, 216, 13, 206, 58, 143]}
+  };
+  const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+
+  function sectionAt(rows, y) {
+    const last = rows.length / 2 - 1, row = clamp(y, 0, 1) * last;
+    const a = Math.floor(row), b = Math.min(last, a + 1), f = row - a;
+    return [0, 1].map(k => rows[2 * a + k] * (1 - f) + rows[2 * b + k] * f);
+  }
+
+  function silhouetteRows(g) {
+    const field = atob(g.depth), G = g.grid;
+    const rows = new Float32Array(2 * G);
+    const left = new Int16Array(G).fill(-1);
+    for (let j = 0; j < G; j++) {
+      const row = j * G;
+      let lo = 0, hi = G - 1;
+      // Encoded signed distance 0.04 / 0.29 * 255 = 35.17.
+      while (lo < G && field.charCodeAt(row + lo) < 36) lo++;
+      if (lo === G) continue;
+      while (hi > lo && field.charCodeAt(row + hi) < 36) hi--;
+      left[j] = lo;
+      rows[j * 2] = clamp((lo - 0.5) / (G - 1), 0, 1);
+      rows[j * 2 + 1] = clamp((hi + 0.5) / (G - 1), 0, 1);
+    }
+    let nearest = left.findIndex(x => x >= 0);
+    if (nearest < 0) {
+      for (let j = 0; j < G; j++) rows.set([g.bbox[0], g.bbox[2]], j * 2);
+      return rows;
+    }
+    for (let j = 0; j < G; j++) {
+      if (left[j] >= 0) nearest = j;
+      else rows.set(rows.subarray(2 * nearest, 2 * nearest + 2), 2 * j);
+    }
+    return rows;
+  }
+
   function buildGarment(p, g) {
-    const G = g.grid;
-    const raw = atob(g.depth); const sd = new Float32Array(raw.length);
-    for (let i = 0; i < raw.length; i++) sd[i] = raw.charCodeAt(i) / 255 * 0.29 - 0.04;   // 符号付き距離
-    const inside = (i, j) => i >= 0 && j >= 0 && i < G && j < G && sd[j * G + i] > 0;
-    const hoodie = p.style === 'hoodie';
-    const r = hoodie ? 0.085 : 0.058;            // 縁の丸み（服の一辺に対する比）
+    const kind = p.style === 'hoodie' ? 'hoodie' : 'tee';
+    const profile = profiles[kind], outline = silhouetteRows(g);
     const fh = p.frontHook, bh = p.backHook;
-    const bb = g.bbox;
-    const step = 1 / (G - 1);
-    const zf = new Float32Array(G * G), zb = new Float32Array(G * G);
-    const px = new Float32Array(G * G), py = new Float32Array(G * G), use = new Uint8Array(G * G);
-    for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
-      const k = j * G + i;
-      let u = i * step, v = j * step;
-      const d = sd[k];
-      if (d <= 0) {
-        // 外側の格子点：内側に隣接していれば輪郭（距離0）へ吸着
-        let near = false;
-        for (let dj = -1; dj <= 1 && !near; dj++) for (let di = -1; di <= 1; di++) if (inside(i + di, j + dj)) { near = true; break; }
-        if (near) {
-          const gx = (sd[j * G + Math.min(G - 1, i + 1)] - sd[j * G + Math.max(0, i - 1)]);
-          const gy = (sd[Math.min(G - 1, j + 1) * G + i] - sd[Math.max(0, j - 1) * G + i]);
-          const gl2 = Math.hypot(gx, gy) || 1;
-          const mv = Math.min(-d, step * 1.2);
-          u += gx / gl2 * mv; v += gy / gl2 * mv;
-          use[k] = 1;
+    const top = g.bbox[1], height = g.bbox[3] - top, widthZ = height * profile.aspect;
+    const columns = 49, levels = 85, n = columns * levels;
+    const front = new Float32Array(3 * n), back = new Float32Array(3 * n);
+    const uv = new Float32Array(2 * n), uvb = new Float32Array(2 * n);
+    const sections = new Float32Array(4 * n);
+    const indices = [];
+    for (let j = 0; j < levels; j++) {
+      const y = j / (levels - 1), v = top + y * height;
+      const [left, right] = sectionAt(outline, v);
+      const [rearPx, forePx] = sectionAt(profile.rows, y);
+      const rear = rearPx / 255, fore = forePx / 255;
+      const midX = (right + left) * 0.5, span = (right - left) * 0.5;
+      const midZ = ((fore + rear) * 0.5 - profile.anchor) * widthZ;
+      const halfDepth = (fore - rear) * 0.5 * widthZ;
+      for (let i = 0; i < columns; i++) {
+        const k = j * columns + i, a = (i / (columns - 1) - 0.5) * Math.PI;
+        const x = Math.sin(a), arc = Math.cos(a), u = midX + span * x;
+        // 前後の布は左右の脇で同じ座標に届き、下端は開いたまま垂れる。
+        const pleat = Math.sin(x * 9.5 + y * 1.4) + 0.45 * Math.sin(x * 15.8 - y * 2.4);
+        const axis = midZ + halfDepth * 0.075 * pleat * Math.min(1, y * 2) * arc;
+        const spread = halfDepth * arc * (0.97 + 0.03 * Math.cos(x * 6 - y));
+        front.set([u - fh[0], v - fh[1], axis + spread], k * 3);
+        back.set([u - fh[0], v - fh[1], axis - spread], k * 3);
+        uv.set([u, v], k * 2);
+        uvb.set([bh[0] - (u - fh[0]), v - fh[1] + bh[1]], k * 2);
+        sections.set([midX - fh[0], span, rear, fore], k * 4);
+        if (i + 1 < columns && j + 1 < levels) {
+          const b = k + 1, c = k + columns;
+          indices.push(k, c, b, b, c, c + 1);
         }
-        px[k] = u; py[k] = v; zf[k] = 0; zb[k] = 0;
-        continue;
       }
-      use[k] = 1; px[k] = u; py[k] = v;
-      let z = d >= r ? r : Math.sqrt(Math.max(0, 2 * r * d - d * d));
-      // 胴は下へ向かってわずかに厚く（布の重み）
-      const body = Math.max(0, 1 - Math.abs(u - fh[0]) / 0.30);
-      z *= 0.82 + 0.25 * body * Math.min(1, Math.max(0, (v - bb[1]) / 0.6));
-      let zBack = z;
-      if (hoodie) {
-        // フード：首の後ろで後方へふくらむ
-        const hu = (u - fh[0]) / 0.17, hv = (v - (bb[1] + 0.09)) / 0.11;
-        const bump = Math.exp(-(hu * hu + hv * hv));
-        zBack += 0.07 * bump; z += 0.015 * bump;
-        zBack += 0.02 * body * Math.max(0, Math.min(1, (v - bb[1] - 0.15) / 0.3));
-      }
-      // 裾は前身頃がわずかに前へ（前後差）
-      z += 0.012 * Math.max(0, (v - (bb[3] - 0.08)) / 0.08) * body;
-      zf[k] = z; zb[k] = zBack;
     }
-    // 法線用に z を軽くぼかす（格子の段差が陰影に出ないように）
-    function blur(z) {
-      const o = new Float32Array(z.length);
-      for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
-        let s = 0, w = 0;
-        for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
-          const ii = i + di, jj = j + dj; if (ii < 0 || jj < 0 || ii >= G || jj >= G) continue;
-          const ww = (di || dj) ? 1 : 2; s += z[jj * G + ii] * ww; w += ww;
-        }
-        o[j * G + i] = s / w;
-      }
-      return o;
-    }
-    function surface(zArr, sign) {
-      const zn = blur(blur(zArr));
-      const pos = new Float32Array(G * G * 3), nor = new Float32Array(G * G * 3);
-      const uv = new Float32Array(G * G * 2), uvb = new Float32Array(G * G * 2);
-      for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
-        const k = j * G + i, u = px[k], v = py[k];
-        pos[k * 3] = u - fh[0]; pos[k * 3 + 1] = v - fh[1]; pos[k * 3 + 2] = sign * zArr[k];
-        const zl = zn[j * G + Math.max(0, i - 1)], zr = zn[j * G + Math.min(G - 1, i + 1)];
-        const zu = zn[Math.max(0, j - 1) * G + i], zd = zn[Math.min(G - 1, j + 1) * G + i];
-        const dx = (zr - zl) / (2 * step), dy = (zd - zu) / (2 * step);
-        const nx = -sign * dx, ny = -sign * dy, nz = sign;
-        const l = Math.hypot(nx, ny, nz); nor[k * 3] = nx / l; nor[k * 3 + 1] = ny / l; nor[k * 3 + 2] = nz / l;
-        uv[k * 2] = u; uv[k * 2 + 1] = v;
-        uvb[k * 2] = bh[0] - (u - fh[0]); uvb[k * 2 + 1] = v - fh[1] + bh[1];
-      }
-      const idx = [];
-      for (let j = 0; j < G - 1; j++) for (let i = 0; i < G - 1; i++) {
-        const a = j * G + i, b = a + 1, c = a + G, d = c + 1;
-        if (!(sd[a] > 0 || sd[b] > 0 || sd[c] > 0 || sd[d] > 0)) continue;
-        idx.push(a, c, b, b, c, d);
-      }
-      return { pos: buffer(pos), nor: buffer(nor), uv: buffer(uv), uvb: buffer(uvb), idx: buffer(new Uint16Array(idx), gl.ELEMENT_ARRAY_BUFFER), n: idx.length };
-    }
-    const hanger = g.frontHanger || g.backHanger;
-    return { front: surface(zf, 1), back: surface(zb, -1), base: (g.backFabric || g.backColor || [40, 40, 40]).map(c => c / 255), baseF: (g.frontFabric || g.frontColor || [40, 40, 40]).map(c => c / 255), bar: hanger ? buildBar(hanger, fh) : null, hanger };
+    const shell = {
+      uv: buffer(uv), uvb: buffer(uvb), section: buffer(sections),
+      idx: buffer(new Uint16Array(indices), gl.ELEMENT_ARRAY_BUFFER), n: indices.length
+    };
+    const colors = ['front', 'back'].map(face => g[face + 'Fabric'] || g[face + 'Color'] || [40, 40, 40]);
+
+    return {
+      front: { ...shell, pos: buffer(front) }, back: { ...shell, pos: buffer(back) }, kind,
+      base: colors[0].map((v, i) => (v + colors[1][i]) / 510),
+      projection: [profile.anchor, widthZ, top - fh[1], 1 / height],
+      bar: sharedBar || (sharedBar = buildBar())
+    };
   }
 
   /* 木のハンガー：二次曲線に沿った楕円断面の管（服の一辺に対する比の座標） */
-  function buildBar(h, fh) {
-    const peak = h.yTop + 0.022;
-    const x0 = h.x0 - 0.05, x1 = h.x1 + 0.05, y0 = h.y0 + 0.01, y1 = h.y1 + 0.01;
+  let sharedBar;
+  function buildBar() {
+    const fh = [0, 0];
+    const peak = 0.070;
+    const x0 = -0.165, x1 = 0.165, y0 = 0.235, y1 = 0.235;
     const cx = (x0 + x1) / 2, cy = (4 * peak - y0 - y1) / 2;
     const N = 24, R = 10, ry = 0.011, rz = 0.017;
     const pos = [], nor = [], idx = [];
@@ -303,14 +311,17 @@ window.Rack3D = (() => {
     } catch (e) { console.warn('rack3d shader', e); gl = null; return false; }
     let pending = 0;
     const done = () => { if (--pending === 0) onReady(); else onReady(true); };
+    for (const kind of Object.keys(profiles)) {
+      pending++;
+      sideTextures[kind] = loadTex(base + 'tex/cloth-' + kind + '-side.webp', done);
+    }
     products.forEach(p => {
       if (!geo[p.id]) return;
       meshes[p.id] = buildGarment(p, geo[p.id]);
-      pending += 3;
+      pending += 2;
       textures[p.id] = {
         front: loadTex(base + 'tex/' + p.id + '-front.webp', done),
         back: loadTex(base + 'tex/' + p.id + '-back.webp', done),
-        mask: loadTex(base + 'tex/' + p.id + '-mask.png', done),
       };
     });
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); gl = null; }, false);
@@ -365,7 +376,7 @@ window.Rack3D = (() => {
     // 服と木のハンガー
     instances.forEach(it => {
       const g = meshes[it.id], tx = textures[it.id]; if (!g || !tx) return;
-      if (!tx.mask.ready) return;
+      if (Math.abs(it.x - W * 0.5) > W * 0.5 + S * 0.65) return;
       const rot = M.rotY(it.yaw);
       const model = M.mul(M.mul(M.trans(it.x, railY - R, R), rot), M.scale(S, S, S));
       if (g.bar) {
@@ -374,14 +385,26 @@ window.Rack3D = (() => {
       }
       gl.useProgram(progG.p);
       gl.uniformMatrix4fv(progG.loc.uPV, false, PV);
-      gl.uniform3fv(progG.loc.uEye, eye); gl.uniform3fv(progG.loc.uKey, key); gl.uniform3fv(progG.loc.uRim, rim);
-      gl.uniformMatrix4fv(progG.loc.uModel, false, model); gl.uniformMatrix4fv(progG.loc.uRot, false, rot);
-      gl.uniform1f(progG.loc.uSel, it.sel ? 1 : 0);
-      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tx.mask); gl.uniform1i(progG.loc.uMask, 1);
-      [['front', g.front, tx.front, 0, g.baseF], ['back', g.back, tx.back, 1, g.base]].forEach(([, surf, tex, isBack, base]) => {
-        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(progG.loc.uTex, 0);
-        gl.uniform1f(progG.loc.uBack, isBack); gl.uniform3fv(progG.loc.uBase, base);
-        attrib(progG, 'aPos', surf.pos, 3); attrib(progG, 'aNor', surf.nor, 3);
+      // 画面の両端ではカメラの見込み角も加味する。
+      const angle = it.yaw - Math.atan2(eye[0] - it.x, D - R);
+      const backView = Math.cos(angle) < 0;
+      const face = backView ? tx.back : tx.front;
+      if (!face.ready) return;
+      const side = sideTextures[g.kind];
+      gl.uniformMatrix4fv(progG.loc.uModel, false, model);
+      gl.uniform4fv(progG.loc.uProjection, g.projection);
+      gl.uniform1f(progG.loc.uBack, backView ? 1 : 0);
+      const sin = Math.sin(angle), cos = Math.cos(angle);
+      const turn = Math.atan2(Math.abs(sin), Math.abs(cos)) / (Math.PI * 0.5);
+      const eased = turn * turn * (3 - 2 * turn);
+      gl.uniform2f(progG.loc.uSight, cos, sin);
+      gl.uniform1f(progG.loc.uReveal, -0.19 + 1.38 * eased);
+      gl.uniform1f(progG.loc.uHasSide, side && side.ready ? 1 : 0);
+      gl.uniform3fv(progG.loc.uBase, g.base);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, face); gl.uniform1i(progG.loc.uFace, 0);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, side && side.ready ? side : face); gl.uniform1i(progG.loc.uSide, 1);
+      [g.front, g.back].forEach(surf => {
+        attrib(progG, 'aPos', surf.pos, 3); attrib(progG, 'aSection', surf.section, 4);
         attrib(progG, 'aUV', surf.uv, 2); attrib(progG, 'aUVb', surf.uvb, 2);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, surf.idx);
         gl.drawElements(gl.TRIANGLES, surf.n, gl.UNSIGNED_SHORT, 0);

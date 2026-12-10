@@ -157,7 +157,7 @@ window.Commerce = (() => {
       const id = 'T' + String(Object.keys(d.orders).length + 1001);
       const shipping = m.testShipping;          // テスト用の仮送料（本番は配送先で確定）
       const order = {
-        id, source: 'test', sessionId: payload.sessionId, createdAt: now(), market: payload.market,
+        id, source: 'test', collectionBuyer: opts.collectionBuyer || null, sessionId: payload.sessionId, createdAt: now(), market: payload.market,
         currency: payload.currency || 'JPY', lines: payload.lines, subtotal: payload.subtotalJPY, shipping, total: payload.subtotalJPY + shipping,
         method, card: opts.card ? { brand: opts.card.brand, last4: opts.card.last4, issuer: opts.card.issuer } : null,
         email: opts.email || 'buyer@example.test', status: method === 'konbini' ? 'pending' : 'authorized',
