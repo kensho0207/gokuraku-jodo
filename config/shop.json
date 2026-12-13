@@ -78,6 +78,18 @@
       "M",
       "L",
       "XL"
+    ],
+    "sweat": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "long": [
+      "S",
+      "M",
+      "L",
+      "XL"
     ]
   },
   "demoMeasurements": {
@@ -133,6 +145,58 @@
         "chest": 66,
         "shoulder": 61,
         "sleeve": 62
+      }
+    },
+    "sweat": {
+      "S": {
+        "length": 65,
+        "chest": 57,
+        "shoulder": 52,
+        "sleeve": 56
+      },
+      "M": {
+        "length": 68,
+        "chest": 60,
+        "shoulder": 55,
+        "sleeve": 58
+      },
+      "L": {
+        "length": 71,
+        "chest": 63,
+        "shoulder": 58,
+        "sleeve": 60
+      },
+      "XL": {
+        "length": 74,
+        "chest": 66,
+        "shoulder": 61,
+        "sleeve": 62
+      }
+    },
+    "long": {
+      "S": {
+        "length": 68,
+        "chest": 52,
+        "shoulder": 46,
+        "sleeve": 55
+      },
+      "M": {
+        "length": 71,
+        "chest": 55,
+        "shoulder": 49,
+        "sleeve": 57
+      },
+      "L": {
+        "length": 74,
+        "chest": 58,
+        "shoulder": 52,
+        "sleeve": 59
+      },
+      "XL": {
+        "length": 77,
+        "chest": 61,
+        "shoulder": 55,
+        "sleeve": 61
       }
     }
   },

@@ -3,6 +3,7 @@ const $ = id => document.getElementById(id);
 const repo = 'kensho0207/gokuraku-jodo';
 const apiRoot = 'https://api.github.com/repos/' + repo;
 let head, products, media, launch, dirty = false, busy = false;
+const preview = location.hostname !== 'kensho0207.github.io' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1';
 const faces = ['front','back','pair'];
 const captions = { front:'表', back:'裏', pair:'男女の着用CG' };
 async function json(url, options) {
@@ -55,6 +56,7 @@ async function start() {
   $('save').disabled = true;
   let data;
   try {
+    if (preview) throw new Error('preview');
     const ref = await api('/git/ref/heads/main'); head = ref.object.sha;
     data = await Promise.all(['products.json','media.json','launch-inputs.template.json'].map(async file => {
       const result = await api('/contents/catalog/'+file+'?ref='+head);
@@ -66,8 +68,14 @@ async function start() {
     $('status').textContent = '公開版の商品を表示しています。GitHubへ接続できた状態で再読み込みすると保存できます。';
   }
   [products,media,launch] = data;
-  $('pick').replaceChildren(...products.map(p=>option(p.id,p.name)),option('', '＋ 新しい商品を追加'));
-  $('base').replaceChildren(...products.filter(p=>!p.geometryTemplate).map(p=>option(p.id,p.name)));
+  if (preview) {
+    $('key').closest('details').hidden = true;
+    $('status').textContent = '確認用のカタログです。ここでの編集は公開サイトには保存されません。';
+  }
+  const label = p => p.waNo ? [String(p.waNo).padStart(2,'0'),p.name,({hoodie:'パーカー',sweat:'トレーナー',tee:'半袖T',long:'ロンT'})[p.style],p.color==='black'?'黒':'白'].join('  ') : p.name;
+  const models = new Set();
+  $('pick').replaceChildren(...products.map(p=>option(p.id,label(p))),option('', '＋ 新しい商品を追加'));
+  $('base').replaceChildren(...products.filter(p=>{const k=p.geometryTemplate||p.id;if(models.has(k))return false;models.add(k);return true;}).map(p=>option(p.id,label(p))));
   fill(); $('save').disabled = !head;
 }
 let currentPick;
@@ -92,7 +100,7 @@ async function raster(file, limit, square) {
 async function publish() {
   const original=chosen(), model=original || template();
   const id=original?.id || 'item-'+crypto.randomUUID();
-  const p=original ? {...original} : {id,...garment(model),geometryTemplate:model.id,frontHook:model.frontHook,backHook:model.backHook,purchaseUrl:null};
+  const p=original ? {...original} : {id,...garment(model),geometryTemplate:model.geometryTemplate||model.id,frontHook:model.frontHook,backHook:model.backHook,purchaseUrl:null};
   p.name=$('titleJa').value.trim(); p.nameEn=$('titleEn').value.trim();
   p.price=Number($('price').value); p.rackView=$('face').value;
   if(!p.name)throw new Error('商品名を入力してください。');

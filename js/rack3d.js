@@ -49,7 +49,7 @@ window.Rack3D = (() => {
       vSide = vec2(mix(aSection.z, aSection.w, vAcross), (aPos.y - uProjection.z) * uProjection.w);
       // 袖口の位置を側面資料に寄せる。裾の下で左右の袖の間に生地が伸びるのを防ぐ。
       float profileX = (vSide.x - uProjection.x) * uProjection.y * (uSight.y < 0.0 ? -1.0 : 1.0);
-      float adjust = smoothstep(0.32, 0.96, abs(uSight.y)) * (0.38 + 0.60 * smoothstep(0.79, 0.96, vSide.y));
+      float adjust = smoothstep(0.72, 0.995, abs(uSight.y)) * (0.38 + 0.60 * smoothstep(0.79, 0.96, vSide.y));
       vec3 draped = aPos;
       draped.xz += uSight * adjust * (profileX - dot(aPos.xz, uSight));
       gl_Position = uPV * uModel * vec4(draped, 1.0);
@@ -162,7 +162,7 @@ window.Rack3D = (() => {
     const kind = p.style === 'hoodie' ? 'hoodie' : 'tee';
     const profile = profiles[kind], outline = silhouetteRows(g);
     const fh = p.frontHook, bh = p.backHook;
-    const top = g.bbox[1], height = g.bbox[3] - top, widthZ = height * profile.aspect;
+    const top = g.bbox[1], height = g.bbox[3] - top, widthZ = height * profile.aspect * (p.style === 'long' ? 0.56 : 0.74);
     const columns = 49, levels = 85, n = columns * levels;
     const front = new Float32Array(3 * n), back = new Float32Array(3 * n);
     const uv = new Float32Array(2 * n), uvb = new Float32Array(2 * n);
@@ -260,19 +260,20 @@ window.Rack3D = (() => {
   function buildShared() {
     if (shared) {
       const del = (m) => { gl.deleteBuffer(m.pos); gl.deleteBuffer(m.nor); gl.deleteBuffer(m.idx); };
-      del(shared.rail); Object.values(shared.hooks).forEach(del);
+      del(shared.rail); new Set(Object.values(shared.hooks)).forEach(del);
     }
     const rail = tube([[-200, 0, 0], [W + 200, 0, 0]], railR, 20);
     const R = railR + wireR;
-    const hooks = {};
+    const hooks = {}; let commonHook;
     Object.keys(meshes).forEach(id => {
+      if (commonHook) { hooks[id] = commonHook; return; }
       const g = meshes[id];
       // 軸：ハンガーの頂点からまっすぐ上がり、レールの手前を通って上を越え、奥へ少し下がる（回らない）
       const bottom = g.bar ? Math.max(R, g.bar.peak * S - R) : 0.1 * S;
       const path = [];
       for (let i = 0; i <= 4; i++) path.push([0, bottom * (1 - i / 4), R]);
       for (let i = 1; i <= 22; i++) { const a = i / 22 * (Math.PI + 0.7); path.push([0, -R * Math.sin(a) + 0, R * Math.cos(a)]); }
-      hooks[id] = tube(path, wireR, 8);
+      hooks[id] = commonHook = tube(path, wireR, 8);
     });
     shared = { rail, hooks };
   }
@@ -284,6 +285,7 @@ window.Rack3D = (() => {
     const img = new Image();
     img.decoding = 'async';
     img.onload = () => {
+      if (!gl || t.retired) return;
       gl.bindTexture(gl.TEXTURE_2D, t);
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
@@ -294,9 +296,27 @@ window.Rack3D = (() => {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       t.ready = true; cb && cb();
     };
-    img.onerror = () => { t.failed = true; cb && cb(); };
+    img.onerror = () => { if (!t.retired) { t.failed = true; cb && cb(); } };
     img.src = url;
     return t;
+  }
+
+  // A 113-piece rack needs only the visible prints and a small preload margin.
+  const faces = new Map();
+  let repaint = 0;
+  function refresh() {
+    if (!repaint) repaint = requestAnimationFrame(() => { repaint = 0; if (gl) onReady(); });
+  }
+  function getFace(path) {
+    const face = faces.get(path) || loadTex(path, refresh);
+    faces.delete(path); faces.set(path, face);
+    return face;
+  }
+  function trimFaces(count) {
+    while (faces.size > Math.max(count + 6, 20)) {
+      const key = faces.keys().next().value, old = faces.get(key);
+      old.retired = true; gl.deleteTexture(old); faces.delete(key);
+    }
   }
 
   /* ---------- 公開API ---------- */
@@ -309,20 +329,16 @@ window.Rack3D = (() => {
     try {
       progG = compile(VS, FS); progS = compile(VS2, FS2);
     } catch (e) { console.warn('rack3d shader', e); gl = null; return false; }
-    let pending = 0;
-    const done = () => { if (--pending === 0) onReady(); else onReady(true); };
     for (const kind of Object.keys(profiles)) {
-      pending++;
-      sideTextures[kind] = loadTex(base + 'tex/cloth-' + kind + '-side.webp', done);
+      sideTextures[kind] = loadTex(base + 'tex/cloth-' + kind + '-side.webp', refresh);
     }
+    const templates = new Map();
     products.forEach(p => {
-      if (!geo[p.geometryTemplate || p.id]) return;
-      meshes[p.id] = buildGarment(p, geo[p.geometryTemplate || p.id]);
-      pending += 2;
-      textures[p.id] = {
-        front: loadTex(base + 'tex/' + p.id + '-front.webp', done),
-        back: loadTex(base + 'tex/' + p.id + '-back.webp', done),
-      };
+      const key = p.geometryTemplate || p.id;
+      if (!geo[key]) return;
+      if (!templates.has(key)) templates.set(key, buildGarment(p, geo[key]));
+      meshes[p.id] = templates.get(key);
+      textures[p.id] = { front: base + 'tex/' + p.id + '-front.webp', back: base + 'tex/' + p.id + '-back.webp' };
     });
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); gl = null; }, false);
     return true;
@@ -376,7 +392,7 @@ window.Rack3D = (() => {
     // 服と木のハンガー
     instances.forEach(it => {
       const g = meshes[it.id], tx = textures[it.id]; if (!g || !tx) return;
-      if (Math.abs(it.x - W * 0.5) > W * 0.5 + S * 0.65) return;
+      if (Math.abs(it.x - W * 0.5) > W * 0.5 + S * 1.26) return;
       const rot = M.rotY(it.yaw);
       const model = M.mul(M.mul(M.trans(it.x, railY - R, R), rot), M.scale(S, S, S));
       if (g.bar) {
@@ -388,7 +404,7 @@ window.Rack3D = (() => {
       // 画面の両端ではカメラの見込み角も加味する。
       const angle = it.yaw - Math.atan2(eye[0] - it.x, D - R);
       const backView = Math.cos(angle) < 0;
-      const face = backView ? tx.back : tx.front;
+      const face = getFace(backView ? tx.back : tx.front);
       if (!face.ready) return;
       const side = sideTextures[g.kind];
       gl.uniformMatrix4fv(progG.loc.uModel, false, model);
@@ -396,7 +412,8 @@ window.Rack3D = (() => {
       gl.uniform1f(progG.loc.uBack, backView ? 1 : 0);
       const sin = Math.sin(angle), cos = Math.cos(angle);
       const turn = Math.atan2(Math.abs(sin), Math.abs(cos)) / (Math.PI * 0.5);
-      const eased = turn * turn * (3 - 2 * turn);
+      const reveal = clamp((turn - 0.35) / 0.65, 0, 1);
+      const eased = reveal * reveal * (3 - 2 * reveal);
       gl.uniform2f(progG.loc.uSight, cos, sin);
       gl.uniform1f(progG.loc.uReveal, -0.19 + 1.38 * eased);
       gl.uniform1f(progG.loc.uHasSide, side && side.ready ? 1 : 0);
@@ -410,6 +427,7 @@ window.Rack3D = (() => {
         gl.drawElements(gl.TRIANGLES, surf.n, gl.UNSIGNED_SHORT, 0);
       });
     });
+    trimFaces(instances.length);
   }
   return {
     init, resize, draw,

@@ -22,9 +22,9 @@
   const rack = {
     el: $('rack'), cv: $('rackCanvas'), pos: 0, sel: null, open: false, v: 0, raf: 0,
     slots: new Map(),          // k -> { yaw, off, tween }
-    geo: null, three: false,
+    geo: null, three: false, motion: 0, flip: false, nodes: new Map(),
   };
-  const SIDE = 64 * Math.PI / 180;
+  const SIDE = 37 * Math.PI / 180;
   const TURN_MS = 480;
 
   function layout() {
@@ -33,8 +33,10 @@
     const S = Math.round(mobile ? Math.min(W * 0.80, H * 0.45) : Math.min(H * 0.60, W * 0.34));
     const railY = Math.round(hdr + (mobile ? 14 : 22));
     const rackH = Math.round(railY + S * 0.99 + (mobile ? 26 : 30));
-    rack.geo = { W, H, mobile, S, railY, rackH, pitch: S * (mobile ? 0.56 : 0.52), open: S * (mobile ? 0.33 : 0.30) };
+    rack.geo = { W, H, mobile, S, railY, rackH, pitch: S * (mobile ? 0.76 : 0.75), open: S * (mobile ? 0.16 : 0.14) };
     document.documentElement.style.setProperty('--rackH', rackH + 'px');
+    rack.el.style.setProperty('--rail-y', railY + 'px');
+    rack.el.style.setProperty('--shirt-size', S + 'px');
     if (rack.three) Rack3D.resize(W, rackH, { S, railY });
   }
   const slotX = (k) => rack.geo.W / 2 + k * rack.geo.pitch - rack.pos;
@@ -42,7 +44,7 @@
     const p = P[mod(k, N)];
     const isSel = rack.open && rack.sel === k;
     return {
-      yaw: isSel ? (p.rackView === 'back' ? Math.PI : 0) : (p.rackView === 'back' ? Math.PI - SIDE : SIDE),
+      yaw: isSel ? ((p.rackView === 'back') !== rack.flip ? Math.PI : 0) : (p.rackView === 'back' ? Math.PI - SIDE : -SIDE),
       off: rack.open && rack.sel !== null && k !== rack.sel ? Math.sign(k - rack.sel) * rack.geo.open : 0,
     };
   }
@@ -68,7 +70,7 @@
   }
   let animating = false;
   function render() {
-    if (!rack.three || view.name !== 'home') return false;
+    if (!rack.geo || !N || view.name !== 'home') return false;
     const now = performance.now();
     const [k0, k1] = visibleRange();
     const inst = []; let busy = false;
@@ -78,7 +80,9 @@
     }
     for (const k of rack.slots.keys()) if (k < k0 - 4 || k > k1 + 4) rack.slots.delete(k);
     // 選択中は最後に描く必要はない（深度テストで正しく重なる）
-    Rack3D.draw(inst);
+    if (rack.three) Rack3D.draw(inst);
+    else draw2d(inst);
+    syncNav();
     return busy;
   }
   function kick() {
@@ -95,22 +99,72 @@
     };
     requestAnimationFrame(loop);
   }
-  function saveRack() { ss.set('grjd.rack.v5', { pos: Math.round(rack.pos * 10) / 10, sel: rack.sel, open: rack.open, y: Math.round(scrollY) }); }
+  function saveRack() { ss.set('grjd.rack.wa1', { slot: rack.pos / rack.geo.pitch, sel: rack.sel, open: rack.open, flip: rack.flip, y: Math.round(scrollY) }); }
 
-  function select(k, fromKey) {
-    rack.sel = k; rack.open = true;
-    // 正面を向いた服が画面端で切れるなら、その分だけ寄せる（自動送りはしない）
-    const half = rack.geo.S * 0.46, x = slotX(k);
-    if (x < half) animatePos(rack.pos - (half - x));
-    else if (x > rack.geo.W - half) animatePos(rack.pos + (x - (rack.geo.W - half)));
-    kick(); syncPick(); saveRack();
-    if (!rack.three) mark2d();
+  const groupKey = p => p.design || p.id;
+  const groupTitle = p => {
+    const names = {momotaro:['桃太郎','Momotaro'],oiran:['花魁','Oiran'],grjd:['定番ハイエナ','Classic Hyena'],coin:['金貨ハイエナ','Gold Coin Hyena']};
+    return names[p.design] ? LL(...names[p.design]) : I18N.name(p);
+  };
+  const code = p => p.waNo ? String(p.waNo).padStart(2, '0') : '';
+  const variant = p => [T(p.style), T(p.color)].filter(Boolean).join(' · ');
+  const fullName = p => p.waNo ? I18N.name(p) + ' · ' + variant(p) : I18N.name(p);
+  let navState;
+  function syncNav() {
+    if (!rack.geo || !N) return;
+    const p = P[mod(rack.sel ?? Math.round(rack.pos / rack.geo.pitch),N)];
+    const key = [I18N.lang,p.id,rack.open,rack.flip].join('/');
+    if (key === navState) return;
+    navState = key;
+    const primary = p.rackView === 'back';
+    const label = primary !== rack.flip ? LL('表を見る','View front') : LL('裏を見る','View back');
+    $('designName').textContent = rack.open ? label + '  ↻' : [code(p),groupTitle(p)].filter(Boolean).join('　');
+    $('designMeta').textContent = rack.open ? [code(p), groupTitle(p)].filter(Boolean).join(' · ') : variant(p);
+    $('designCurrent').setAttribute('aria-label', rack.open ? label : LL('選ぶ　','Select ') + fullName(p));
+    $('rackHint').textContent = rack.open ? LL('スワイプで次の一着へ','Swipe for the next piece') : T('rackHint');
   }
-  function closeSel() { if (!rack.open) return; rack.open = false; kick(); }
+  function changeDesign(dir) {
+    if (!N) return;
+    const start = rack.sel ?? Math.round(rack.pos / rack.geo.pitch), current = P[mod(start,N)];
+    let k = start;
+    do { k += dir; } while (Math.abs(k - start) < N && groupKey(P[mod(k,N)]) === groupKey(current));
+    const next = groupKey(P[mod(k,N)]);
+    if (next === groupKey(current)) return;
+    const candidates = P.filter(p => groupKey(p) === next);
+    const target = candidates.find(p => p.style === current.style && p.color === current.color) ||
+      candidates.find(p => p.style === current.style) || candidates.find(p => p.color === current.color) || candidates[0];
+    select(k + target.index - mod(k,N));
+  }
+  $('designPrev').addEventListener('click', () => changeDesign(-1));
+  $('designNext').addEventListener('click', () => changeDesign(1));
+  $('designCurrent').addEventListener('click', () => {
+    if (!N) return;
+    if (!rack.open) return select(Math.round(rack.pos / rack.geo.pitch));
+    rack.flip = !rack.flip; syncNav(); kick(); saveRack();
+  });
+  function select(k) {
+    rack.sel = k; rack.open = true; rack.flip = false;
+    animatePos(k * rack.geo.pitch);
+    kick(); syncPick(); syncNav(); saveRack();
+  }
+  function closeSel() {
+    if (!rack.open) return;
+    rack.open = false; rack.flip = false; rack.sel = null;
+    syncPick(); syncNav(); kick();
+  }
   function animatePos(to) {
-    const from = rack.pos, t0 = performance.now(), dur = reduce.matches ? 1 : 420;
+    const motion = ++rack.motion, delta = to - rack.pos;
+    const from = Math.abs(delta) > 2 * rack.geo.pitch ? to - Math.sign(delta) * rack.geo.pitch : rack.pos;
+    const t0 = performance.now(), dur = 390;
     rack.v = 0;
-    const step = (now) => { const t = Math.min(1, (now - t0) / dur); rack.pos = from + (to - from) * ease(t); render(); if (t < 1) requestAnimationFrame(step); else saveRack(); };
+    if (reduce.matches || Math.abs(delta) < .1) { rack.pos = to; render(); saveRack(); return; }
+    rack.pos = from;
+    const step = (now) => {
+      if (motion !== rack.motion || view.name !== 'home') return;
+      const t = Math.max(0, Math.min(1, (now - t0) / dur));
+      rack.pos = from + (to - from) * ease(t); render();
+      if (t < 1) requestAnimationFrame(step); else saveRack();
+    };
     requestAnimationFrame(step);
   }
   function nearestSlotOf(id) {
@@ -124,8 +178,8 @@
     const el = rack.el;
     let g = null;
     el.addEventListener('pointerdown', (e) => {
-      if (view.name !== 'home' || (e.pointerType === 'mouse' && e.button !== 0)) return;
-      rack.v = 0;
+      if (!N || view.name !== 'home' || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      rack.v = 0; rack.motion++;
       g = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, pos: rack.pos, axis: null, s: [[e.timeStamp, e.clientX]] };
     });
     el.addEventListener('pointermove', (e) => {
@@ -163,12 +217,12 @@
       if (view.name !== 'home') return;
       const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
       if (!dx) return;
-      e.preventDefault(); closeSel(); rack.pos += dx; render(); clearTimeout(rack.wt); rack.wt = setTimeout(saveRack, 200);
+      e.preventDefault(); rack.motion++; rack.v = 0; closeSel(); rack.pos += dx; render(); clearTimeout(rack.wt); rack.wt = setTimeout(saveRack, 200);
     }, { passive: false });
     el.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         e.preventDefault();
-        const base = rack.sel === null ? Math.round(rack.pos / rack.geo.pitch) - (e.key === 'ArrowRight' ? 1 : -1) : rack.sel;
+        const base = rack.sel ?? Math.round(rack.pos / rack.geo.pitch);
         select(base + (e.key === 'ArrowRight' ? 1 : -1), true);
       } else if (e.key === 'Enter' && rack.sel !== null) { e.preventDefault(); openDetail(P[mod(rack.sel, N)].id); }
     });
@@ -187,19 +241,33 @@
     if (best !== null && bd < g.pitch * 1.1) select(best);
   }
 
-  /* 3Dが使えない端末：陰影つき商品画像の横一覧（同じ選択操作） */
+  // 同じラックの座標・スワイプ・周回を WebGL 非対応端末でも使う。
   function build2d() {
     rack.el.classList.add('no3d');
     const strip = document.createElement('div'); strip.className = 'rack-2d';
-    P.forEach((p, i) => {
-      const b = document.createElement('button'); b.type = 'button';
-      b.innerHTML = `<img src="${esc(Catalog.tex(p.id, p.rackView))}" alt="${esc(I18N.name(p))}" loading="lazy">`;
-      b.addEventListener('click', () => select(i));
-      strip.append(b);
-    });
-    rack.el.append(strip);
+    strip.setAttribute('aria-hidden','true'); rack.el.append(strip); rack.strip = strip;
   }
-  function mark2d() { rack.el.querySelectorAll('.rack-2d button').forEach((b, i) => b.setAttribute('aria-pressed', String(rack.sel !== null && mod(rack.sel, N) === i))); }
+  function draw2d(instances) {
+    const active = new Set();
+    for (const it of instances) {
+      active.add(it.k);
+      let node = rack.nodes.get(it.k);
+      if (!node) {
+        node = document.createElement('div'); node.className = 'rail-piece';
+        node.innerHTML = '<div><svg viewBox="0 0 500 150"><path d="M151 115 Q250 -45 349 115" fill="none" stroke="#99643a" stroke-width="12" stroke-linecap="round"/></svg><img alt="" draggable="false"></div>';
+        rack.nodes.set(it.k, node); rack.strip.append(node);
+      }
+      const back = Math.cos(it.yaw) < 0, face = back ? 'back' : 'front';
+      const angle = it.yaw - (back ? Math.PI : 0);
+      if (node.dataset.face !== face) {
+        node.querySelector('img').src = Catalog.tex(it.id,face); node.dataset.face = face;
+      }
+      node.style.transform = 'translate3d(' + (it.x-rack.geo.S/2) + 'px,0,0)';
+      node.style.zIndex = it.sel ? 3 : 1;
+      node.firstElementChild.style.transform = 'perspective(' + (rack.geo.S*3.8) + 'px) rotateY(' + angle + 'rad)';
+    }
+    for (const [k,node] of rack.nodes) if (!active.has(k)) { node.remove(); rack.nodes.delete(k); }
+  }
 
   /* ================= 着画（ラック下・詳細・バッグ 共通） ================= */
   function mediaInto(fig, p, opts = {}) {
@@ -279,19 +347,43 @@
     $('footLab').textContent = T('testAdmin');
     $('tabPhoto').textContent = T('bagPhotoTab'); $('tabFit').textContent = T('bagFitTab');
     $('dAdd').textContent = T('addToBag'); $('dFit').textContent = T('tryOn');
-    buildList(); syncPick(); updateBagCount();
+    $('designNav').setAttribute('aria-label', LL('柄で移動', 'Browse by design'));
+    $('designPrev').querySelector('small').textContent = LL('前の柄', 'Previous');
+    $('designNext').querySelector('small').textContent = LL('次の柄', 'Next');
+    buildList(); syncPick(); syncNav(); updateBagCount();
     if (view.name !== 'home') route(true);
   }
   function buildList() {
-    const ul = $('listGrid'); ul.innerHTML = '';
+    const ul = $('listGrid'), jump = $('designJump'); ul.innerHTML = '';
+    const jumpLabel = LL('柄を選ぶ','Jump to design');
+    jump.setAttribute('aria-label', jumpLabel);
+    jump.replaceChildren(new Option(jumpLabel,''));
+    jump.onchange = () => {
+      if (!jump.value) return;
+      const heading = $(jump.value);
+      heading.scrollIntoView({block:'start'});
+      heading.nextElementSibling.querySelector('button').focus({preventScroll:true});
+      jump.value = '';
+    };
     P.forEach((p, i) => {
+      if (!i || groupKey(P[i-1]) !== groupKey(p)) {
+        const head = document.createElement('li'); head.className = 'design-heading'; head.id = 'group-' + i;
+        jump.add(new Option([code(p),groupTitle(p)].filter(Boolean).join('  '),head.id));
+        head.innerHTML = '<h3><small></small><span></span></h3>';
+        head.querySelector('small').textContent = code(p) || 'GRJD';
+        head.querySelector('span').textContent = groupTitle(p);
+        ul.append(head);
+      }
       const li = document.createElement('li');
       li.innerHTML = `<button type="button" data-id="${esc(p.id)}"><img src="${esc(Catalog.tex(p.id, p.rackView))}" alt="" loading="lazy"><span class="n"></span><span class="p"></span></button>`;
-      li.querySelector('.n').textContent = I18N.name(p);
+      li.querySelector('.n').textContent = variant(p);
+      li.querySelector('button').setAttribute('aria-label', [groupTitle(p),variant(p),yen(p.price)].join(' · '));
       li.querySelector('.p').textContent = yen(p.price);
       li.querySelector('button').addEventListener('click', () => {
-        const k = nearestSlotOf(p.id); animatePos(k * rack.geo.pitch); select(k);
-        scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+        if (location.hash === '#list') history.replaceState(null,'',location.pathname + location.search);
+        select(nearestSlotOf(p.id));
+        scrollTo({ top: 0, behavior: reduce.matches || scrollY > innerHeight*2 ? 'auto' : 'smooth' });
+        rack.el.focus({preventScroll:true});
       });
       ul.append(li);
     });
@@ -340,10 +432,14 @@
       showOverlay(null);
       render();
       if (r.name === 'list') $('listView').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
-      else if (was !== 'home') { const s = ss.get('grjd.rack.v5'); if (s && Number.isFinite(s.y)) scrollTo(0, s.y); rack.el.focus({ preventScroll: true }); }
+      else if (was !== 'home') { const s = ss.get('grjd.rack.wa1'); if (s && Number.isFinite(s.y)) scrollTo(0, s.y); rack.el.focus({ preventScroll: true }); }
       return;
     }
-    if (view.name === 'home') saveRack();
+    if (view.name === 'home') {
+      rack.v = 0; rack.motion++;
+      if (rack.open) rack.pos = rack.sel * rack.geo.pitch;
+      rack.slots.clear(); saveRack();
+    }
     view.name = r.name; view.id = r.id;
     showOverlay(r.name);
     ({ detail: renderDetail, bag: renderBag, checkout: renderCheckout, done: renderDone, vote: renderVote, donation: renderDonation, collection: renderCollection, testlab: renderLab })[r.name](r.id);
@@ -363,29 +459,47 @@
   function renderDetail(id) {
     const p = byId[id];
     // ラックの選択も同じ商品に（戻った時に同じ服）
-    if (rack.sel === null || P[mod(rack.sel, N)].id !== id) { rack.sel = nearestSlotOf(id); rack.open = true; syncPick(); saveRack(); }
+    if (rack.sel === null || P[mod(rack.sel, N)].id !== id) { rack.sel = nearestSlotOf(id); rack.pos = rack.sel * rack.geo.pitch; rack.open = true; rack.flip = false; rack.slots.clear(); syncPick(); saveRack(); }
     if (dSize && !Catalog.sizesOf(p).includes(dSize)) dSize = null;
     $('dName').textContent = I18N.name(p);
-    $('dAlt').textContent = I18N.altName(p);
+    $('dAlt').textContent = [I18N.altName(p), p.waNo && variant(p)].filter(Boolean).join(' · ');
+    $('dPrint').hidden = !p.frontPrint;
+    $('dPrint').textContent = p.frontPrint === 'box'
+      ? LL('胸に「極楽浄土」のボックスロゴ。背中に和柄。', 'Box logo on the chest. Full graphic on the back.')
+      : LL('胸に「極楽浄土」の筆文字。背中に和柄。', 'Brush lettering on the chest. Full graphic on the back.');
     $('dPrice').textContent = yen(p.price);
-    $('dPriceNote').textContent = T('priceNote');
-    dMedia = mediaInto($('dMedia'), p);
-    // サムネイル：着画 → 商品画像（表・裏）。商品画像は別タブで拡大
-    const th = $('dThumbs'); th.innerHTML = '';
-    dMedia.items.forEach((it, i) => {
-      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(i === 0));
-      b.setAttribute('aria-label', (I18N.lang === 'ja' ? it.labelJa : it.labelEn) + ` ${i + 1}`);
-      b.innerHTML = `<img src="${esc(it.src)}" alt="" loading="lazy">`;
-      b.addEventListener('click', () => { dMedia.show(i, true); th.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+    $('dPriceNote').textContent = p.price > 0 ? T('priceNote') : '';
+    $('dAdd').disabled = !(p.price > 0);
+    $('dAdd').textContent = p.price > 0 ? T('addToBag') : LL('販売準備中','Coming soon');
+    const th = $('dThumbs'), fig = $('dMedia');
+    const prior = th.dataset.design === groupKey(p) ? th.querySelector('[aria-pressed="true"]')?.dataset.face : null;
+    th.dataset.design = groupKey(p); th.innerHTML = '';
+    dMedia = mediaInto(fig, p);
+    const media = dMedia.items.map((it,i) => ({face:'cg'+i, label:it.kind==='cg' ? LL('着用CG','On model') : LL('着用写真','Photo'),src:it.src,i}));
+    for (const face of ['front','back']) media.push({face,label:T(face),src:Catalog.tex(id,face)});
+    for (const it of media) {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.face = it.face;
+      b.setAttribute('aria-pressed','false');
+      b.innerHTML = '<img alt=""><span></span>'; b.querySelector('img').src = it.src;
+      b.querySelector('span').textContent = it.label;
+      b.addEventListener('click', () => {
+        if (it.i !== undefined) {
+          dMedia = mediaInto(fig,p);
+          dMedia.show(it.i,false);
+        } else {
+          fig.innerHTML = ''; fig.dataset.kind = 'product'; fig.dataset.src = it.src;
+          fig.classList.add('contain');
+          const a = document.createElement('a'); a.href = p[it.face]; a.target = '_blank'; a.rel = 'noopener';
+          a.setAttribute('aria-label', T('openImage') + ' · ' + it.label);
+          const img = document.createElement('img'); img.className = 'm-main'; img.src = it.src;
+          img.alt = fullName(p) + ' · ' + it.label; a.append(img); fig.append(a);
+        }
+        th.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed',String(x === b)));
+      });
       th.append(b);
-    });
-    ['front', 'back'].forEach(f => {
-      const a = document.createElement('a'); a.className = 'prod'; a.href = p[f]; a.target = '_blank'; a.rel = 'noopener';
-      a.setAttribute('aria-label', `${T('openImage')}（${T(f)}）↗`);
-      a.innerHTML = `<img src="${esc(Catalog.tex(p.id, f))}" alt="">`;
-      th.append(a);
-    });
-    // 色・型（同じ柄の4点）
+    }
+    const active = [...th.children].find(b => b.dataset.face === prior) || th.firstElementChild;
+    if (active.dataset.face === 'cg0') active.setAttribute('aria-pressed','true'); else active.click();
     const group = p.design ? P.filter(q => q.design === p.design) : [];
     opts('dColor', 'dColorGroup', group, 'color', p);
     opts('dStyle', 'dStyleGroup', group, 'style', p);
@@ -431,6 +545,7 @@
   }
   $('dAdd').addEventListener('click', () => {
     const p = byId[view.id];
+    if (!(p.price > 0)) return;
     if (!dSize) { $('dErr').textContent = T('chooseSize'); $('dSize').querySelector('.opt:not(:disabled)')?.focus(); return; }
     Cart.add(p, dSize, 1);
     updateBagCount();
@@ -625,7 +740,7 @@
     const sum = $('coSummary'), form = $('coPay');
     if (!pl) { sum.innerHTML = `<p>${esc(T('empty'))}</p>`; form.innerHTML = ''; return; }
     const m = Catalog.shop.markets.find(x => x.code === pl.market);
-    const nm = (id) => I18N.name(byId[id]);
+    const nm = (id) => fullName(byId[id]);
     sum.innerHTML = `<table><thead><tr><th>${I18N.lang === 'ja' ? '商品' : 'Item'}</th><th>${esc(T('size'))}</th><th class="r">${I18N.lang === 'ja' ? '数量' : 'Qty'}</th><th class="r">${esc(T('unit'))}</th><th class="r">${I18N.lang === 'ja' ? '小計' : 'Line'}</th></tr></thead>
       <tbody>${pl.lines.map(l => `<tr data-variant="${esc(l.merchandiseId)}"><td>${esc(nm(l.productId))}<br><span class="muted" style="font-size:11px">${esc([T(l.color), T(l.style)].join(' / '))} · ${esc(l.merchandiseId)}</span></td><td>${esc(l.size)}</td><td class="r">${l.quantity}</td><td class="r">${yen(l.unitPriceJPY)}</td><td class="r">${yen(l.unitPriceJPY * l.quantity)}</td></tr>`).join('')}
       <tr><td colspan="4">${esc(LL('商品小計（割引前）', 'Merchandise subtotal (before discount)'))}</td><td class="r" id="coSub">${yen(pl.subtotalJPY)}</td></tr>
@@ -709,7 +824,7 @@
       box.innerHTML = heading + '<p>' + (ja ? '購入者の方は、入金確定後にラックを開けます。' : 'Your rack opens after a confirmed purchase.') + '</p>' + back;
     } else {
       const slots = P.map(p => owned.has(p.id)
-        ? '<li><a href="#item-' + esc(p.id) + '"><img src="catalog/' + esc(p.collectionImage || ('collection/' + p.id + '.webp')) + '" alt=""><span>' + esc(I18N.name(p)) + '</span></a></li>'
+        ? '<li><a href="#item-' + esc(p.id) + '"><img src="catalog/' + esc(p.collectionImage || ('collection/' + p.id + '.webp')) + '" alt=""><span>' + esc(fullName(p)) + '</span></a></li>'
         : '<li class="unowned" aria-label="' + (ja ? '未所持' : 'Uncollected') + '"><span aria-hidden="true">?</span></li>');
       box.innerHTML = heading + '<p>' + owned.size + ' / ' + P.length + (ja ? ' 着をコレクション' : ' collected') + '</p><ul class="personal-rail">' + slots.join('') + '</ul>' + back;
       // 狭い画面では、最初に掛かっている服がレールの中央に来るように送る。
@@ -734,7 +849,7 @@
         <button type="button" class="btn btn-line" id="doneRecord">${esc(T('recordPayment'))}</button></div>` : ''}
       <section class="done-vote" id="doneVote" aria-labelledby="doneVoteTitle"></section>
       <details class="done-order"><summary>${esc(LL('ご注文の内容', 'Order details'))}</summary>
-      <table class="tbl"><tbody>${o.lines.map(l => `<tr><td>${esc(I18N.name(byId[l.productId]))}</td><td>${esc(l.size)}</td><td class="r">×${l.quantity}</td><td class="r">${yen(l.unitPriceJPY * l.quantity)}</td></tr>`).join('')}
+      <table class="tbl"><tbody>${o.lines.map(l => `<tr><td>${esc(fullName(byId[l.productId]))}</td><td>${esc(l.size)}</td><td class="r">×${l.quantity}</td><td class="r">${yen(l.unitPriceJPY * l.quantity)}</td></tr>`).join('')}
       <tr><td colspan="3">${esc(LL('商品小計（割引前）', 'Merchandise subtotal (before discount)'))}</td><td class="r">${yen(o.subtotal)}</td></tr>
       ${o.discount ? `<tr><td colspan="3">${esc(LL('割引', 'Discount'))}（${esc((o.discountCodes || []).join(', '))}）</td><td class="r">−${yen(o.discount)}</td></tr>` : ''}
       <tr><td colspan="3">${esc(T('shippingLine'))} (test)</td><td class="r">${yen(o.shipping)}</td></tr><tr><td colspan="3"><strong>${esc(LL('支払い総額', 'Total'))}</strong></td><td class="r"><strong>${yen(o.total)}</strong></td></tr></tbody></table></details>
@@ -904,19 +1019,27 @@
 
   /* ================= 起動 ================= */
   $('langBtn').addEventListener('click', () => { I18N.set(I18N.lang === 'ja' ? 'en' : 'ja'); applyLang(); updateCollectionLink(); });
-  $('logo').addEventListener('click', (e) => { e.preventDefault(); if (view.name !== 'home') go('', false); else scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }); });
+  $('logo').addEventListener('click', (e) => {
+    e.preventDefault();
+    if (view.name !== 'home') go('', false);
+    if (location.hash === '#list') history.replaceState(null,'',location.pathname + location.search);
+    scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+  });
   let rT;
-  addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { const c = rack.pos / rack.geo.pitch; layout(); rack.pos = c * rack.geo.pitch; rack.slots.clear(); render(); }, 80); });
+  addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (!rack.geo) return; rack.motion++; const c = rack.sel ?? rack.pos / rack.geo.pitch; layout(); rack.pos = c * rack.geo.pitch; rack.slots.clear(); render(); }, 80); });
 
   Catalog.load().then(({ products }) => {
     P = products; N = P.length; P.forEach(p => byId[p.id] = p);
     I18N.set(I18N.lang);
     Cart.load(byId); Market.init(I18N.lang);
-    const saved = ss.get('grjd.rack.v5');
+    const saved = ss.get('grjd.rack.wa1');
     rack.three = !/[?&]no3d\b/.test(location.search) && Rack3D.init(rack.cv, P, Catalog.geo, Catalog.BASE, () => render());
     layout();
     if (!rack.three) build2d();
-    if (saved && Number.isFinite(saved.pos)) { rack.pos = saved.pos; if (Number.isInteger(saved.sel)) { rack.sel = saved.sel; rack.open = !!saved.open; } }
+    else rack.cv.addEventListener('webglcontextlost', () => {
+      rack.three = false; build2d(); render();
+    }, { once:true });
+    if (saved && Number.isFinite(saved.slot)) { rack.pos = saved.slot * rack.geo.pitch; rack.flip = !!saved.flip; if (Number.isInteger(saved.sel)) { rack.sel = saved.sel; rack.open = !!saved.open; } }
     bindRack();
     applyLang();
     render();

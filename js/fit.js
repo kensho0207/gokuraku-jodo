@@ -20,7 +20,7 @@ window.Fit = (() => {
 
   /* 服の形（画面座標）。m＝実寸cm、k＝px/cm、b＝体格の目安 */
   function shape(style, m, k, b) {
-    const hood = style === 'hoodie';
+    const hood = style === 'hoodie', rib = hood || style === 'sweat', longArm = style !== 'tee';
     const sb = Math.sqrt(b);
     const neckHalf = hood ? 36 : 31;
     const sh = m.shoulder / 2 * k / sb;
@@ -36,7 +36,7 @@ window.Fit = (() => {
     const d = ARM_DIR, n = [d[1], -d[0]];                    // n＝外向き法線（右側基準）
     // 袖は腕を芯にした筒。開始は肩線の高さの腕の中心、袖丈ぶん腕の向きへ
     const axisX = (y) => ACR.x + (y - ACR.y) * d[0] / d[1];
-    const hwE = (hood ? 4.2 : 7.8) * k / sb + (hood ? 0 : 2);   // 袖口の見かけの半幅
+    const hwE = (rib ? 4.2 : longArm ? 4.7 : 7.8) * k / sb + (longArm ? 0 : 2);   // 袖口の見かけの半幅
     const c0 = { x: axisX(seam.y), y: seam.y };
     const end = { x: c0.x + d[0] * sl, y: c0.y + d[1] * sl };
     const w0 = 0, wE = hwE;
@@ -45,12 +45,12 @@ window.Fit = (() => {
     const iy = Math.min(under.y, end.y - 14);
     const innerTop = { x: axisX(iy) - hwTop * 0.85, y: iy };
     const holeTop = { x: Math.min(c0.x - hwTop * 0.7, ACR.x - 14), y: ACR.y - 2 };
-    return { hood, neckHalf, seam, under, hemY, bw, sl, w0, wE, end, n, d, outerTop, innerTop, holeTop, tight, hemBand: hood ? 6.5 * k : 0, cuffBand: hood ? 7 * k : 0, cuffY: end.y + Math.abs(n[1]) * hwE };
+    return { hood, rib, neckHalf, seam, under, hemY, bw, sl, w0, wE, end, n, d, outerTop, innerTop, holeTop, tight, hemBand: rib ? 6.5 * k : 0, cuffBand: rib ? 7 * k : 0, cuffY: end.y + Math.abs(n[1]) * hwE };
   }
 
   function bodyPath(s, cx) {
     const L = (x) => cx - x, R = (x) => cx + x;
-    const hemIn = s.hood ? s.bw * 0.94 : s.bw * 1.01;
+    const hemIn = s.rib ? s.bw * 0.94 : s.bw * 1.01;
     const sx = Math.max(ACR.x + 6, s.seam.x), sy = ACR.y - 8;   // 肩先の上を布が覆う
     return `M ${L(s.neckHalf)} ${HPS_Y}
       Q ${L(ACR.x - 10)} ${ACR.y - 18} ${L(sx)} ${Math.min(sy + (s.seam.x > ACR.x ? 8 : 0), s.seam.y)}
@@ -75,7 +75,7 @@ window.Fit = (() => {
     return `M ${X(o.x)} ${o.y} Q ${X(o.x + 4)} ${(o.y + eo.y) / 2} ${X(eo.x)} ${eo.y} L ${X(ei.x)} ${ei.y} L ${X(it.x)} ${it.y} L ${X(ht.x)} ${ht.y} Z`;
   }
   function cuffPath(s, cx, side) {
-    if (!s.hood) return '';
+    if (!s.rib) return '';
     const X = (x) => cx + side * x;
     const back = [-s.d[0] * s.cuffBand, -s.d[1] * s.cuffBand];
     const eo = { x: s.end.x + s.n[0] * s.wE, y: s.end.y + s.n[1] * s.wE };
@@ -129,7 +129,7 @@ window.Fit = (() => {
   function mount(host, opts) {
     const p = opts.product;
     const sizes = Catalog.sizesOf(p);
-    const geo = Catalog.geo[p.id] || {};
+    const geo = Catalog.geo[p.geometryTemplate || p.id] || {};
     const face = p.rackView;                       // 柄の面（宵歩き・桃太郎・花魁は背中）
     const fromBack = face === 'back';
     const fabric = (fromBack ? geo.backFabric : geo.frontFabric) || [30, 30, 30];
@@ -274,8 +274,8 @@ window.Fit = (() => {
       shade.setAttribute('d', bodyPath(s, cx));
       sleeveL.setAttribute('d', sleevePath(s, cx, -1)); sleeveR.setAttribute('d', sleevePath(s, cx, 1));
       cuffL.setAttribute('d', cuffPath(s, cx, -1)); cuffR.setAttribute('d', cuffPath(s, cx, 1));
-      const hemIn = s.hood ? s.bw * 0.94 : s.bw * 1.01;
-      hemBand.setAttribute('d', s.hood ? `M ${cx - s.bw * 1.005} ${s.hemY - s.hemBand} L ${cx - hemIn} ${s.hemY} Q ${cx} ${s.hemY + 6} ${cx + hemIn} ${s.hemY} L ${cx + s.bw * 1.005} ${s.hemY - s.hemBand} Z` : '');
+      const hemIn = s.rib ? s.bw * 0.94 : s.bw * 1.01;
+      hemBand.setAttribute('d', s.rib ? `M ${cx - s.bw * 1.005} ${s.hemY - s.hemBand} L ${cx - hemIn} ${s.hemY} Q ${cx} ${s.hemY + 6} ${cx + hemIn} ${s.hemY} L ${cx + s.bw * 1.005} ${s.hemY - s.hemBand} Z` : '');
       if (s.hood) {
         hoodBack.setAttribute('d', fromBack ? '' : hoodPath(s, cx, false));
         hoodFront.setAttribute('d', '');

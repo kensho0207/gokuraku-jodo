@@ -21,7 +21,16 @@ window.Catalog = (() => {
         front: BASE + p.front, back: BASE + p.back,
       };
     });
-    products.forEach(p => byId[p.id] = p);
+    // Keep each design contiguous, even when a later edit appends a new colour.
+    const order = new Map(), group = p => p.design || p.id;
+    products.forEach(p => { if (!order.has(group(p))) order.set(group(p), order.size); });
+    const styleRank = { hoodie: 0, sweat: 1, tee: 2, long: 3 };
+    products.sort((a,b) => (a.waNo ?? Infinity) - (b.waNo ?? Infinity) ||
+      order.get(group(a)) - order.get(group(b)) ||
+      (styleRank[a.style] ?? 4) - (styleRank[b.style] ?? 4) ||
+      (a.color === 'black' ? 0 : 1) - (b.color === 'black' ? 0 : 1));
+    byId = {}; media = {};
+    products.forEach((p,i) => { p.index = i; byId[p.id] = p; });
     (Med.products || []).forEach(m => media[m.productId] = m.items || []);
     return { products, byId, shop, geo };
   }

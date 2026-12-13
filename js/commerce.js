@@ -22,13 +22,14 @@ window.Commerce = (() => {
     function load(byId) {
       const s = store.get('grjd.bag.v2');
       if (s && Array.isArray(s.lines)) {
-        state.lines = s.lines.filter(l => l && byId[l.id] && typeof l.size === 'string' && Number.isInteger(l.qty) && l.qty > 0);
+        state.lines = s.lines.filter(l => l && byId[l.id]?.price > 0 && typeof l.size === 'string' && Number.isInteger(l.qty) && l.qty > 0);
         state.sel = state.lines.some(l => key(l) === s.sel) ? s.sel : (state.lines[0] ? key(state.lines[0]) : null);
       }
     }
     const save = () => store.set('grjd.bag.v2', state);
     const cap = (p, size, q) => { const inv = Catalog.inventory(p, size); return inv == null ? q : Math.min(q, inv); };
     function add(p, size, qty = 1) {
+      if (!(p?.price > 0)) return null;
       const l = { id: p.id, color: p.color || null, style: p.style || null, size, qty };
       const k = key(l);
       const hit = state.lines.find(x => key(x) === k);

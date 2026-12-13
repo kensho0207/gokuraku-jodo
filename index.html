@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>極楽浄土 / GOKURAKU JODO</title>
-<meta name="claude:search" content="Preview of the Gokuraku Jodo apparel store. Thirteen hoodies and tees hang side-on as 3D garments on a metal rail over an ink-black backdrop with a slow champagne light; tapping one turns its printed side to the viewer. Below the rack are the brand motto, the Night Wanderer lantern story, on-model photos or CG previews, a size comparison on a fixed figure, a dark bag, a test checkout and a buyer-only donation vote.">
+<meta name="description" content="極楽浄土。和のモチーフを背中に描いたパーカー、トレーナー、半袖Tシャツ、ロンTを柄ごとにご覧いただけます。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="css/site.css">
@@ -31,6 +31,11 @@
   </section>
 
   <section class="below" id="below">
+    <nav class="design-nav" id="designNav" aria-label="柄で移動">
+      <button type="button" id="designPrev"><span aria-hidden="true">←</span><small></small></button>
+      <button type="button" id="designCurrent"><span id="designName"></span><small id="designMeta"></small></button>
+      <button type="button" id="designNext"><small></small><span aria-hidden="true">→</span></button>
+    </nav>
     <!-- 選択時：商品名・価格・商品を見る＋着画 -->
     <div class="pick" id="pick" hidden aria-live="polite">
       <div class="pick-row">
@@ -63,7 +68,10 @@
 
     <!-- 通常の商品一覧（3D不可の端末・キーボード・軽い表示用） -->
     <section class="list" id="listView" aria-labelledby="listTitle">
-      <h2 class="list-title" id="listTitle"></h2>
+      <div class="design-toolbar">
+        <h2 class="list-title" id="listTitle"></h2>
+        <select id="designJump" aria-label="柄を選ぶ"></select>
+      </div>
       <ul class="list-grid" id="listGrid"></ul>
     </section>
     <footer class="foot">
@@ -84,6 +92,7 @@
     <p class="d-brand">極楽浄土 / GOKURAKU JODO</p>
     <h1 class="d-name" id="dName" tabindex="-1"></h1>
     <p class="d-alt" id="dAlt"></p>
+    <p id="dPrint" hidden></p>
     <p class="d-price"><span id="dPrice"></span> <span class="muted" id="dPriceNote"></span></p>
     <div class="d-group" id="dColorGroup" hidden><p class="lbl" data-t="color"></p><div class="opts" id="dColor"></div></div>
     <div class="d-group" id="dStyleGroup" hidden><p class="lbl" data-t="type"></p><div class="opts" id="dStyle"></div></div>

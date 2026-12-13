@@ -1,5 +1,2597 @@
 [
   {
+    "id": "wa-01-hoodie-black",
+    "name": "花魁レコード",
+    "nameEn": "Oiran on Vinyl",
+    "waNo": 1,
+    "design": "wa-01",
+    "style": "hoodie",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "花魁 × DJ",
+    "story": "金のかんざしとレコード針が向き合う。袖からのぞく指先で、今夜の一曲を選ぶ。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-01-hoodie-black-back.webp",
+    "front": "tex/wa-01-hoodie-black-front.webp",
+    "collectionImage": "tex/wa-01-hoodie-black-back.webp"
+  },
+  {
+    "id": "wa-01-hoodie-white",
+    "name": "花魁レコード",
+    "nameEn": "Oiran on Vinyl",
+    "waNo": 1,
+    "design": "wa-01",
+    "style": "hoodie",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "花魁 × DJ",
+    "story": "金のかんざしとレコード針が向き合う。袖からのぞく指先で、今夜の一曲を選ぶ。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-01-hoodie-white-back.webp",
+    "front": "tex/wa-01-hoodie-white-front.webp",
+    "collectionImage": "tex/wa-01-hoodie-white-back.webp"
+  },
+  {
+    "id": "wa-01-sweat-black",
+    "name": "花魁レコード",
+    "nameEn": "Oiran on Vinyl",
+    "waNo": 1,
+    "design": "wa-01",
+    "style": "sweat",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "花魁 × DJ",
+    "story": "金のかんざしとレコード針が向き合う。袖からのぞく指先で、今夜の一曲を選ぶ。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-01-sweat-black-back.webp",
+    "front": "tex/wa-01-sweat-black-front.webp",
+    "collectionImage": "tex/wa-01-sweat-black-back.webp"
+  },
+  {
+    "id": "wa-01-sweat-white",
+    "name": "花魁レコード",
+    "nameEn": "Oiran on Vinyl",
+    "waNo": 1,
+    "design": "wa-01",
+    "style": "sweat",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "花魁 × DJ",
+    "story": "金のかんざしとレコード針が向き合う。袖からのぞく指先で、今夜の一曲を選ぶ。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-01-sweat-white-back.webp",
+    "front": "tex/wa-01-sweat-white-front.webp",
+    "collectionImage": "tex/wa-01-sweat-white-back.webp"
+  },
+  {
+    "id": "wa-01-tee-black",
+    "name": "花魁レコード",
+    "nameEn": "Oiran on Vinyl",
+    "waNo": 1,
+    "design": "wa-01",
+    "style": "tee",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "花魁 × DJ",
+    "story": "金のかんざしとレコード針が向き合う。袖からのぞく指先で、今夜の一曲を選ぶ。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-01-tee-black-back.webp",
+    "front": "tex/wa-01-tee-black-front.webp",
+    "collectionImage": "tex/wa-01-tee-black-back.webp"
+  },
+  {
+    "id": "wa-01-tee-white",
+    "name": "花魁レコード",
+    "nameEn": "Oiran on Vinyl",
+    "waNo": 1,
+    "design": "wa-01",
+    "style": "tee",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "花魁 × DJ",
+    "story": "金のかんざしとレコード針が向き合う。袖からのぞく指先で、今夜の一曲を選ぶ。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-01-tee-white-back.webp",
+    "front": "tex/wa-01-tee-white-front.webp",
+    "collectionImage": "tex/wa-01-tee-white-back.webp"
+  },
+  {
+    "id": "wa-01-long-black",
+    "name": "花魁レコード",
+    "nameEn": "Oiran on Vinyl",
+    "waNo": 1,
+    "design": "wa-01",
+    "style": "long",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "花魁 × DJ",
+    "story": "金のかんざしとレコード針が向き合う。袖からのぞく指先で、今夜の一曲を選ぶ。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-01-long-black-back.webp",
+    "front": "tex/wa-01-long-black-front.webp",
+    "collectionImage": "tex/wa-01-long-black-back.webp"
+  },
+  {
+    "id": "wa-01-long-white",
+    "name": "花魁レコード",
+    "nameEn": "Oiran on Vinyl",
+    "waNo": 1,
+    "design": "wa-01",
+    "style": "long",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "花魁 × DJ",
+    "story": "金のかんざしとレコード針が向き合う。袖からのぞく指先で、今夜の一曲を選ぶ。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-01-long-white-back.webp",
+    "front": "tex/wa-01-long-white-front.webp",
+    "collectionImage": "tex/wa-01-long-white-back.webp"
+  },
+  {
+    "id": "wa-02-hoodie-black",
+    "name": "雷鳴放送局",
+    "nameEn": "Thunder Radio",
+    "waNo": 2,
+    "design": "wa-02",
+    "style": "hoodie",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "雷神 × ラジカセ",
+    "story": "肩にラジカセ、背中に連なる巴の太鼓。稲妻が走るたび、街じゅうに低音が響く。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-02-hoodie-black-back.webp",
+    "front": "tex/wa-02-hoodie-black-front.webp",
+    "collectionImage": "tex/wa-02-hoodie-black-back.webp"
+  },
+  {
+    "id": "wa-02-hoodie-white",
+    "name": "雷鳴放送局",
+    "nameEn": "Thunder Radio",
+    "waNo": 2,
+    "design": "wa-02",
+    "style": "hoodie",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "雷神 × ラジカセ",
+    "story": "肩にラジカセ、背中に連なる巴の太鼓。稲妻が走るたび、街じゅうに低音が響く。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-02-hoodie-white-back.webp",
+    "front": "tex/wa-02-hoodie-white-front.webp",
+    "collectionImage": "tex/wa-02-hoodie-white-back.webp"
+  },
+  {
+    "id": "wa-02-sweat-black",
+    "name": "雷鳴放送局",
+    "nameEn": "Thunder Radio",
+    "waNo": 2,
+    "design": "wa-02",
+    "style": "sweat",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "雷神 × ラジカセ",
+    "story": "肩にラジカセ、背中に連なる巴の太鼓。稲妻が走るたび、街じゅうに低音が響く。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-02-sweat-black-back.webp",
+    "front": "tex/wa-02-sweat-black-front.webp",
+    "collectionImage": "tex/wa-02-sweat-black-back.webp"
+  },
+  {
+    "id": "wa-02-sweat-white",
+    "name": "雷鳴放送局",
+    "nameEn": "Thunder Radio",
+    "waNo": 2,
+    "design": "wa-02",
+    "style": "sweat",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "雷神 × ラジカセ",
+    "story": "肩にラジカセ、背中に連なる巴の太鼓。稲妻が走るたび、街じゅうに低音が響く。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-02-sweat-white-back.webp",
+    "front": "tex/wa-02-sweat-white-front.webp",
+    "collectionImage": "tex/wa-02-sweat-white-back.webp"
+  },
+  {
+    "id": "wa-02-tee-black",
+    "name": "雷鳴放送局",
+    "nameEn": "Thunder Radio",
+    "waNo": 2,
+    "design": "wa-02",
+    "style": "tee",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "雷神 × ラジカセ",
+    "story": "肩にラジカセ、背中に連なる巴の太鼓。稲妻が走るたび、街じゅうに低音が響く。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-02-tee-black-back.webp",
+    "front": "tex/wa-02-tee-black-front.webp",
+    "collectionImage": "tex/wa-02-tee-black-back.webp"
+  },
+  {
+    "id": "wa-02-tee-white",
+    "name": "雷鳴放送局",
+    "nameEn": "Thunder Radio",
+    "waNo": 2,
+    "design": "wa-02",
+    "style": "tee",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "雷神 × ラジカセ",
+    "story": "肩にラジカセ、背中に連なる巴の太鼓。稲妻が走るたび、街じゅうに低音が響く。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-02-tee-white-back.webp",
+    "front": "tex/wa-02-tee-white-front.webp",
+    "collectionImage": "tex/wa-02-tee-white-back.webp"
+  },
+  {
+    "id": "wa-02-long-black",
+    "name": "雷鳴放送局",
+    "nameEn": "Thunder Radio",
+    "waNo": 2,
+    "design": "wa-02",
+    "style": "long",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "雷神 × ラジカセ",
+    "story": "肩にラジカセ、背中に連なる巴の太鼓。稲妻が走るたび、街じゅうに低音が響く。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-02-long-black-back.webp",
+    "front": "tex/wa-02-long-black-front.webp",
+    "collectionImage": "tex/wa-02-long-black-back.webp"
+  },
+  {
+    "id": "wa-02-long-white",
+    "name": "雷鳴放送局",
+    "nameEn": "Thunder Radio",
+    "waNo": 2,
+    "design": "wa-02",
+    "style": "long",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "雷神 × ラジカセ",
+    "story": "肩にラジカセ、背中に連なる巴の太鼓。稲妻が走るたび、街じゅうに低音が響く。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-02-long-white-back.webp",
+    "front": "tex/wa-02-long-white-front.webp",
+    "collectionImage": "tex/wa-02-long-white-back.webp"
+  },
+  {
+    "id": "wa-03-hoodie-black",
+    "name": "骨までジャズ",
+    "nameEn": "Bone Deep Jazz",
+    "waNo": 3,
+    "design": "wa-03",
+    "style": "hoodie",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "がしゃどくろ × サックス",
+    "story": "夜更けの独奏。肋骨の隙間を抜けた息が、サックスの先から青い鬼火になって昇る。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-03-hoodie-black-back.webp",
+    "front": "tex/wa-03-hoodie-black-front.webp",
+    "collectionImage": "tex/wa-03-hoodie-black-back.webp"
+  },
+  {
+    "id": "wa-03-hoodie-white",
+    "name": "骨までジャズ",
+    "nameEn": "Bone Deep Jazz",
+    "waNo": 3,
+    "design": "wa-03",
+    "style": "hoodie",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "がしゃどくろ × サックス",
+    "story": "夜更けの独奏。肋骨の隙間を抜けた息が、サックスの先から青い鬼火になって昇る。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-03-hoodie-white-back.webp",
+    "front": "tex/wa-03-hoodie-white-front.webp",
+    "collectionImage": "tex/wa-03-hoodie-white-back.webp"
+  },
+  {
+    "id": "wa-03-sweat-black",
+    "name": "骨までジャズ",
+    "nameEn": "Bone Deep Jazz",
+    "waNo": 3,
+    "design": "wa-03",
+    "style": "sweat",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "がしゃどくろ × サックス",
+    "story": "夜更けの独奏。肋骨の隙間を抜けた息が、サックスの先から青い鬼火になって昇る。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-03-sweat-black-back.webp",
+    "front": "tex/wa-03-sweat-black-front.webp",
+    "collectionImage": "tex/wa-03-sweat-black-back.webp"
+  },
+  {
+    "id": "wa-03-sweat-white",
+    "name": "骨までジャズ",
+    "nameEn": "Bone Deep Jazz",
+    "waNo": 3,
+    "design": "wa-03",
+    "style": "sweat",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "がしゃどくろ × サックス",
+    "story": "夜更けの独奏。肋骨の隙間を抜けた息が、サックスの先から青い鬼火になって昇る。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-03-sweat-white-back.webp",
+    "front": "tex/wa-03-sweat-white-front.webp",
+    "collectionImage": "tex/wa-03-sweat-white-back.webp"
+  },
+  {
+    "id": "wa-03-tee-black",
+    "name": "骨までジャズ",
+    "nameEn": "Bone Deep Jazz",
+    "waNo": 3,
+    "design": "wa-03",
+    "style": "tee",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "がしゃどくろ × サックス",
+    "story": "夜更けの独奏。肋骨の隙間を抜けた息が、サックスの先から青い鬼火になって昇る。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-03-tee-black-back.webp",
+    "front": "tex/wa-03-tee-black-front.webp",
+    "collectionImage": "tex/wa-03-tee-black-back.webp"
+  },
+  {
+    "id": "wa-03-tee-white",
+    "name": "骨までジャズ",
+    "nameEn": "Bone Deep Jazz",
+    "waNo": 3,
+    "design": "wa-03",
+    "style": "tee",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "がしゃどくろ × サックス",
+    "story": "夜更けの独奏。肋骨の隙間を抜けた息が、サックスの先から青い鬼火になって昇る。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-03-tee-white-back.webp",
+    "front": "tex/wa-03-tee-white-front.webp",
+    "collectionImage": "tex/wa-03-tee-white-back.webp"
+  },
+  {
+    "id": "wa-03-long-black",
+    "name": "骨までジャズ",
+    "nameEn": "Bone Deep Jazz",
+    "waNo": 3,
+    "design": "wa-03",
+    "style": "long",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "がしゃどくろ × サックス",
+    "story": "夜更けの独奏。肋骨の隙間を抜けた息が、サックスの先から青い鬼火になって昇る。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-03-long-black-back.webp",
+    "front": "tex/wa-03-long-black-front.webp",
+    "collectionImage": "tex/wa-03-long-black-back.webp"
+  },
+  {
+    "id": "wa-03-long-white",
+    "name": "骨までジャズ",
+    "nameEn": "Bone Deep Jazz",
+    "waNo": 3,
+    "design": "wa-03",
+    "style": "long",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "がしゃどくろ × サックス",
+    "story": "夜更けの独奏。肋骨の隙間を抜けた息が、サックスの先から青い鬼火になって昇る。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-03-long-white-back.webp",
+    "front": "tex/wa-03-long-white-front.webp",
+    "collectionImage": "tex/wa-03-long-white-back.webp"
+  },
+  {
+    "id": "wa-04-hoodie-black",
+    "name": "猫又のＢ面",
+    "nameEn": "Side B",
+    "waNo": 4,
+    "design": "wa-04",
+    "style": "hoodie",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "猫又 × カセット",
+    "story": "お気に入りの曲を何度も巻き戻した猫又。ほどけたテープが、二本のしっぽに紛れる。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-04-hoodie-black-back.webp",
+    "front": "tex/wa-04-hoodie-black-front.webp",
+    "collectionImage": "tex/wa-04-hoodie-black-back.webp"
+  },
+  {
+    "id": "wa-04-hoodie-white",
+    "name": "猫又のＢ面",
+    "nameEn": "Side B",
+    "waNo": 4,
+    "design": "wa-04",
+    "style": "hoodie",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "猫又 × カセット",
+    "story": "お気に入りの曲を何度も巻き戻した猫又。ほどけたテープが、二本のしっぽに紛れる。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-04-hoodie-white-back.webp",
+    "front": "tex/wa-04-hoodie-white-front.webp",
+    "collectionImage": "tex/wa-04-hoodie-white-back.webp"
+  },
+  {
+    "id": "wa-04-sweat-black",
+    "name": "猫又のＢ面",
+    "nameEn": "Side B",
+    "waNo": 4,
+    "design": "wa-04",
+    "style": "sweat",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "猫又 × カセット",
+    "story": "お気に入りの曲を何度も巻き戻した猫又。ほどけたテープが、二本のしっぽに紛れる。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-04-sweat-black-back.webp",
+    "front": "tex/wa-04-sweat-black-front.webp",
+    "collectionImage": "tex/wa-04-sweat-black-back.webp"
+  },
+  {
+    "id": "wa-04-sweat-white",
+    "name": "猫又のＢ面",
+    "nameEn": "Side B",
+    "waNo": 4,
+    "design": "wa-04",
+    "style": "sweat",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "猫又 × カセット",
+    "story": "お気に入りの曲を何度も巻き戻した猫又。ほどけたテープが、二本のしっぽに紛れる。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-04-sweat-white-back.webp",
+    "front": "tex/wa-04-sweat-white-front.webp",
+    "collectionImage": "tex/wa-04-sweat-white-back.webp"
+  },
+  {
+    "id": "wa-04-tee-black",
+    "name": "猫又のＢ面",
+    "nameEn": "Side B",
+    "waNo": 4,
+    "design": "wa-04",
+    "style": "tee",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "猫又 × カセット",
+    "story": "お気に入りの曲を何度も巻き戻した猫又。ほどけたテープが、二本のしっぽに紛れる。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-04-tee-black-back.webp",
+    "front": "tex/wa-04-tee-black-front.webp",
+    "collectionImage": "tex/wa-04-tee-black-back.webp"
+  },
+  {
+    "id": "wa-04-tee-white",
+    "name": "猫又のＢ面",
+    "nameEn": "Side B",
+    "waNo": 4,
+    "design": "wa-04",
+    "style": "tee",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "猫又 × カセット",
+    "story": "お気に入りの曲を何度も巻き戻した猫又。ほどけたテープが、二本のしっぽに紛れる。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-04-tee-white-back.webp",
+    "front": "tex/wa-04-tee-white-front.webp",
+    "collectionImage": "tex/wa-04-tee-white-back.webp"
+  },
+  {
+    "id": "wa-04-long-black",
+    "name": "猫又のＢ面",
+    "nameEn": "Side B",
+    "waNo": 4,
+    "design": "wa-04",
+    "style": "long",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "猫又 × カセット",
+    "story": "お気に入りの曲を何度も巻き戻した猫又。ほどけたテープが、二本のしっぽに紛れる。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-04-long-black-back.webp",
+    "front": "tex/wa-04-long-black-front.webp",
+    "collectionImage": "tex/wa-04-long-black-back.webp"
+  },
+  {
+    "id": "wa-04-long-white",
+    "name": "猫又のＢ面",
+    "nameEn": "Side B",
+    "waNo": 4,
+    "design": "wa-04",
+    "style": "long",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "猫又 × カセット",
+    "story": "お気に入りの曲を何度も巻き戻した猫又。ほどけたテープが、二本のしっぽに紛れる。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-04-long-white-back.webp",
+    "front": "tex/wa-04-long-white-front.webp",
+    "collectionImage": "tex/wa-04-long-white-back.webp"
+  },
+  {
+    "id": "wa-09-hoodie-black",
+    "name": "狐火販売所",
+    "nameEn": "Foxfire for Sale",
+    "waNo": 9,
+    "design": "wa-09",
+    "style": "hoodie",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "妖狐 × 自動販売機",
+    "story": "朱色の自販機に並ぶのは、瓶に詰めた狐火。白狐がボタンを押すと、青い火がこぼれる。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-09-hoodie-black-back.webp",
+    "front": "tex/wa-09-hoodie-black-front.webp",
+    "collectionImage": "tex/wa-09-hoodie-black-back.webp"
+  },
+  {
+    "id": "wa-09-hoodie-white",
+    "name": "狐火販売所",
+    "nameEn": "Foxfire for Sale",
+    "waNo": 9,
+    "design": "wa-09",
+    "style": "hoodie",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "妖狐 × 自動販売機",
+    "story": "朱色の自販機に並ぶのは、瓶に詰めた狐火。白狐がボタンを押すと、青い火がこぼれる。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-09-hoodie-white-back.webp",
+    "front": "tex/wa-09-hoodie-white-front.webp",
+    "collectionImage": "tex/wa-09-hoodie-white-back.webp"
+  },
+  {
+    "id": "wa-09-sweat-black",
+    "name": "狐火販売所",
+    "nameEn": "Foxfire for Sale",
+    "waNo": 9,
+    "design": "wa-09",
+    "style": "sweat",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "妖狐 × 自動販売機",
+    "story": "朱色の自販機に並ぶのは、瓶に詰めた狐火。白狐がボタンを押すと、青い火がこぼれる。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-09-sweat-black-back.webp",
+    "front": "tex/wa-09-sweat-black-front.webp",
+    "collectionImage": "tex/wa-09-sweat-black-back.webp"
+  },
+  {
+    "id": "wa-09-sweat-white",
+    "name": "狐火販売所",
+    "nameEn": "Foxfire for Sale",
+    "waNo": 9,
+    "design": "wa-09",
+    "style": "sweat",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "妖狐 × 自動販売機",
+    "story": "朱色の自販機に並ぶのは、瓶に詰めた狐火。白狐がボタンを押すと、青い火がこぼれる。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-09-sweat-white-back.webp",
+    "front": "tex/wa-09-sweat-white-front.webp",
+    "collectionImage": "tex/wa-09-sweat-white-back.webp"
+  },
+  {
+    "id": "wa-09-tee-black",
+    "name": "狐火販売所",
+    "nameEn": "Foxfire for Sale",
+    "waNo": 9,
+    "design": "wa-09",
+    "style": "tee",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "妖狐 × 自動販売機",
+    "story": "朱色の自販機に並ぶのは、瓶に詰めた狐火。白狐がボタンを押すと、青い火がこぼれる。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-09-tee-black-back.webp",
+    "front": "tex/wa-09-tee-black-front.webp",
+    "collectionImage": "tex/wa-09-tee-black-back.webp"
+  },
+  {
+    "id": "wa-09-tee-white",
+    "name": "狐火販売所",
+    "nameEn": "Foxfire for Sale",
+    "waNo": 9,
+    "design": "wa-09",
+    "style": "tee",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "妖狐 × 自動販売機",
+    "story": "朱色の自販機に並ぶのは、瓶に詰めた狐火。白狐がボタンを押すと、青い火がこぼれる。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-09-tee-white-back.webp",
+    "front": "tex/wa-09-tee-white-front.webp",
+    "collectionImage": "tex/wa-09-tee-white-back.webp"
+  },
+  {
+    "id": "wa-09-long-black",
+    "name": "狐火販売所",
+    "nameEn": "Foxfire for Sale",
+    "waNo": 9,
+    "design": "wa-09",
+    "style": "long",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "妖狐 × 自動販売機",
+    "story": "朱色の自販機に並ぶのは、瓶に詰めた狐火。白狐がボタンを押すと、青い火がこぼれる。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-09-long-black-back.webp",
+    "front": "tex/wa-09-long-black-front.webp",
+    "collectionImage": "tex/wa-09-long-black-back.webp"
+  },
+  {
+    "id": "wa-09-long-white",
+    "name": "狐火販売所",
+    "nameEn": "Foxfire for Sale",
+    "waNo": 9,
+    "design": "wa-09",
+    "style": "long",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "妖狐 × 自動販売機",
+    "story": "朱色の自販機に並ぶのは、瓶に詰めた狐火。白狐がボタンを押すと、青い火がこぼれる。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-09-long-white-back.webp",
+    "front": "tex/wa-09-long-white-front.webp",
+    "collectionImage": "tex/wa-09-long-white-back.webp"
+  },
+  {
+    "id": "wa-11-hoodie-black",
+    "name": "狸の夜便",
+    "nameEn": "Midnight Delivery",
+    "waNo": 11,
+    "design": "wa-11",
+    "style": "hoodie",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "狸 × 出前バイク",
+    "story": "朱と黒の器を高く積み、狸が夜道を走る。湯気と鉢巻だけが、風の速さを教えてくれる。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-11-hoodie-black-back.webp",
+    "front": "tex/wa-11-hoodie-black-front.webp",
+    "collectionImage": "tex/wa-11-hoodie-black-back.webp"
+  },
+  {
+    "id": "wa-11-hoodie-white",
+    "name": "狸の夜便",
+    "nameEn": "Midnight Delivery",
+    "waNo": 11,
+    "design": "wa-11",
+    "style": "hoodie",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "狸 × 出前バイク",
+    "story": "朱と黒の器を高く積み、狸が夜道を走る。湯気と鉢巻だけが、風の速さを教えてくれる。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-11-hoodie-white-back.webp",
+    "front": "tex/wa-11-hoodie-white-front.webp",
+    "collectionImage": "tex/wa-11-hoodie-white-back.webp"
+  },
+  {
+    "id": "wa-11-sweat-black",
+    "name": "狸の夜便",
+    "nameEn": "Midnight Delivery",
+    "waNo": 11,
+    "design": "wa-11",
+    "style": "sweat",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "狸 × 出前バイク",
+    "story": "朱と黒の器を高く積み、狸が夜道を走る。湯気と鉢巻だけが、風の速さを教えてくれる。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-11-sweat-black-back.webp",
+    "front": "tex/wa-11-sweat-black-front.webp",
+    "collectionImage": "tex/wa-11-sweat-black-back.webp"
+  },
+  {
+    "id": "wa-11-sweat-white",
+    "name": "狸の夜便",
+    "nameEn": "Midnight Delivery",
+    "waNo": 11,
+    "design": "wa-11",
+    "style": "sweat",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "狸 × 出前バイク",
+    "story": "朱と黒の器を高く積み、狸が夜道を走る。湯気と鉢巻だけが、風の速さを教えてくれる。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-11-sweat-white-back.webp",
+    "front": "tex/wa-11-sweat-white-front.webp",
+    "collectionImage": "tex/wa-11-sweat-white-back.webp"
+  },
+  {
+    "id": "wa-11-tee-black",
+    "name": "狸の夜便",
+    "nameEn": "Midnight Delivery",
+    "waNo": 11,
+    "design": "wa-11",
+    "style": "tee",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "狸 × 出前バイク",
+    "story": "朱と黒の器を高く積み、狸が夜道を走る。湯気と鉢巻だけが、風の速さを教えてくれる。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-11-tee-black-back.webp",
+    "front": "tex/wa-11-tee-black-front.webp",
+    "collectionImage": "tex/wa-11-tee-black-back.webp"
+  },
+  {
+    "id": "wa-11-tee-white",
+    "name": "狸の夜便",
+    "nameEn": "Midnight Delivery",
+    "waNo": 11,
+    "design": "wa-11",
+    "style": "tee",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "狸 × 出前バイク",
+    "story": "朱と黒の器を高く積み、狸が夜道を走る。湯気と鉢巻だけが、風の速さを教えてくれる。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-11-tee-white-back.webp",
+    "front": "tex/wa-11-tee-white-front.webp",
+    "collectionImage": "tex/wa-11-tee-white-back.webp"
+  },
+  {
+    "id": "wa-11-long-black",
+    "name": "狸の夜便",
+    "nameEn": "Midnight Delivery",
+    "waNo": 11,
+    "design": "wa-11",
+    "style": "long",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "狸 × 出前バイク",
+    "story": "朱と黒の器を高く積み、狸が夜道を走る。湯気と鉢巻だけが、風の速さを教えてくれる。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-11-long-black-back.webp",
+    "front": "tex/wa-11-long-black-front.webp",
+    "collectionImage": "tex/wa-11-long-black-back.webp"
+  },
+  {
+    "id": "wa-11-long-white",
+    "name": "狸の夜便",
+    "nameEn": "Midnight Delivery",
+    "waNo": 11,
+    "design": "wa-11",
+    "style": "long",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "狸 × 出前バイク",
+    "story": "朱と黒の器を高く積み、狸が夜道を走る。湯気と鉢巻だけが、風の速さを教えてくれる。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-11-long-white-back.webp",
+    "front": "tex/wa-11-long-white-front.webp",
+    "collectionImage": "tex/wa-11-long-white-back.webp"
+  },
+  {
+    "id": "wa-12-hoodie-black",
+    "name": "月兎喫茶",
+    "nameEn": "Moon Rabbit Coffee",
+    "waNo": 12,
+    "design": "wa-12",
+    "style": "hoodie",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "月の兎 × 夜喫茶",
+    "story": "三日月が出たら開店。藍の着物を着た兎が、真鍮のポットで今夜の一杯を淹れる。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-12-hoodie-black-back.webp",
+    "front": "tex/wa-12-hoodie-black-front.webp",
+    "collectionImage": "tex/wa-12-hoodie-black-back.webp"
+  },
+  {
+    "id": "wa-12-hoodie-white",
+    "name": "月兎喫茶",
+    "nameEn": "Moon Rabbit Coffee",
+    "waNo": 12,
+    "design": "wa-12",
+    "style": "hoodie",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "月の兎 × 夜喫茶",
+    "story": "三日月が出たら開店。藍の着物を着た兎が、真鍮のポットで今夜の一杯を淹れる。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-12-hoodie-white-back.webp",
+    "front": "tex/wa-12-hoodie-white-front.webp",
+    "collectionImage": "tex/wa-12-hoodie-white-back.webp"
+  },
+  {
+    "id": "wa-12-sweat-black",
+    "name": "月兎喫茶",
+    "nameEn": "Moon Rabbit Coffee",
+    "waNo": 12,
+    "design": "wa-12",
+    "style": "sweat",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "月の兎 × 夜喫茶",
+    "story": "三日月が出たら開店。藍の着物を着た兎が、真鍮のポットで今夜の一杯を淹れる。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-12-sweat-black-back.webp",
+    "front": "tex/wa-12-sweat-black-front.webp",
+    "collectionImage": "tex/wa-12-sweat-black-back.webp"
+  },
+  {
+    "id": "wa-12-sweat-white",
+    "name": "月兎喫茶",
+    "nameEn": "Moon Rabbit Coffee",
+    "waNo": 12,
+    "design": "wa-12",
+    "style": "sweat",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "月の兎 × 夜喫茶",
+    "story": "三日月が出たら開店。藍の着物を着た兎が、真鍮のポットで今夜の一杯を淹れる。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-12-sweat-white-back.webp",
+    "front": "tex/wa-12-sweat-white-front.webp",
+    "collectionImage": "tex/wa-12-sweat-white-back.webp"
+  },
+  {
+    "id": "wa-12-tee-black",
+    "name": "月兎喫茶",
+    "nameEn": "Moon Rabbit Coffee",
+    "waNo": 12,
+    "design": "wa-12",
+    "style": "tee",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "月の兎 × 夜喫茶",
+    "story": "三日月が出たら開店。藍の着物を着た兎が、真鍮のポットで今夜の一杯を淹れる。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-12-tee-black-back.webp",
+    "front": "tex/wa-12-tee-black-front.webp",
+    "collectionImage": "tex/wa-12-tee-black-back.webp"
+  },
+  {
+    "id": "wa-12-tee-white",
+    "name": "月兎喫茶",
+    "nameEn": "Moon Rabbit Coffee",
+    "waNo": 12,
+    "design": "wa-12",
+    "style": "tee",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "月の兎 × 夜喫茶",
+    "story": "三日月が出たら開店。藍の着物を着た兎が、真鍮のポットで今夜の一杯を淹れる。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-12-tee-white-back.webp",
+    "front": "tex/wa-12-tee-white-front.webp",
+    "collectionImage": "tex/wa-12-tee-white-back.webp"
+  },
+  {
+    "id": "wa-12-long-black",
+    "name": "月兎喫茶",
+    "nameEn": "Moon Rabbit Coffee",
+    "waNo": 12,
+    "design": "wa-12",
+    "style": "long",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "月の兎 × 夜喫茶",
+    "story": "三日月が出たら開店。藍の着物を着た兎が、真鍮のポットで今夜の一杯を淹れる。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-12-long-black-back.webp",
+    "front": "tex/wa-12-long-black-front.webp",
+    "collectionImage": "tex/wa-12-long-black-back.webp"
+  },
+  {
+    "id": "wa-12-long-white",
+    "name": "月兎喫茶",
+    "nameEn": "Moon Rabbit Coffee",
+    "waNo": 12,
+    "design": "wa-12",
+    "style": "long",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "月の兎 × 夜喫茶",
+    "story": "三日月が出たら開店。藍の着物を着た兎が、真鍮のポットで今夜の一杯を淹れる。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-12-long-white-back.webp",
+    "front": "tex/wa-12-long-white-front.webp",
+    "collectionImage": "tex/wa-12-long-white-back.webp"
+  },
+  {
+    "id": "wa-13-hoodie-black",
+    "name": "金継ぎ般若",
+    "nameEn": "Golden Scars",
+    "waNo": 13,
+    "design": "wa-13",
+    "style": "hoodie",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "般若面 × 金継ぎ",
+    "story": "白磁の般若面を走る金の線は、割れた跡。壊れた場所が、いちばん光る。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-13-hoodie-black-back.webp",
+    "front": "tex/wa-13-hoodie-black-front.webp",
+    "collectionImage": "tex/wa-13-hoodie-black-back.webp"
+  },
+  {
+    "id": "wa-13-hoodie-white",
+    "name": "金継ぎ般若",
+    "nameEn": "Golden Scars",
+    "waNo": 13,
+    "design": "wa-13",
+    "style": "hoodie",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "般若面 × 金継ぎ",
+    "story": "白磁の般若面を走る金の線は、割れた跡。壊れた場所が、いちばん光る。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-13-hoodie-white-back.webp",
+    "front": "tex/wa-13-hoodie-white-front.webp",
+    "collectionImage": "tex/wa-13-hoodie-white-back.webp"
+  },
+  {
+    "id": "wa-13-sweat-black",
+    "name": "金継ぎ般若",
+    "nameEn": "Golden Scars",
+    "waNo": 13,
+    "design": "wa-13",
+    "style": "sweat",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "般若面 × 金継ぎ",
+    "story": "白磁の般若面を走る金の線は、割れた跡。壊れた場所が、いちばん光る。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-13-sweat-black-back.webp",
+    "front": "tex/wa-13-sweat-black-front.webp",
+    "collectionImage": "tex/wa-13-sweat-black-back.webp"
+  },
+  {
+    "id": "wa-13-sweat-white",
+    "name": "金継ぎ般若",
+    "nameEn": "Golden Scars",
+    "waNo": 13,
+    "design": "wa-13",
+    "style": "sweat",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "般若面 × 金継ぎ",
+    "story": "白磁の般若面を走る金の線は、割れた跡。壊れた場所が、いちばん光る。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-13-sweat-white-back.webp",
+    "front": "tex/wa-13-sweat-white-front.webp",
+    "collectionImage": "tex/wa-13-sweat-white-back.webp"
+  },
+  {
+    "id": "wa-13-tee-black",
+    "name": "金継ぎ般若",
+    "nameEn": "Golden Scars",
+    "waNo": 13,
+    "design": "wa-13",
+    "style": "tee",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "般若面 × 金継ぎ",
+    "story": "白磁の般若面を走る金の線は、割れた跡。壊れた場所が、いちばん光る。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-13-tee-black-back.webp",
+    "front": "tex/wa-13-tee-black-front.webp",
+    "collectionImage": "tex/wa-13-tee-black-back.webp"
+  },
+  {
+    "id": "wa-13-tee-white",
+    "name": "金継ぎ般若",
+    "nameEn": "Golden Scars",
+    "waNo": 13,
+    "design": "wa-13",
+    "style": "tee",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "般若面 × 金継ぎ",
+    "story": "白磁の般若面を走る金の線は、割れた跡。壊れた場所が、いちばん光る。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-13-tee-white-back.webp",
+    "front": "tex/wa-13-tee-white-front.webp",
+    "collectionImage": "tex/wa-13-tee-white-back.webp"
+  },
+  {
+    "id": "wa-13-long-black",
+    "name": "金継ぎ般若",
+    "nameEn": "Golden Scars",
+    "waNo": 13,
+    "design": "wa-13",
+    "style": "long",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "般若面 × 金継ぎ",
+    "story": "白磁の般若面を走る金の線は、割れた跡。壊れた場所が、いちばん光る。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-13-long-black-back.webp",
+    "front": "tex/wa-13-long-black-front.webp",
+    "collectionImage": "tex/wa-13-long-black-back.webp"
+  },
+  {
+    "id": "wa-13-long-white",
+    "name": "金継ぎ般若",
+    "nameEn": "Golden Scars",
+    "waNo": 13,
+    "design": "wa-13",
+    "style": "long",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "般若面 × 金継ぎ",
+    "story": "白磁の般若面を走る金の線は、割れた跡。壊れた場所が、いちばん光る。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-13-long-white-back.webp",
+    "front": "tex/wa-13-long-white-front.webp",
+    "collectionImage": "tex/wa-13-long-white-back.webp"
+  },
+  {
+    "id": "wa-14-hoodie-black",
+    "name": "昼夜蝶",
+    "nameEn": "Daywing / Nightwing",
+    "waNo": 14,
+    "design": "wa-14",
+    "style": "hoodie",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "扇子 × 蝶",
+    "story": "左の羽には朝日と桜、右の羽には月と藤。扇の骨を蝶の羽脈に見立てて一日を描く。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-14-hoodie-black-back.webp",
+    "front": "tex/wa-14-hoodie-black-front.webp",
+    "collectionImage": "tex/wa-14-hoodie-black-back.webp"
+  },
+  {
+    "id": "wa-14-hoodie-white",
+    "name": "昼夜蝶",
+    "nameEn": "Daywing / Nightwing",
+    "waNo": 14,
+    "design": "wa-14",
+    "style": "hoodie",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "扇子 × 蝶",
+    "story": "左の羽には朝日と桜、右の羽には月と藤。扇の骨を蝶の羽脈に見立てて一日を描く。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-14-hoodie-white-back.webp",
+    "front": "tex/wa-14-hoodie-white-front.webp",
+    "collectionImage": "tex/wa-14-hoodie-white-back.webp"
+  },
+  {
+    "id": "wa-14-sweat-black",
+    "name": "昼夜蝶",
+    "nameEn": "Daywing / Nightwing",
+    "waNo": 14,
+    "design": "wa-14",
+    "style": "sweat",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "扇子 × 蝶",
+    "story": "左の羽には朝日と桜、右の羽には月と藤。扇の骨を蝶の羽脈に見立てて一日を描く。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-14-sweat-black-back.webp",
+    "front": "tex/wa-14-sweat-black-front.webp",
+    "collectionImage": "tex/wa-14-sweat-black-back.webp"
+  },
+  {
+    "id": "wa-14-sweat-white",
+    "name": "昼夜蝶",
+    "nameEn": "Daywing / Nightwing",
+    "waNo": 14,
+    "design": "wa-14",
+    "style": "sweat",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "扇子 × 蝶",
+    "story": "左の羽には朝日と桜、右の羽には月と藤。扇の骨を蝶の羽脈に見立てて一日を描く。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-14-sweat-white-back.webp",
+    "front": "tex/wa-14-sweat-white-front.webp",
+    "collectionImage": "tex/wa-14-sweat-white-back.webp"
+  },
+  {
+    "id": "wa-14-tee-black",
+    "name": "昼夜蝶",
+    "nameEn": "Daywing / Nightwing",
+    "waNo": 14,
+    "design": "wa-14",
+    "style": "tee",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "扇子 × 蝶",
+    "story": "左の羽には朝日と桜、右の羽には月と藤。扇の骨を蝶の羽脈に見立てて一日を描く。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-14-tee-black-back.webp",
+    "front": "tex/wa-14-tee-black-front.webp",
+    "collectionImage": "tex/wa-14-tee-black-back.webp"
+  },
+  {
+    "id": "wa-14-tee-white",
+    "name": "昼夜蝶",
+    "nameEn": "Daywing / Nightwing",
+    "waNo": 14,
+    "design": "wa-14",
+    "style": "tee",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "扇子 × 蝶",
+    "story": "左の羽には朝日と桜、右の羽には月と藤。扇の骨を蝶の羽脈に見立てて一日を描く。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-14-tee-white-back.webp",
+    "front": "tex/wa-14-tee-white-front.webp",
+    "collectionImage": "tex/wa-14-tee-white-back.webp"
+  },
+  {
+    "id": "wa-14-long-black",
+    "name": "昼夜蝶",
+    "nameEn": "Daywing / Nightwing",
+    "waNo": 14,
+    "design": "wa-14",
+    "style": "long",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "扇子 × 蝶",
+    "story": "左の羽には朝日と桜、右の羽には月と藤。扇の骨を蝶の羽脈に見立てて一日を描く。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-14-long-black-back.webp",
+    "front": "tex/wa-14-long-black-front.webp",
+    "collectionImage": "tex/wa-14-long-black-back.webp"
+  },
+  {
+    "id": "wa-14-long-white",
+    "name": "昼夜蝶",
+    "nameEn": "Daywing / Nightwing",
+    "waNo": 14,
+    "design": "wa-14",
+    "style": "long",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "扇子 × 蝶",
+    "story": "左の羽には朝日と桜、右の羽には月と藤。扇の骨を蝶の羽脈に見立てて一日を描く。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-14-long-white-back.webp",
+    "front": "tex/wa-14-long-white-front.webp",
+    "collectionImage": "tex/wa-14-long-white-back.webp"
+  },
+  {
+    "id": "wa-15-hoodie-black",
+    "name": "時のぼり",
+    "nameEn": "Against the Hour",
+    "waNo": 15,
+    "design": "wa-15",
+    "style": "hoodie",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "錦鯉 × 砂時計",
+    "story": "砂時計の中を波が流れ落ちる。その流れを逆に泳ぐ一匹の鯉を赤で描く。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-15-hoodie-black-back.webp",
+    "front": "tex/wa-15-hoodie-black-front.webp",
+    "collectionImage": "tex/wa-15-hoodie-black-back.webp"
+  },
+  {
+    "id": "wa-15-hoodie-white",
+    "name": "時のぼり",
+    "nameEn": "Against the Hour",
+    "waNo": 15,
+    "design": "wa-15",
+    "style": "hoodie",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "錦鯉 × 砂時計",
+    "story": "砂時計の中を波が流れ落ちる。その流れを逆に泳ぐ一匹の鯉を赤で描く。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-15-hoodie-white-back.webp",
+    "front": "tex/wa-15-hoodie-white-front.webp",
+    "collectionImage": "tex/wa-15-hoodie-white-back.webp"
+  },
+  {
+    "id": "wa-15-sweat-black",
+    "name": "時のぼり",
+    "nameEn": "Against the Hour",
+    "waNo": 15,
+    "design": "wa-15",
+    "style": "sweat",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "錦鯉 × 砂時計",
+    "story": "砂時計の中を波が流れ落ちる。その流れを逆に泳ぐ一匹の鯉を赤で描く。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-15-sweat-black-back.webp",
+    "front": "tex/wa-15-sweat-black-front.webp",
+    "collectionImage": "tex/wa-15-sweat-black-back.webp"
+  },
+  {
+    "id": "wa-15-sweat-white",
+    "name": "時のぼり",
+    "nameEn": "Against the Hour",
+    "waNo": 15,
+    "design": "wa-15",
+    "style": "sweat",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "錦鯉 × 砂時計",
+    "story": "砂時計の中を波が流れ落ちる。その流れを逆に泳ぐ一匹の鯉を赤で描く。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-15-sweat-white-back.webp",
+    "front": "tex/wa-15-sweat-white-front.webp",
+    "collectionImage": "tex/wa-15-sweat-white-back.webp"
+  },
+  {
+    "id": "wa-15-tee-black",
+    "name": "時のぼり",
+    "nameEn": "Against the Hour",
+    "waNo": 15,
+    "design": "wa-15",
+    "style": "tee",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "錦鯉 × 砂時計",
+    "story": "砂時計の中を波が流れ落ちる。その流れを逆に泳ぐ一匹の鯉を赤で描く。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-15-tee-black-back.webp",
+    "front": "tex/wa-15-tee-black-front.webp",
+    "collectionImage": "tex/wa-15-tee-black-back.webp"
+  },
+  {
+    "id": "wa-15-tee-white",
+    "name": "時のぼり",
+    "nameEn": "Against the Hour",
+    "waNo": 15,
+    "design": "wa-15",
+    "style": "tee",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "錦鯉 × 砂時計",
+    "story": "砂時計の中を波が流れ落ちる。その流れを逆に泳ぐ一匹の鯉を赤で描く。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-15-tee-white-back.webp",
+    "front": "tex/wa-15-tee-white-front.webp",
+    "collectionImage": "tex/wa-15-tee-white-back.webp"
+  },
+  {
+    "id": "wa-15-long-black",
+    "name": "時のぼり",
+    "nameEn": "Against the Hour",
+    "waNo": 15,
+    "design": "wa-15",
+    "style": "long",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "錦鯉 × 砂時計",
+    "story": "砂時計の中を波が流れ落ちる。その流れを逆に泳ぐ一匹の鯉を赤で描く。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-15-long-black-back.webp",
+    "front": "tex/wa-15-long-black-front.webp",
+    "collectionImage": "tex/wa-15-long-black-back.webp"
+  },
+  {
+    "id": "wa-15-long-white",
+    "name": "時のぼり",
+    "nameEn": "Against the Hour",
+    "waNo": 15,
+    "design": "wa-15",
+    "style": "long",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "錦鯉 × 砂時計",
+    "story": "砂時計の中を波が流れ落ちる。その流れを逆に泳ぐ一匹の鯉を赤で描く。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-15-long-white-back.webp",
+    "front": "tex/wa-15-long-white-front.webp",
+    "collectionImage": "tex/wa-15-long-white-back.webp"
+  },
+  {
+    "id": "wa-19-hoodie-black",
+    "name": "鶴の仕立屋",
+    "nameEn": "The Crane’s Atelier",
+    "waNo": 19,
+    "design": "wa-19",
+    "style": "hoodie",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "鶴の恩返し × ミシン",
+    "story": "羽を一枚ずつ布に変えて、鶴が服を縫う。紺地に残る小さな白い鶴が、仕立屋のしるし。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-19-hoodie-black-back.webp",
+    "front": "tex/wa-19-hoodie-black-front.webp",
+    "collectionImage": "tex/wa-19-hoodie-black-back.webp"
+  },
+  {
+    "id": "wa-19-hoodie-white",
+    "name": "鶴の仕立屋",
+    "nameEn": "The Crane’s Atelier",
+    "waNo": 19,
+    "design": "wa-19",
+    "style": "hoodie",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "鶴の恩返し × ミシン",
+    "story": "羽を一枚ずつ布に変えて、鶴が服を縫う。紺地に残る小さな白い鶴が、仕立屋のしるし。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-19-hoodie-white-back.webp",
+    "front": "tex/wa-19-hoodie-white-front.webp",
+    "collectionImage": "tex/wa-19-hoodie-white-back.webp"
+  },
+  {
+    "id": "wa-19-sweat-black",
+    "name": "鶴の仕立屋",
+    "nameEn": "The Crane’s Atelier",
+    "waNo": 19,
+    "design": "wa-19",
+    "style": "sweat",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "鶴の恩返し × ミシン",
+    "story": "羽を一枚ずつ布に変えて、鶴が服を縫う。紺地に残る小さな白い鶴が、仕立屋のしるし。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-19-sweat-black-back.webp",
+    "front": "tex/wa-19-sweat-black-front.webp",
+    "collectionImage": "tex/wa-19-sweat-black-back.webp"
+  },
+  {
+    "id": "wa-19-sweat-white",
+    "name": "鶴の仕立屋",
+    "nameEn": "The Crane’s Atelier",
+    "waNo": 19,
+    "design": "wa-19",
+    "style": "sweat",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "鶴の恩返し × ミシン",
+    "story": "羽を一枚ずつ布に変えて、鶴が服を縫う。紺地に残る小さな白い鶴が、仕立屋のしるし。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-19-sweat-white-back.webp",
+    "front": "tex/wa-19-sweat-white-front.webp",
+    "collectionImage": "tex/wa-19-sweat-white-back.webp"
+  },
+  {
+    "id": "wa-19-tee-black",
+    "name": "鶴の仕立屋",
+    "nameEn": "The Crane’s Atelier",
+    "waNo": 19,
+    "design": "wa-19",
+    "style": "tee",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "鶴の恩返し × ミシン",
+    "story": "羽を一枚ずつ布に変えて、鶴が服を縫う。紺地に残る小さな白い鶴が、仕立屋のしるし。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-19-tee-black-back.webp",
+    "front": "tex/wa-19-tee-black-front.webp",
+    "collectionImage": "tex/wa-19-tee-black-back.webp"
+  },
+  {
+    "id": "wa-19-tee-white",
+    "name": "鶴の仕立屋",
+    "nameEn": "The Crane’s Atelier",
+    "waNo": 19,
+    "design": "wa-19",
+    "style": "tee",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "鶴の恩返し × ミシン",
+    "story": "羽を一枚ずつ布に変えて、鶴が服を縫う。紺地に残る小さな白い鶴が、仕立屋のしるし。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-19-tee-white-back.webp",
+    "front": "tex/wa-19-tee-white-front.webp",
+    "collectionImage": "tex/wa-19-tee-white-back.webp"
+  },
+  {
+    "id": "wa-19-long-black",
+    "name": "鶴の仕立屋",
+    "nameEn": "The Crane’s Atelier",
+    "waNo": 19,
+    "design": "wa-19",
+    "style": "long",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "鶴の恩返し × ミシン",
+    "story": "羽を一枚ずつ布に変えて、鶴が服を縫う。紺地に残る小さな白い鶴が、仕立屋のしるし。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-19-long-black-back.webp",
+    "front": "tex/wa-19-long-black-front.webp",
+    "collectionImage": "tex/wa-19-long-black-back.webp"
+  },
+  {
+    "id": "wa-19-long-white",
+    "name": "鶴の仕立屋",
+    "nameEn": "The Crane’s Atelier",
+    "waNo": 19,
+    "design": "wa-19",
+    "style": "long",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "script",
+    "concept": "鶴の恩返し × ミシン",
+    "story": "羽を一枚ずつ布に変えて、鶴が服を縫う。紺地に残る小さな白い鶴が、仕立屋のしるし。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-19-long-white-back.webp",
+    "front": "tex/wa-19-long-white-front.webp",
+    "collectionImage": "tex/wa-19-long-white-back.webp"
+  },
+  {
+    "id": "wa-20-hoodie-black",
+    "name": "風神峠",
+    "nameEn": "Fujin Drift",
+    "waNo": 20,
+    "design": "wa-20",
+    "style": "hoodie",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "風神 × ドリフト",
+    "story": "風神の袋から吹き出す風が、白い煙になる。その渦の先で、角ばった一台が峠を抜ける。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-20-hoodie-black-back.webp",
+    "front": "tex/wa-20-hoodie-black-front.webp",
+    "collectionImage": "tex/wa-20-hoodie-black-back.webp"
+  },
+  {
+    "id": "wa-20-hoodie-white",
+    "name": "風神峠",
+    "nameEn": "Fujin Drift",
+    "waNo": 20,
+    "design": "wa-20",
+    "style": "hoodie",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "風神 × ドリフト",
+    "story": "風神の袋から吹き出す風が、白い煙になる。その渦の先で、角ばった一台が峠を抜ける。",
+    "price": 17200,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-hoodie-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-20-hoodie-white-back.webp",
+    "front": "tex/wa-20-hoodie-white-front.webp",
+    "collectionImage": "tex/wa-20-hoodie-white-back.webp"
+  },
+  {
+    "id": "wa-20-sweat-black",
+    "name": "風神峠",
+    "nameEn": "Fujin Drift",
+    "waNo": 20,
+    "design": "wa-20",
+    "style": "sweat",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "風神 × ドリフト",
+    "story": "風神の袋から吹き出す風が、白い煙になる。その渦の先で、角ばった一台が峠を抜ける。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-20-sweat-black-back.webp",
+    "front": "tex/wa-20-sweat-black-front.webp",
+    "collectionImage": "tex/wa-20-sweat-black-back.webp"
+  },
+  {
+    "id": "wa-20-sweat-white",
+    "name": "風神峠",
+    "nameEn": "Fujin Drift",
+    "waNo": 20,
+    "design": "wa-20",
+    "style": "sweat",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "風神 × ドリフト",
+    "story": "風神の袋から吹き出す風が、白い煙になる。その渦の先で、角ばった一台が峠を抜ける。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-sweat-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-20-sweat-white-back.webp",
+    "front": "tex/wa-20-sweat-white-front.webp",
+    "collectionImage": "tex/wa-20-sweat-white-back.webp"
+  },
+  {
+    "id": "wa-20-tee-black",
+    "name": "風神峠",
+    "nameEn": "Fujin Drift",
+    "waNo": 20,
+    "design": "wa-20",
+    "style": "tee",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "風神 × ドリフト",
+    "story": "風神の袋から吹き出す風が、白い煙になる。その渦の先で、角ばった一台が峠を抜ける。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-20-tee-black-back.webp",
+    "front": "tex/wa-20-tee-black-front.webp",
+    "collectionImage": "tex/wa-20-tee-black-back.webp"
+  },
+  {
+    "id": "wa-20-tee-white",
+    "name": "風神峠",
+    "nameEn": "Fujin Drift",
+    "waNo": 20,
+    "design": "wa-20",
+    "style": "tee",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "風神 × ドリフト",
+    "story": "風神の袋から吹き出す風が、白い煙になる。その渦の先で、角ばった一台が峠を抜ける。",
+    "price": 10500,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-tee-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-20-tee-white-back.webp",
+    "front": "tex/wa-20-tee-white-front.webp",
+    "collectionImage": "tex/wa-20-tee-white-back.webp"
+  },
+  {
+    "id": "wa-20-long-black",
+    "name": "風神峠",
+    "nameEn": "Fujin Drift",
+    "waNo": 20,
+    "design": "wa-20",
+    "style": "long",
+    "color": "black",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "風神 × ドリフト",
+    "story": "風神の袋から吹き出す風が、白い煙になる。その渦の先で、角ばった一台が峠を抜ける。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-black",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-20-long-black-back.webp",
+    "front": "tex/wa-20-long-black-front.webp",
+    "collectionImage": "tex/wa-20-long-black-back.webp"
+  },
+  {
+    "id": "wa-20-long-white",
+    "name": "風神峠",
+    "nameEn": "Fujin Drift",
+    "waNo": 20,
+    "design": "wa-20",
+    "style": "long",
+    "color": "white",
+    "rackView": "back",
+    "frontPrint": "box",
+    "concept": "風神 × ドリフト",
+    "story": "風神の袋から吹き出す風が、白い煙になる。その渦の先で、角ばった一台が峠を抜ける。",
+    "price": null,
+    "purchaseUrl": null,
+    "geometryTemplate": "wa-long-white",
+    "frontHook": [
+      0.5,
+      0.008
+    ],
+    "backHook": [
+      0.5,
+      0.008
+    ],
+    "back": "tex/wa-20-long-white-back.webp",
+    "front": "tex/wa-20-long-white-front.webp",
+    "collectionImage": "tex/wa-20-long-white-back.webp"
+  },
+  {
     "id": "yoi",
     "name": "宵歩き",
     "rackView": "back",
@@ -14,7 +2606,10 @@
     "backHook": [
       0.4983,
       0.0293
-    ]
+    ],
+    "style": "hoodie",
+    "color": "black",
+    "design": "yoi"
   },
   {
     "id": "musha",
@@ -41,30 +2636,6 @@
     "style": "hoodie"
   },
   {
-    "id": "momotaro-tee-white",
-    "name": "桃太郎 半袖Tシャツ 白",
-    "design": "momotaro",
-    "color": "white",
-    "style": "tee",
-    "rackView": "back",
-    "price": 10500,
-    "purchaseUrl": null,
-    "front": "assets/momotaro-tee-white-front.png",
-    "frontHook": [
-      0.4983,
-      0.0124
-    ],
-    "back": "assets/momotaro-tee-white-back.png",
-    "backHook": [
-      0.4983,
-      0.0124
-    ],
-    "composite": true,
-    "wearPhotos": [
-      "wear/momotaro-tee-white.jpeg"
-    ]
-  },
-  {
     "id": "momotaro-tee-black",
     "name": "桃太郎 半袖Tシャツ 黒",
     "design": "momotaro",
@@ -89,6 +2660,30 @@
     ]
   },
   {
+    "id": "momotaro-tee-white",
+    "name": "桃太郎 半袖Tシャツ 白",
+    "design": "momotaro",
+    "color": "white",
+    "style": "tee",
+    "rackView": "back",
+    "price": 10500,
+    "purchaseUrl": null,
+    "front": "assets/momotaro-tee-white-front.png",
+    "frontHook": [
+      0.4983,
+      0.0124
+    ],
+    "back": "assets/momotaro-tee-white-back.png",
+    "backHook": [
+      0.4983,
+      0.0124
+    ],
+    "composite": true,
+    "wearPhotos": [
+      "wear/momotaro-tee-white.jpeg"
+    ]
+  },
+  {
     "id": "oiran",
     "name": "花魁 パーカー 白",
     "rackView": "back",
@@ -107,30 +2702,6 @@
     "color": "white",
     "design": "oiran",
     "style": "hoodie"
-  },
-  {
-    "id": "oiran-tee-white",
-    "name": "花魁 半袖Tシャツ 白",
-    "design": "oiran",
-    "color": "white",
-    "style": "tee",
-    "rackView": "back",
-    "price": 10500,
-    "purchaseUrl": null,
-    "front": "assets/oiran-tee-white-front.png",
-    "frontHook": [
-      0.4983,
-      0.0124
-    ],
-    "back": "assets/oiran-tee-white-back.png",
-    "backHook": [
-      0.4983,
-      0.0124
-    ],
-    "composite": true,
-    "wearPhotos": [
-      "wear/oiran-tee-white-product.jpeg"
-    ]
   },
   {
     "id": "oiran-tee-black",
@@ -157,6 +2728,30 @@
     ]
   },
   {
+    "id": "oiran-tee-white",
+    "name": "花魁 半袖Tシャツ 白",
+    "design": "oiran",
+    "color": "white",
+    "style": "tee",
+    "rackView": "back",
+    "price": 10500,
+    "purchaseUrl": null,
+    "front": "assets/oiran-tee-white-front.png",
+    "frontHook": [
+      0.4983,
+      0.0124
+    ],
+    "back": "assets/oiran-tee-white-back.png",
+    "backHook": [
+      0.4983,
+      0.0124
+    ],
+    "composite": true,
+    "wearPhotos": [
+      "wear/oiran-tee-white-product.jpeg"
+    ]
+  },
+  {
     "id": "chochin",
     "name": "提灯ハイエナ",
     "rackView": "front",
@@ -171,7 +2766,10 @@
     "backHook": [
       0.491,
       0.0259
-    ]
+    ],
+    "style": "tee",
+    "color": "black",
+    "design": "chochin"
   },
   {
     "id": "cash",
@@ -188,29 +2786,29 @@
     "backHook": [
       0.4932,
       0.0293
-    ]
+    ],
+    "style": "tee",
+    "color": "black",
+    "design": "cash"
   },
   {
-    "id": "grjd-tee-white",
-    "name": "定番ハイエナ 半袖Tシャツ 白",
+    "id": "grjd-hoodie-black",
+    "name": "定番ハイエナ パーカー 黒",
     "design": "grjd",
-    "color": "white",
-    "style": "tee",
+    "color": "black",
+    "style": "hoodie",
     "rackView": "front",
-    "price": 10500,
+    "price": 17200,
     "purchaseUrl": null,
-    "front": "assets/grjd-tee-white-front.png",
+    "front": "assets/grjd-hoodie-black-front.png",
     "frontHook": [
-      0.5032,
+      0.5,
       0.0287
     ],
-    "back": "assets/grjd-tee-white-back.png",
+    "back": "assets/grjd-hoodie-black-back.png",
     "backHook": [
-      0.4983,
-      0.0124
-    ],
-    "wearPhotos": [
-      "wear/00000610.webp"
+      0.46,
+      0.018
     ]
   },
   {
@@ -261,42 +2859,45 @@
     ]
   },
   {
-    "id": "grjd-hoodie-black",
-    "name": "定番ハイエナ パーカー 黒",
+    "id": "grjd-tee-white",
+    "name": "定番ハイエナ 半袖Tシャツ 白",
     "design": "grjd",
-    "color": "black",
-    "style": "hoodie",
-    "rackView": "front",
-    "price": 17200,
-    "purchaseUrl": null,
-    "front": "assets/grjd-hoodie-black-front.png",
-    "frontHook": [
-      0.5,
-      0.0287
-    ],
-    "back": "assets/grjd-hoodie-black-back.png",
-    "backHook": [
-      0.46,
-      0.018
-    ]
-  },
-  {
-    "id": "coin-tee-white",
-    "name": "金貨ハイエナ 半袖Tシャツ 白",
-    "design": "coin",
     "color": "white",
     "style": "tee",
     "rackView": "front",
     "price": 10500,
     "purchaseUrl": null,
-    "front": "assets/coin-tee-white-front.png",
+    "front": "assets/grjd-tee-white-front.png",
+    "frontHook": [
+      0.5032,
+      0.0287
+    ],
+    "back": "assets/grjd-tee-white-back.png",
+    "backHook": [
+      0.4983,
+      0.0124
+    ],
+    "wearPhotos": [
+      "wear/00000610.webp"
+    ]
+  },
+  {
+    "id": "coin-hoodie-black",
+    "name": "金貨ハイエナ パーカー 黒",
+    "design": "coin",
+    "color": "black",
+    "style": "hoodie",
+    "rackView": "front",
+    "price": 17200,
+    "purchaseUrl": null,
+    "front": "assets/coin-hoodie-black-front.png",
     "frontHook": [
       0.5024,
       0.0287
     ],
-    "back": "assets/coin-tee-white-back.png",
+    "back": "assets/coin-hoodie-black-back.png",
     "backHook": [
-      0.4352,
+      0.46,
       0.0271
     ]
   },
@@ -341,22 +2942,22 @@
     ]
   },
   {
-    "id": "coin-hoodie-black",
-    "name": "金貨ハイエナ パーカー 黒",
+    "id": "coin-tee-white",
+    "name": "金貨ハイエナ 半袖Tシャツ 白",
     "design": "coin",
-    "color": "black",
-    "style": "hoodie",
+    "color": "white",
+    "style": "tee",
     "rackView": "front",
-    "price": 17200,
+    "price": 10500,
     "purchaseUrl": null,
-    "front": "assets/coin-hoodie-black-front.png",
+    "front": "assets/coin-tee-white-front.png",
     "frontHook": [
       0.5024,
       0.0287
     ],
-    "back": "assets/coin-hoodie-black-back.png",
+    "back": "assets/coin-tee-white-back.png",
     "backHook": [
-      0.46,
+      0.4352,
       0.0271
     ]
   }

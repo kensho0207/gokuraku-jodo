@@ -33,7 +33,7 @@ window.I18N = (() => {
       storyChest: '胸 — 小さな提灯', storyBack: '背中 — 灯りをくわえたハイエナ',
       storyNotes: '金の筆文字「極楽浄土」、菊と流水、朱の提灯。胸の提灯と背中の提灯は同じ灯りとして描かれています。',
       view: '商品を見る', price: '価格',
-      hoodie: 'パーカー', tee: '半袖Tシャツ', white: '白', black: '黒',
+      hoodie: 'パーカー', sweat: 'トレーナー', long: 'ロンT', tee: '半袖Tシャツ', white: '白', black: '黒',
       front: '表', back: '裏', color: 'カラー', type: 'タイプ', size: 'サイズ',
       photo: '着用写真', cg: '着用イメージ（CG）', fit: 'サイズ比較', productImage: '商品画像',
       openImage: '商品画像を開く', cgNote: '色とプリントの細部は商品画像をご覧ください。',
@@ -90,7 +90,7 @@ window.I18N = (() => {
       storyChest: 'Chest — a small lantern', storyBack: 'Back — the hyena carrying the light',
       storyNotes: 'Gold brush lettering “極楽浄土” (Gokuraku Jodo), chrysanthemums and flowing water, a vermilion lantern. The lantern on the chest and the one on the back are drawn as the same light.',
       view: 'View item', price: 'Price',
-      hoodie: 'Hoodie', tee: 'Short-sleeve tee', white: 'White', black: 'Black',
+      hoodie: 'Hoodie', sweat: 'Crewneck sweatshirt', long: 'Long-sleeve tee', tee: 'Short-sleeve tee', white: 'White', black: 'Black',
       front: 'Front', back: 'Back', color: 'Colour', type: 'Type', size: 'Size',
       photo: 'On-model photo', cg: 'Styling preview · CG', fit: 'Size comparison', productImage: 'Product image',
       openImage: 'Open product image', cgNote: 'See the product images for colour and print details.',
@@ -145,6 +145,6 @@ window.I18N = (() => {
     other(k) { const o = lang === 'ja' ? 'en' : 'ja'; return S[o][k]; },
     name(p) { return lang === 'ja' ? p.name : (p.nameEn || NAMES_EN[p.id] || p.name); },
     altName(p) { return lang === 'ja' ? (p.nameEn || NAMES_EN[p.id] || '') : p.name; },
-    yen(n) { return '¥' + Number(n).toLocaleString('ja-JP'); },
+    yen(n) { if (n == null) return lang === 'ja' ? '価格未定' : 'Price TBD'; return '¥' + Number(n).toLocaleString('ja-JP'); },
   };
 })();
