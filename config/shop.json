@@ -6,6 +6,9 @@
   "taxRateForDonationCalc": 0.1,
   "commerce": {
     "provider": "test",
+    "stripe": {
+      "checkoutApiUrl": null
+    },
     "shopify": {
       "storeDomain": null,
       "storefrontAccessToken": null,
