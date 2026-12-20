@@ -4,7 +4,7 @@ window.Catalog = (() => {
   const BASE = 'catalog/';
   let products = [], byId = {}, media = {}, geo = {}, shop = null;
   async function load() {
-    const get = (u) => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
+    const get = (u) => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
     const [P, Med, L, S, G] = await Promise.all([
       get(BASE + 'products.json'), get(BASE + 'media.json'), get(BASE + 'launch-inputs.template.json'),
       get('config/shop.json'), get(BASE + 'geo.json').catch(() => ({})),
