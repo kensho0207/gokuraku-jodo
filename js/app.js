@@ -536,7 +536,7 @@
     dl.innerHTML = [
       row(T('shipTo'), I18N.lang === 'ja' ? m.nameJa : m.nameEn),
       row(T('checkoutCurrency'), m.checkoutCurrency || `${T('notSet')}（JPY ${I18N.lang === 'ja' ? '表示' : 'shown'}）`),
-      row(T('shippingLine'), m.shipping || T('shippingTBD')),
+      row(T('shippingLine'), m.shipping != null ? yen(m.shipping) : T('shippingTBD')),
       row(T('dispatchLine'), m.dispatch || T('notSet')),
       row(T('dutiesLine'), m.duties === 'none' ? (I18N.lang === 'ja' ? 'なし（国内）' : 'None (domestic)') : (m.duties || T('notSet'))),
       row(T('returnsLine'), m.returnsUrl || T('notSet')),
