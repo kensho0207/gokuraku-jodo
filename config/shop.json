@@ -213,12 +213,13 @@
         "paypal",
         "konbini"
       ],
-      "shipping": null,
+      "shipping": 0,
+      "carrier": "日本郵便",
       "dispatch": null,
       "delivery": null,
       "duties": "none",
       "returnsUrl": null,
-      "testShipping": 800
+      "testShipping": 0
     },
     {
       "code": "US",
