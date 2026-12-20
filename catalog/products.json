@@ -65,7 +65,7 @@
     "frontPrint": "script",
     "concept": "花魁 × DJ",
     "story": "金のかんざしとレコード針が向き合う。袖からのぞく指先で、今夜の一曲を選ぶ。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-black",
     "frontHook": [
@@ -92,7 +92,7 @@
     "frontPrint": "script",
     "concept": "花魁 × DJ",
     "story": "金のかんざしとレコード針が向き合う。袖からのぞく指先で、今夜の一曲を選ぶ。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-white",
     "frontHook": [
@@ -173,7 +173,7 @@
     "frontPrint": "script",
     "concept": "花魁 × DJ",
     "story": "金のかんざしとレコード針が向き合う。袖からのぞく指先で、今夜の一曲を選ぶ。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-black",
     "frontHook": [
@@ -200,7 +200,7 @@
     "frontPrint": "script",
     "concept": "花魁 × DJ",
     "story": "金のかんざしとレコード針が向き合う。袖からのぞく指先で、今夜の一曲を選ぶ。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-white",
     "frontHook": [
@@ -281,7 +281,7 @@
     "frontPrint": "box",
     "concept": "雷神 × ラジカセ",
     "story": "肩にラジカセ、背中に連なる巴の太鼓。稲妻が走るたび、街じゅうに低音が響く。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-black",
     "frontHook": [
@@ -308,7 +308,7 @@
     "frontPrint": "box",
     "concept": "雷神 × ラジカセ",
     "story": "肩にラジカセ、背中に連なる巴の太鼓。稲妻が走るたび、街じゅうに低音が響く。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-white",
     "frontHook": [
@@ -389,7 +389,7 @@
     "frontPrint": "box",
     "concept": "雷神 × ラジカセ",
     "story": "肩にラジカセ、背中に連なる巴の太鼓。稲妻が走るたび、街じゅうに低音が響く。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-black",
     "frontHook": [
@@ -416,7 +416,7 @@
     "frontPrint": "box",
     "concept": "雷神 × ラジカセ",
     "story": "肩にラジカセ、背中に連なる巴の太鼓。稲妻が走るたび、街じゅうに低音が響く。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-white",
     "frontHook": [
@@ -497,7 +497,7 @@
     "frontPrint": "script",
     "concept": "がしゃどくろ × サックス",
     "story": "夜更けの独奏。肋骨の隙間を抜けた息が、サックスの先から青い鬼火になって昇る。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-black",
     "frontHook": [
@@ -524,7 +524,7 @@
     "frontPrint": "script",
     "concept": "がしゃどくろ × サックス",
     "story": "夜更けの独奏。肋骨の隙間を抜けた息が、サックスの先から青い鬼火になって昇る。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-white",
     "frontHook": [
@@ -605,7 +605,7 @@
     "frontPrint": "script",
     "concept": "がしゃどくろ × サックス",
     "story": "夜更けの独奏。肋骨の隙間を抜けた息が、サックスの先から青い鬼火になって昇る。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-black",
     "frontHook": [
@@ -632,7 +632,7 @@
     "frontPrint": "script",
     "concept": "がしゃどくろ × サックス",
     "story": "夜更けの独奏。肋骨の隙間を抜けた息が、サックスの先から青い鬼火になって昇る。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-white",
     "frontHook": [
@@ -713,7 +713,7 @@
     "frontPrint": "box",
     "concept": "猫又 × カセット",
     "story": "お気に入りの曲を何度も巻き戻した猫又。ほどけたテープが、二本のしっぽに紛れる。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-black",
     "frontHook": [
@@ -740,7 +740,7 @@
     "frontPrint": "box",
     "concept": "猫又 × カセット",
     "story": "お気に入りの曲を何度も巻き戻した猫又。ほどけたテープが、二本のしっぽに紛れる。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-white",
     "frontHook": [
@@ -821,7 +821,7 @@
     "frontPrint": "box",
     "concept": "猫又 × カセット",
     "story": "お気に入りの曲を何度も巻き戻した猫又。ほどけたテープが、二本のしっぽに紛れる。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-black",
     "frontHook": [
@@ -848,7 +848,7 @@
     "frontPrint": "box",
     "concept": "猫又 × カセット",
     "story": "お気に入りの曲を何度も巻き戻した猫又。ほどけたテープが、二本のしっぽに紛れる。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-white",
     "frontHook": [
@@ -929,7 +929,7 @@
     "frontPrint": "script",
     "concept": "妖狐 × 自動販売機",
     "story": "朱色の自販機に並ぶのは、瓶に詰めた狐火。白狐がボタンを押すと、青い火がこぼれる。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-black",
     "frontHook": [
@@ -956,7 +956,7 @@
     "frontPrint": "script",
     "concept": "妖狐 × 自動販売機",
     "story": "朱色の自販機に並ぶのは、瓶に詰めた狐火。白狐がボタンを押すと、青い火がこぼれる。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-white",
     "frontHook": [
@@ -1037,7 +1037,7 @@
     "frontPrint": "script",
     "concept": "妖狐 × 自動販売機",
     "story": "朱色の自販機に並ぶのは、瓶に詰めた狐火。白狐がボタンを押すと、青い火がこぼれる。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-black",
     "frontHook": [
@@ -1064,7 +1064,7 @@
     "frontPrint": "script",
     "concept": "妖狐 × 自動販売機",
     "story": "朱色の自販機に並ぶのは、瓶に詰めた狐火。白狐がボタンを押すと、青い火がこぼれる。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-white",
     "frontHook": [
@@ -1145,7 +1145,7 @@
     "frontPrint": "box",
     "concept": "狸 × 出前バイク",
     "story": "朱と黒の器を高く積み、狸が夜道を走る。湯気と鉢巻だけが、風の速さを教えてくれる。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-black",
     "frontHook": [
@@ -1172,7 +1172,7 @@
     "frontPrint": "box",
     "concept": "狸 × 出前バイク",
     "story": "朱と黒の器を高く積み、狸が夜道を走る。湯気と鉢巻だけが、風の速さを教えてくれる。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-white",
     "frontHook": [
@@ -1253,7 +1253,7 @@
     "frontPrint": "box",
     "concept": "狸 × 出前バイク",
     "story": "朱と黒の器を高く積み、狸が夜道を走る。湯気と鉢巻だけが、風の速さを教えてくれる。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-black",
     "frontHook": [
@@ -1280,7 +1280,7 @@
     "frontPrint": "box",
     "concept": "狸 × 出前バイク",
     "story": "朱と黒の器を高く積み、狸が夜道を走る。湯気と鉢巻だけが、風の速さを教えてくれる。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-white",
     "frontHook": [
@@ -1361,7 +1361,7 @@
     "frontPrint": "script",
     "concept": "月の兎 × 夜喫茶",
     "story": "三日月が出たら開店。藍の着物を着た兎が、真鍮のポットで今夜の一杯を淹れる。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-black",
     "frontHook": [
@@ -1388,7 +1388,7 @@
     "frontPrint": "script",
     "concept": "月の兎 × 夜喫茶",
     "story": "三日月が出たら開店。藍の着物を着た兎が、真鍮のポットで今夜の一杯を淹れる。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-white",
     "frontHook": [
@@ -1469,7 +1469,7 @@
     "frontPrint": "script",
     "concept": "月の兎 × 夜喫茶",
     "story": "三日月が出たら開店。藍の着物を着た兎が、真鍮のポットで今夜の一杯を淹れる。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-black",
     "frontHook": [
@@ -1496,7 +1496,7 @@
     "frontPrint": "script",
     "concept": "月の兎 × 夜喫茶",
     "story": "三日月が出たら開店。藍の着物を着た兎が、真鍮のポットで今夜の一杯を淹れる。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-white",
     "frontHook": [
@@ -1577,7 +1577,7 @@
     "frontPrint": "box",
     "concept": "般若面 × 金継ぎ",
     "story": "白磁の般若面を走る金の線は、割れた跡。壊れた場所が、いちばん光る。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-black",
     "frontHook": [
@@ -1604,7 +1604,7 @@
     "frontPrint": "box",
     "concept": "般若面 × 金継ぎ",
     "story": "白磁の般若面を走る金の線は、割れた跡。壊れた場所が、いちばん光る。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-white",
     "frontHook": [
@@ -1685,7 +1685,7 @@
     "frontPrint": "box",
     "concept": "般若面 × 金継ぎ",
     "story": "白磁の般若面を走る金の線は、割れた跡。壊れた場所が、いちばん光る。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-black",
     "frontHook": [
@@ -1712,7 +1712,7 @@
     "frontPrint": "box",
     "concept": "般若面 × 金継ぎ",
     "story": "白磁の般若面を走る金の線は、割れた跡。壊れた場所が、いちばん光る。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-white",
     "frontHook": [
@@ -1793,7 +1793,7 @@
     "frontPrint": "script",
     "concept": "扇子 × 蝶",
     "story": "左の羽には朝日と桜、右の羽には月と藤。扇の骨を蝶の羽脈に見立てて一日を描く。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-black",
     "frontHook": [
@@ -1820,7 +1820,7 @@
     "frontPrint": "script",
     "concept": "扇子 × 蝶",
     "story": "左の羽には朝日と桜、右の羽には月と藤。扇の骨を蝶の羽脈に見立てて一日を描く。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-white",
     "frontHook": [
@@ -1901,7 +1901,7 @@
     "frontPrint": "script",
     "concept": "扇子 × 蝶",
     "story": "左の羽には朝日と桜、右の羽には月と藤。扇の骨を蝶の羽脈に見立てて一日を描く。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-black",
     "frontHook": [
@@ -1928,7 +1928,7 @@
     "frontPrint": "script",
     "concept": "扇子 × 蝶",
     "story": "左の羽には朝日と桜、右の羽には月と藤。扇の骨を蝶の羽脈に見立てて一日を描く。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-white",
     "frontHook": [
@@ -2009,7 +2009,7 @@
     "frontPrint": "box",
     "concept": "錦鯉 × 砂時計",
     "story": "砂時計の中を波が流れ落ちる。その流れを逆に泳ぐ一匹の鯉を赤で描く。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-black",
     "frontHook": [
@@ -2036,7 +2036,7 @@
     "frontPrint": "box",
     "concept": "錦鯉 × 砂時計",
     "story": "砂時計の中を波が流れ落ちる。その流れを逆に泳ぐ一匹の鯉を赤で描く。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-white",
     "frontHook": [
@@ -2117,7 +2117,7 @@
     "frontPrint": "box",
     "concept": "錦鯉 × 砂時計",
     "story": "砂時計の中を波が流れ落ちる。その流れを逆に泳ぐ一匹の鯉を赤で描く。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-black",
     "frontHook": [
@@ -2144,7 +2144,7 @@
     "frontPrint": "box",
     "concept": "錦鯉 × 砂時計",
     "story": "砂時計の中を波が流れ落ちる。その流れを逆に泳ぐ一匹の鯉を赤で描く。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-white",
     "frontHook": [
@@ -2225,7 +2225,7 @@
     "frontPrint": "script",
     "concept": "鶴の恩返し × ミシン",
     "story": "羽を一枚ずつ布に変えて、鶴が服を縫う。紺地に残る小さな白い鶴が、仕立屋のしるし。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-black",
     "frontHook": [
@@ -2252,7 +2252,7 @@
     "frontPrint": "script",
     "concept": "鶴の恩返し × ミシン",
     "story": "羽を一枚ずつ布に変えて、鶴が服を縫う。紺地に残る小さな白い鶴が、仕立屋のしるし。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-white",
     "frontHook": [
@@ -2333,7 +2333,7 @@
     "frontPrint": "script",
     "concept": "鶴の恩返し × ミシン",
     "story": "羽を一枚ずつ布に変えて、鶴が服を縫う。紺地に残る小さな白い鶴が、仕立屋のしるし。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-black",
     "frontHook": [
@@ -2360,7 +2360,7 @@
     "frontPrint": "script",
     "concept": "鶴の恩返し × ミシン",
     "story": "羽を一枚ずつ布に変えて、鶴が服を縫う。紺地に残る小さな白い鶴が、仕立屋のしるし。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-white",
     "frontHook": [
@@ -2441,7 +2441,7 @@
     "frontPrint": "box",
     "concept": "風神 × ドリフト",
     "story": "風神の袋から吹き出す風が、白い煙になる。その渦の先で、角ばった一台が峠を抜ける。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-black",
     "frontHook": [
@@ -2468,7 +2468,7 @@
     "frontPrint": "box",
     "concept": "風神 × ドリフト",
     "story": "風神の袋から吹き出す風が、白い煙になる。その渦の先で、角ばった一台が峠を抜ける。",
-    "price": null,
+    "price": 15200,
     "purchaseUrl": null,
     "geometryTemplate": "wa-sweat-white",
     "frontHook": [
@@ -2549,7 +2549,7 @@
     "frontPrint": "box",
     "concept": "風神 × ドリフト",
     "story": "風神の袋から吹き出す風が、白い煙になる。その渦の先で、角ばった一台が峠を抜ける。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-black",
     "frontHook": [
@@ -2576,7 +2576,7 @@
     "frontPrint": "box",
     "concept": "風神 × ドリフト",
     "story": "風神の袋から吹き出す風が、白い煙になる。その渦の先で、角ばった一台が峠を抜ける。",
-    "price": null,
+    "price": 12800,
     "purchaseUrl": null,
     "geometryTemplate": "wa-long-white",
     "frontHook": [
