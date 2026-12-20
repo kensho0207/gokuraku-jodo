@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node index.mjs" },
+  "dependencies": { "better-sqlite3": "^11.8.1", "stripe": "^17.6.0" },
+  "engines": { "node": ">=22" }
+}
