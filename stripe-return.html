@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お支払いの確認 | 極楽浄土</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#151416;color:#f1eadd}
+body{margin:0;min-height:100vh;display:grid;place-items:center}
+main{max-width:34rem;padding:2.5rem;margin:1rem;border:1px solid #9a8568;background:#211e21}
+h1{font-family:serif;font-weight:500}p{line-height:1.8}a{color:#d8bb91}
+</style></head>
+<body><main><p>極楽浄土 · GOKURAKU JODO</p><h1 id="title">お支払いを確認しています</h1>
+<p id="message">決済事業者からの通知を確認中です。画面を閉じても、注文の確認は続きます。</p>
+<p><a href="./">ショップへ戻る</a></p></main>
+<script>
+(async()=>{
+ const title=document.getElementById('title'),message=document.getElementById('message');
+ try{
+  const cfg=await fetch('./config/shop.json',{cache:'no-store'}).then(r=>r.json());
+  const id=new URLSearchParams(location.search).get('session_id');
+  if(!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id||'')||!cfg.commerce?.stripe?.checkoutApiUrl)throw Error('unavailable');
+  const url=new URL('/api/order-status',cfg.commerce.stripe.checkoutApiUrl);
+  url.searchParams.set('session_id',id);
+  const result=await fetch(url.href,{cache:'no-store'}).then(r=>r.json());
+  if(result.status==='paid'){
+   title.textContent='お支払いを確認しました';
+   message.textContent='ご注文ありがとうございます。ご注文から10日以内に日本郵便で発送します。';
+  }else if(result.status==='failed'||result.status==='refunded'){
+   title.textContent='お支払いの状況をご確認ください';
+   message.textContent='決済または返金の状況を確認してください。';
+  }else{
+   title.textContent='お支払いを確認しています';
+   message.textContent='支払いの確定を待っています。確認できるまで、発送の手続きは始まりません。';
+  }
+ }catch{
+  title.textContent='確認に時間がかかっています';
+  message.textContent='決済状況を取得できませんでした。重ねて購入せず、時間をおいて確認してください。';
+ }
+})();
+</script></body></html>
