@@ -149,6 +149,22 @@ window.Commerce = (() => {
   async function startCheckout() {
     const cfg = Catalog.shop.commerce;
     const payload = buildPayload();
+    if (cfg.provider === 'stripe') {
+      if (!cfg.stripe?.checkoutApiUrl || payload.market !== 'JP') return { error: 'checkout_unavailable' };
+      const endpoint = new URL('/api/checkout', cfg.stripe.checkoutApiUrl);
+      if (endpoint.protocol !== 'https:' && endpoint.hostname !== 'localhost') return { error: 'checkout_unavailable' };
+      const response = await fetch(endpoint.href, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ market: payload.market,
+          lines: payload.lines.map(l => ({ productId: l.productId, size: l.size, quantity: l.quantity })),
+          couponCode: Coupon.code }),
+      });
+      const result = await response.json();
+      if (!response.ok) return { error: result.error === 'coupon_rejected' ? 'coupon_rejected' : 'checkout_unavailable' };
+      const checkoutUrl = new URL(result.url);
+      if (checkoutUrl.protocol !== 'https:' || !/^([a-z0-9-]+\.)*checkout\.stripe\.com$/.test(checkoutUrl.hostname)) return { error: 'checkout_unavailable' };
+      location.assign(checkoutUrl.href); return { redirected: true };
+    }
     if (cfg.provider === 'shopify' && cfg.shopify.storeDomain && cfg.shopify.storefrontAccessToken) {
       // 本番候補：Storefront API で Cart を作り、checkoutUrl（ホスト型）へ。カード情報は Shopify 側が受ける
       const q = `mutation cartCreate($input: CartInput!) { cartCreate(input: $input) { cart { id checkoutUrl discountCodes { code applicable } cost { subtotalAmount { amount currencyCode } totalAmount { amount currencyCode } } } userErrors { field message } warnings { code message } } }`;
@@ -164,6 +180,7 @@ window.Commerce = (() => {
       if (rejected.length) return { error: 'coupon_rejected', codes: rejected };   // Shopify が使えないと判断したコードは決済へ進めない
       location.href = cart.checkoutUrl; return { redirected: true };
     }
+    if (cfg.provider !== 'test') return { error: 'checkout_unavailable' };
     // テスト：隔離したテスト用チェックアウト画面へ全明細を渡す
     try { sessionStorage.setItem('grjd.checkout', JSON.stringify(payload)); } catch (e) {}
     return { payload };

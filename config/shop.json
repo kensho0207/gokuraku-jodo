@@ -2,10 +2,13 @@
   "_note": "本番前にオーナーが入力・承認する値。null は未登録。test で始まる値はテスト環境専用。",
   "mode": "test",
   "priceCurrency": "JPY",
-  "pricesIncludeTax": null,
+  "pricesIncludeTax": true,
   "taxRateForDonationCalc": 0.1,
   "commerce": {
     "provider": "test",
+    "stripe": {
+      "checkoutApiUrl": null
+    },
     "shopify": {
       "storeDomain": null,
       "storefrontAccessToken": null,
@@ -215,7 +218,7 @@
       ],
       "shipping": 0,
       "carrier": "日本郵便",
-      "dispatch": null,
+      "dispatch": "ご注文から10日以内に発送",
       "delivery": null,
       "duties": "none",
       "returnsUrl": null,
