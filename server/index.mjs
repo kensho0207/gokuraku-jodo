@@ -8,7 +8,7 @@ import Database from 'better-sqlite3';
 // Run on a private server with a persistent disk. Never put Stripe secrets in GitHub Pages.
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const env = process.env;
-for (const key of ['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'SITE_URL', 'DATABASE_PATH']) {
+for (const key of ['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'SITE_URL', 'DATABASE_PATH', 'SELLABLE_PRODUCT_IDS']) {
   if (!env[key]) throw new Error('Missing server setting: ' + key);
 }
 if (env.STRIPE_SECRET_KEY.startsWith('sk_live_') && env.ALLOW_LIVE_CHECKOUT !== 'yes') {
@@ -19,6 +19,8 @@ if (!['https:', 'http:'].includes(site.protocol)) throw new Error('Invalid SITE_
 if (site.protocol !== 'https:' && site.hostname !== 'localhost') throw new Error('HTTPS required');
 const stripe = new Stripe(env.STRIPE_SECRET_KEY);
 const products = new Map(JSON.parse(readFileSync(resolve(root, 'catalog/products.json'), 'utf8')).map(p => [p.id, p]));
+const sellableIds = new Set(env.SELLABLE_PRODUCT_IDS.split(',').map(id => id.trim()).filter(Boolean));
+if (!sellableIds.size || [...sellableIds].some(id => !products.has(id))) throw new Error('Invalid sellable product list');
 const shop = JSON.parse(readFileSync(resolve(root, 'config/shop.json'), 'utf8'));
 if (shop.pricesIncludeTax !== true || shop.markets.find(m => m.code === 'JP')?.shipping !== 0) {
   throw new Error('JP price and shipping settings must be confirmed');
@@ -30,8 +32,9 @@ db.exec('CREATE TABLE IF NOT EXISTS orders (session_id TEXT PRIMARY KEY, status 
 const insertOrder = db.prepare('INSERT INTO orders (session_id,status,items,created_at) VALUES (?,?,?,?)');
 const getOrder = db.prepare('SELECT status FROM orders WHERE session_id = ?');
 const seenEvent = db.prepare('INSERT OR IGNORE INTO stripe_events (id,received_at) VALUES (?,?)');
-const updateOrder = db.prepare('UPDATE orders SET status = ?, payment_intent = COALESCE(?,payment_intent) WHERE session_id = ?');
-const refundOrder = db.prepare('UPDATE orders SET status = ? WHERE payment_intent = ?');
+const updateOrder = db.prepare("UPDATE orders SET status = ?, payment_intent = COALESCE(?,payment_intent) WHERE session_id = ? AND status NOT IN ('paid','partially_refunded','refunded')");
+const markPaid = db.prepare("UPDATE orders SET status = 'paid', payment_intent = COALESCE(?,payment_intent) WHERE session_id = ? AND status NOT IN ('partially_refunded','refunded')");
+const refundOrder = db.prepare("UPDATE orders SET status = ? WHERE payment_intent = ? AND status IN ('paid','partially_refunded','refunded')");
 const checkoutBase = site.href.replace(/\/$/, '');
 
 function send(res, status, value, origin = '') {
@@ -49,7 +52,7 @@ function validate(input) {
   const lines = []; let total = 0;
   for (const item of input.lines) {
     const p = products.get(item.productId);
-    if (!p || !shop.sizes[p.style]?.includes(item.size) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 5 || !Number.isInteger(p.price) || p.price <= 0) throw new Error('invalid_item');
+    if (!p || !sellableIds.has(p.id) || !shop.sizes[p.style]?.includes(item.size) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 5 || !Number.isInteger(p.price) || p.price <= 0) throw new Error('invalid_item');
     total += p.price * item.quantity;
     lines.push({ productId: p.id, size: item.size, quantity: item.quantity, name: p.name + ' / ' + p.style + ' / ' + p.color + ' / ' + item.size, price: p.price });
   }
@@ -75,7 +78,7 @@ async function checkout(req, res, origin) {
       ...(discounts ? { discounts } : { allow_promotion_codes: true }),
       shipping_address_collection: { allowed_countries: ['JP'] },
       shipping_options: [{ shipping_rate_data: { type: 'fixed_amount', fixed_amount: { amount: 0, currency: 'jpy' }, display_name: '日本郵便・送料無料' } }],
-      success_url: checkoutBase + '/?stripe_session_id={CHECKOUT_SESSION_ID}',
+      success_url: checkoutBase + '/stripe-return.html?session_id={CHECKOUT_SESSION_ID}',
       cancel_url: checkoutBase + '/#bag',
     });
     insertOrder.run(session.id, 'pending', JSON.stringify(lines), new Date().toISOString());
@@ -90,8 +93,16 @@ async function webhook(req, res) {
     db.transaction(() => {
       if (!seenEvent.run(event.id, new Date().toISOString()).changes) return;
       const s = event.data.object;
-      if (event.type === 'checkout.session.completed') updateOrder.run(s.payment_status === 'paid' ? 'paid' : 'awaiting_payment', s.payment_intent || null, s.id);
-      if (event.type === 'checkout.session.async_payment_succeeded') updateOrder.run('paid', s.payment_intent || null, s.id);
+      if (event.type === 'checkout.session.completed') {
+        const result = s.payment_status === 'paid'
+          ? markPaid.run(s.payment_intent || null, s.id)
+          : updateOrder.run('awaiting_payment', s.payment_intent || null, s.id);
+        if (!result.changes && !getOrder.get(s.id)) throw new Error('Unknown checkout session');
+      }
+      if (event.type === 'checkout.session.async_payment_succeeded') {
+        const result = markPaid.run(s.payment_intent || null, s.id);
+        if (!result.changes && !getOrder.get(s.id)) throw new Error('Unknown checkout session');
+      }
       if (event.type === 'checkout.session.async_payment_failed' || event.type === 'checkout.session.expired') updateOrder.run('failed', s.payment_intent || null, s.id);
       if (event.type === 'charge.refunded') refundOrder.run(s.amount_refunded >= s.amount ? 'refunded' : 'partially_refunded', s.payment_intent);
     })();
@@ -111,8 +122,8 @@ http.createServer(async (req, res) => {
   if (path === '/api/checkout' && req.method === 'POST') return checkout(req, res, origin);
   if (path === '/api/order-status' && req.method === 'GET') {
     const id = new URL(req.url, 'http://localhost').searchParams.get('session_id');
-    return send(res, id && /^cs_(test|live)_[A-Za-z0-9]+$/.test(id) && getOrder.get(id) ? 200 : 404,
-      id && getOrder.get(id) ? { status: getOrder.get(id).status } : { error: 'not_found' }, origin);
+    const order = id && /^cs_(test|live)_[A-Za-z0-9]+$/.test(id) ? getOrder.get(id) : null;
+    return send(res, order ? 200 : 404, order ? { status: order.status } : { error: 'not_found' }, origin);
   }
   send(res, 404, { error: 'not_found' });
 }).listen(Number(env.PORT || 3000), () => console.log('Checkout server listening'));
