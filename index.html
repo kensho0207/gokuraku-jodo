@@ -7,7 +7,7 @@
 <meta name="description" content="極楽浄土。和のモチーフを背中に描いたパーカー、トレーナー、半袖Tシャツ、ロンTを柄ごとにご覧いただけます。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=design2">
 </head>
 <body>
 <a class="skip" href="#listView">Skip to product list</a>
@@ -22,6 +22,13 @@
 </header>
 
 <main id="home">
+      <div class="brand-words">
+        <h1 class="motto" id="motto"></h1>
+        <p class="motto-alt" id="mottoAlt"></p>
+        <p class="motto-body" id="mottoBody"></p>
+        <p class="motto-body alt" id="mottoBodyAlt"></p>
+      </div>
+
   <section class="stage" id="stage">
     <div class="stage-bg" aria-hidden="true"><div class="stage-light"></div><div class="stage-floor"></div></div>
     <div class="rack" id="rack" tabindex="0" role="listbox" aria-roledescription="rack">
@@ -51,12 +58,6 @@
 
     <!-- ブランドの言葉と柄のこだわり（未選択時から表示） -->
     <article class="brand" id="brand">
-      <div class="brand-words">
-        <h1 class="motto" id="motto"></h1>
-        <p class="motto-alt" id="mottoAlt"></p>
-        <p class="motto-body" id="mottoBody"></p>
-        <p class="motto-body alt" id="mottoBodyAlt"></p>
-      </div>
       <div class="brand-story">
         <h2 class="story-title" id="storyTitle"></h2>
         <p class="story-body" id="storyBody"></p>
@@ -74,6 +75,12 @@
       </div>
       <ul class="list-grid" id="listGrid"></ul>
     </section>
+    <dialog id="stylesDialog" aria-labelledby="stylesName" aria-describedby="stylesLabel">
+      <div class="chooser"><button id="stylesClose" type="button">×</button>
+        <h2 id="stylesName"></h2><p id="stylesLabel"></p>
+        <div id="styleRows"></div>
+      </div>
+    </dialog>
     <footer class="foot">
       <p id="footNote"></p>
       <p><a href="#donation" id="footDonation"></a> · <a href="#testlab" id="footLab"></a></p>
@@ -182,6 +189,6 @@
 <script src="js/commerce.js"></script>
 <script src="js/rack3d.js"></script>
 <script src="js/fit.js"></script>
-<script src="js/app.js"></script>
+<script src="js/app.js?v=design2"></script>
 </body>
 </html>
