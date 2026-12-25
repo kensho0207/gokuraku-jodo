@@ -337,10 +337,10 @@
     $('mottoBody').textContent = T('mottoBody'); $('mottoBodyAlt').textContent = I18N.other('mottoBody');
     const japanese = I18N.lang === 'ja';
     $('storyTitle').textContent = japanese ? '10％寄付' : '10% of sales donated';
-    $('storyBody').textContent = japanese ? '極楽浄土は毎月、商品売上の10%を寄付する方針です。寄付先は、お支払いが確定した購入者の投票で決めます。' : 'We plan to donate 10% of monthly merchandise sales. Customers with a confirmed payment can vote on where it goes.';
-    $('storyBodyAlt').textContent = japanese ? 'We plan to donate 10% of monthly merchandise sales. Buyers help choose the recipient.' : '毎月の商品売上の10%を寄付し、購入者の投票で寄付先を決める方針です。';
-    $('storyGiving').textContent = japanese ? '寄付の仕組み・候補を見る →' : 'How giving and voting work →';
-    $('storyNotes').textContent = japanese ? 'プレビュー期間中は候補と投票の流れをご覧いただけます。' : 'Explore the proposed recipients and voting process in this preview.';
+    $('storyBody').textContent = japanese ? '毎月の売り上げの10%を寄付' : '10% of monthly sales';
+    $('storyBodyAlt').hidden = true;
+    $('storyGiving').textContent = japanese ? '寄付先を選ぶ →' : 'Choose a cause →';
+    $('storyNotes').textContent = japanese ? '購入者投票で決定・現在はプレビュー' : 'Buyer vote · Preview';
     $('listTitle').textContent = I18N.lang === 'ja' ? `全${P.length}柄` : `${P.length} designs`;
     $('footNote').textContent = I18N.lang === 'ja' ? 'プレビュー版。実際の販売・決済・寄付はまだ行っていません。' : 'Preview. No real sales, payments or donations are processed yet.';
     $('footDonation').textContent = I18N.lang === 'ja' ? '10%寄付について' : 'About the 10% donation';
@@ -929,7 +929,7 @@
     }[st.state] || '';
     const tone = st.state === 'voted' ? 'ok' : (st.state === 'open' ? '' : 'wait');
     sec.innerHTML = `<h2 id="doneVoteTitle">${esc(LL('寄付先に投票', 'Vote for the donation'))} <span class="opt">${esc(LL('任意', 'optional'))}</span></h2>
-      <p class="muted">${esc(LL('毎月の商品売上（割引後・税抜）の10%を寄付します。お支払いが確定したご注文につき1票で、最も票が多い団体に寄付します。', 'We donate 10% of monthly merchandise sales (after discounts, excluding tax). Each paid order has one vote; the organization with the most votes receives the donation.'))}</p>
+      <p class="muted">${LL('毎月の売り上げの10%を寄付｜画像はイメージ','10% of monthly sales · Illustrative images')}</p>
       <p class="vote-state ${tone}" id="doneVoteState" role="status" tabindex="-1">${flash ? esc(T('voteDone')) + ' ' : ''}${esc(msg)}</p>
       <ul class="pick-list" id="doneVoteList">${cs.map(c => `<li class="${chosen === c.id ? 'chosen' : ''}" data-c="${esc(c.id)}">
           <div class="pl-text"><strong>${esc(nm(c))}</strong><span>${esc(I18N.lang === 'ja' ? c.aboutJa : c.aboutEn)}</span><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(T('officialSite'))} ↗</a></div>
@@ -970,7 +970,7 @@
     box.innerHTML = `<p class="test-banner">${esc(T('testBanner'))}</p>
       <h1 class="co-title" id="voteTitle" tabindex="-1">${esc(T('voteTitle'))} — ${esc(month)}</h1>
       <p>${esc(T('donateLong'))}</p>
-      ${chk.ok ? `<form id="voteForm"><ul class="vote-list">${cs.map(c => `<li><label><input type="radio" name="c" value="${esc(c.id)}"><span><strong>${esc(I18N.lang === 'ja' ? c.nameJa : c.nameEn)}</strong><br><span class="muted">${esc(I18N.lang === 'ja' ? c.aboutJa : c.aboutEn)}</span><br><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(T('officialSite'))} ↗</a></span></label></li>`).join('')}</ul>
+      ${chk.ok ? `<form id="voteForm"><ul class="vote-list giveVote">${cs.map(c => `<li data-c="${esc(c.id)}"><label><input type="radio" name="c" value="${esc(c.id)}"><span><strong>${esc(I18N.lang === 'ja' ? c.nameJa : c.nameEn)}</strong><br><span class="muted">${esc(I18N.lang === 'ja' ? c.aboutJa : c.aboutEn)}</span><br><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(T('officialSite'))} ↗</a></span></label></li>`).join('')}</ul>
         <p class="err" id="voteErr" role="alert"></p>
         <button type="submit" class="btn btn-light" id="voteSubmit">${esc(T('voteSubmit'))}</button></form>`
         : `<div class="note-box"><p>${esc(err[chk.error] || T('voteInvalid'))}</p></div>`}
@@ -995,8 +995,16 @@
     const tally = Server.tally(month);
     const cs = Catalog.shop.donation.months[month].candidates;
     const reps = Object.values(Server.db.reports || {});
-    $('donationBody').innerHTML = `<h1 class="co-title" id="donTitle" tabindex="-1">${esc(L('毎月の商品売上の10%を寄付', '10% of monthly merchandise sales'))}</h1>
-      <p>${esc(T('donateLong'))}</p><p>${esc(T('donateCost'))}</p>
+    $('donationBody').innerHTML = `<h1 id="donTitle" tabindex="-1">${L('毎月の売り上げの<em>10%</em>を寄付','<em>10%</em> of monthly sales')}</h1>
+      <h2 class="giveH">${L('寄付先を選ぶ','Choose a cause')}</h2>
+      <div class="giveGrid">${cs.map((c,i)=>`<button class="giveCard" type="button" data-c="${esc(c.id)}" aria-pressed="false">
+      <small>0${i+1}　${L(['動物愛護','教育支援','災害支援'][i],['Animal welfare','Education','Disaster relief'][i])}</small>
+      <strong>${esc(L(c.nameJa.replace(/^公益財団法人 |^認定NPO法人/,''),({jspca:'JSPCA',katariba:'Katariba',pwj:'Peace Winds Japan'})[c.id]||c.nameEn))}</strong>
+      <b>${L('選ぶ →','Choose →')}</b></button>`).join('')}</div>
+      <div id="giveInfo" aria-live="polite"></div>
+      <p class="giveNote">${L('候補案・画像はイメージ｜投票は購入後に1回','Proposed recipients · Illustrative images · One vote per paid order')}</p>
+      <details class="giveMore"><summary>${L('寄付の仕組み・活動報告','How it works & reports')}</summary>
+      <p>${esc(T("donateCost"))}</p>
       <div class="note-box"><h3>${esc(L('集計方法（初期案・開始前に確定）', 'How it is calculated (draft, to be confirmed before launch)'))}</h3>
         <ul style="margin:0;padding-left:1.2em;font-size:13px">
           <li>${esc(L('対象：日本時間の暦月に入金・売上確定した商品代金（税抜）。値引き・返金を反映。送料・別徴収の税・関税は含めません。', 'Basis: merchandise sales confirmed in each calendar month (JST), excluding tax, after discounts and refunds. Shipping, separately collected taxes and duties are excluded.'))}</li>
@@ -1007,10 +1015,19 @@
         </ul></div>
       <h2 style="font-size:14px;letter-spacing:.14em">${esc(T('candidatesProposal'))} — ${esc(month)}</h2>
       <ul class="cand">${cs.map(c => `<li><strong>${esc(I18N.lang === 'ja' ? c.nameJa : c.nameEn)}</strong><span>${esc(I18N.lang === 'ja' ? c.aboutJa : c.aboutEn)}</span><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(T('officialSite'))} ↗</a> <span class="muted">${esc(T('publicTally'))}: ${tally[c.id] || 0}（${esc(T('statusCollecting'))}・test）</span></li>`).join('')}</ul>
-      <p class="muted" style="font-size:12.5px">${esc(T('noCandidatesVote'))}</p>
+
       <h2 style="font-size:14px;letter-spacing:.14em;margin-top:26px">${esc(L('活動報告', 'Reports'))}</h2>
       ${reps.length ? `<table class="tbl"><thead><tr><th>${L('対象月', 'Month')}</th><th class="r">${L('対象額', 'Eligible')}</th><th class="r">10%</th><th>${L('選定先', 'Recipient')}</th><th>${L('状態', 'Status')}</th></tr></thead><tbody>${reps.map(r => `<tr><td>${esc(r.month)} (test)</td><td class="r">${yen(r.eligible)}</td><td class="r">${yen(r.amount)}</td><td>${esc(r.recipients.map(x => x.id + ' ' + yen(x.amount)).join(', ') || '—')}</td><td>${esc(r.status === 'awaiting_transfer' ? T('statusAwaiting') : r.status)}</td></tr>`).join('')}</tbody></table>` : `<p class="muted">${esc(L('寄付は開始前です。実施後に送金額・日付・結果を掲載します。', 'Donations have not started yet. Amounts, dates and results will be posted once they begin.'))}</p>`}
-      <p><button type="button" class="back" data-back-home>${esc(T('backToRack'))}</button></p>`;
+      </details>      <p><button type="button" class="back" data-back-home>${esc(T('backToRack'))}</button></p>`;
+    const cards = $('donationBody').querySelectorAll('.giveCard');
+    cards.forEach((btn,i)=>btn.onclick=()=>{
+      const c=cs[i];
+      cards.forEach(b=>{
+        b.setAttribute('aria-pressed',String(b===btn));
+        b.querySelector('b').textContent=b===btn?L('✓ 選択中','✓ Selected'):L('選ぶ →','Choose →');
+      });
+      $('giveInfo').innerHTML=`<strong>${esc(L(c.nameJa,c.nameEn))}</strong> · <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(T('officialSite'))} ↗</a><br>${esc(L(c.aboutJa,c.aboutEn))}<br>${L('プレビューのため票は入りません。','Preview only. No vote recorded.')}`;
+    });
     $('donationBody').querySelector('[data-back-home]').addEventListener('click', goBack);
     $('donTitle').focus({ preventScroll: true });
   }
