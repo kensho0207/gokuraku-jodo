@@ -1,0 +1,29 @@
+#donationBody{max-width:720px}
+#donTitle,.giveH{text-align:center;line-height:1.35;margin:0;color:#fff5df;font-family:serif}
+#donTitle{font-size:clamp(16px,4.7vw,26px);letter-spacing:.02em}
+#donTitle em{font:italic 1.65em Georgia;color:#ffca72;margin:0 .1em}
+.giveH{font-size:clamp(26px,7.5vw,40px);letter-spacing:.09em;margin:4px 0 16px}
+.giveGrid{display:grid;gap:12px}
+[data-c=jspca]{--strip:0%}
+[data-c=katariba]{--strip:50%}
+[data-c=pwj]{--strip:100%}
+.giveCard,#doneVoteList li,.giveVote li{
+background:linear-gradient(90deg,#090807ed,#09080785 45%,transparent 78%),url('giving.webp') center var(--strip,0%) / 100% 300% no-repeat;
+display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative;
+width:100%;aspect-ratio:3.04;border:1px solid #aa8f62;border-radius:10px;padding:10px 5%;color:#fff;text-align:left;gap:5px;line-height:1.3;overflow:hidden}
+.giveCard{cursor:pointer;transition:border-color .2s}
+.giveCard small{color:#ffd78d;letter-spacing:.15em;font:bold 12px/1.3 sans-serif}
+.giveCard strong,#doneVoteList strong{font:600 clamp(16px,4.8vw,30px)/1.35 serif;text-shadow:0 2px 6px #000;max-width:80%}
+.giveCard b,#doneVoteList .pick-btn{background:linear-gradient(110deg,#ffd884,#ffeecb);color:#281804;font:bold 13px/1.2 sans-serif;padding:7px 20px;border-radius:30px;border:0;min-height:0}
+.giveCard:hover,.giveCard[aria-pressed=true],#doneVoteList li.sel,.giveVote li:has(:checked){border-color:#ffcf70;box-shadow:inset 0 0 0 2px #ffcf70,0 0 16px #ffbe4626}
+.giveCard[aria-pressed=true] b,#doneVoteList .pick-btn[aria-pressed=true]{background:#cf4324;color:white}
+.giveNote,#giveInfo,.giveMore{font-size:13px;line-height:1.7;color:#c6bdae;margin-top:14px}
+#giveInfo strong,#giveInfo a{color:#ffdf9f}
+.giveMore summary{padding:13px 0;border-block:1px solid #555;cursor:pointer;color:#fff}
+#doneVoteList .pl-text span,#doneVoteList .pl-text a,.giveVote label span span,.giveVote label a,.giveVote br{display:none}
+#doneVoteList .pick-btn:after{content:"";position:absolute;inset:0}
+#doneVoteList .pl-text,.giveVote label{max-width:72%}
+.giveVote li label{color:white;background:none;border:none;cursor:pointer}
+.giveVote li label:after{content:"";position:absolute;inset:0}
+#doneVoteList li:focus-within,.giveVote li:focus-within{outline:2px solid white}
+#storyBodyAlt[hidden]{display:none}
