@@ -26,7 +26,13 @@ addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue)
 })();
 function labelFilm(){
  const ja=document.documentElement.lang==='ja';
- document.querySelector('#filmNote').textContent=ja?'支援活動のイメージ映像（AI生成）':'Illustrative footage · AI-generated';
- document.querySelector('#givingFilm').setAttribute('aria-label',ja?'動物愛護・教育・災害支援':'Animal welfare, education and disaster relief');
+ document.querySelector('#filmNote').textContent=ja?'着用イメージ（AI生成）':'Lookbook · AI-generated';
+ document.querySelector('#givingFilm').setAttribute('aria-label',ja?'極楽浄土 パーカー着用イメージ':'GRJD hoodie lookbook');
 }
 new MutationObserver(labelFilm).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});labelFilm();
+(()=>{
+const sound=document.getElementById('soundLook'),v=document.getElementById('givingFilm');
+function label(){sound.textContent=(document.documentElement.lang==='ja'?'音声 ':'Sound ')+(v.muted?'ON':'OFF')}
+sound.onclick=()=>{v.muted=!v.muted;label()};
+new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});label();
+})();
