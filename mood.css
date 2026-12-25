@@ -1,0 +1,9 @@
+#home{isolation:isolate}
+#home:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 78% 12%,var(--glow,#463739),transparent 67%),linear-gradient(150deg,#101013 15%,var(--shade,#21191a));}
+#stage .stage-bg{background:linear-gradient(transparent,#09080a66,transparent)}
+#stage .stage-floor{opacity:.25}
+#brand .brand-story{max-width:920px}
+#givingFilm{display:block;width:100%;aspect-ratio:1280/420;object-fit:cover;border-radius:6px;background:#100e0f;margin:16px auto 6px}
+#brand figcaption{font-size:11px;color:#d3c6b2;text-align:right}
+#brand figure{margin:0}
+#filmToggle{margin-right:10px;color:#fff1dc;background:#151419;border:1px solid #877862;border-radius:100px;min-width:44px;min-height:36px;cursor:pointer}

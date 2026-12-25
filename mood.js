@@ -1,0 +1,32 @@
+(()=>{
+const home=document.querySelector('#home'), film=document.querySelector('#givingFilm'), toggle=document.querySelector('#filmToggle'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const stops=[[55,45,49],[99,59,31],[32,48,79],[63,32,50],[24,62,58],[65,43,29],[30,25,39]];
+let raf=0,visible=false,manual=null;
+function play(){
+ const on=visible&&!document.hidden&&!document.body.classList.contains('in-view')&&(manual??!reduce.matches);
+ if(on)film.play().catch(()=>{});else film.pause();
+}
+function icon(){toggle.textContent=film.paused?'▶':'Ⅱ';toggle.setAttribute('aria-label',document.documentElement.lang==='ja'?(film.paused?'動画を再生':'動画を停止'):(film.paused?'Play':'Pause'))}
+toggle.onclick=()=>{manual=film.paused;play()};
+film.onplay=film.onpause=icon;icon();
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;play()}).observe(film);
+new MutationObserver(play).observe(document.body,{attributes:true,attributeFilter:['class']});
+document.addEventListener('visibilitychange',play);
+function paint(){
+ raf=0;
+ let y=scrollY,mid=Math.max(1,film.getBoundingClientRect().top+y+film.offsetHeight/2-innerHeight/2);
+ let end=Math.max(mid+1,home.offsetHeight-innerHeight);
+ let p=reduce.matches?0:Math.max(0,Math.min(6,y<=mid?y/mid:1+5*(y-mid)/(end-mid)));
+ let i=Math.min(5,Math.floor(p)),mix=stops[i].map((v,j)=>Math.round(v+(p-i)*(stops[i+1][j]-v)));
+ home.style.setProperty('--glow','rgb('+mix.join(',')+')');
+ home.style.setProperty('--shade','rgb('+mix.map(v=>Math.round(v*.52)).join(',')+')');
+}
+function queue(){if(!raf)raf=requestAnimationFrame(paint)}
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);new ResizeObserver(queue).observe(home);reduce.addEventListener('change',()=>{queue();play()});paint();
+})();
+function labelFilm(){
+ const ja=document.documentElement.lang==='ja';
+ document.querySelector('#filmNote').textContent=ja?'支援活動のイメージ映像（AI生成）':'Illustrative footage · AI-generated';
+ document.querySelector('#givingFilm').setAttribute('aria-label',ja?'動物愛護・教育・災害支援':'Animal welfare, education and disaster relief');
+}
+new MutationObserver(labelFilm).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});labelFilm();
