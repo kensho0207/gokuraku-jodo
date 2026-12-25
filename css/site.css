@@ -428,3 +428,49 @@ body.in-co .hdr { background: var(--floor); border-bottom: 1px solid var(--line)
   .pick-btn { min-width: 72px; }
   .bag-side { padding-bottom: calc(var(--footH, 300px) + 20px); }
 }
+
+/* Design-first collection */
+#home > .brand-words {padding:calc(var(--hdr) + 14px) 12px 8px;text-align:center}
+#home .motto {font:600 clamp(16px,4.9vw,30px)/1.5 var(--serif);letter-spacing:.045em;margin:0;text-wrap:balance}
+#home .motto-alt {font:14px/1.5 var(--serif);color:#ceaf83;margin:4px 0}
+#home .motto-body {display:none}
+#brand {display:block;text-align:center;padding:22px 0 32px}
+.brand-story {max-width:600px;margin:auto}
+#storyTitle {font:600 clamp(29px,6vw,41px)/1.4 var(--serif);letter-spacing:.08em;color:#e3c69c}
+#storyBody,#storyNotes {margin:10px auto;text-wrap:pretty}
+#storyBodyAlt {display:none}
+#storyGiving {display:flex;justify-content:center;align-items:center;min-height:54px;width:min(100%,420px);margin:18px auto 12px;text-decoration:none;background:#e4c79d;color:#191511;border-radius:5px;font:600 16px/1.5 var(--sans);padding:12px}
+#storyGiving:hover {background:#fae6c7}
+#designNav {gap:6px;grid-template-columns:1fr 2.5fr 1fr}
+#designNav button {justify-content:center;background:#211f20;border:1px solid #615748;border-radius:5px;min-height:54px}
+#designNav #designCurrent {border-color:#b69a74;background:#292520}
+#listGrid {grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
+#listGrid button {display:flex;flex-direction:column;align-items:stretch;border:1px solid #413a32;border-radius:5px}
+#listGrid button:hover,#listGrid button[aria-current=true]{border-color:#cbaa7a}
+#listGrid .n {font:500 17px/1.5 var(--serif);margin:8px 0 12px;text-align:center}
+#listGrid .action {margin-top:auto;display:grid;place-items:center;background:#302922;min-height:44px;font:13px var(--sans);border:1px solid #897356;color:#eed6af;border-radius:4px}
+#stylesDialog {background:#19181a;color:var(--ink);width:min(460px,94vw);max-width:94vw;max-height:90vh;max-height:90dvh;border:1px solid #736048;border-radius:12px;padding:0;overscroll-behavior:contain}
+#stylesDialog::backdrop {background:#050405cc}
+body:has(#stylesDialog[open]) {overflow:hidden}
+.chooser {padding:20px 16px}
+#stylesClose {float:right;background:#2e2b29;color:var(--ink);font:26px var(--sans);width:44px;height:44px;border-radius:50%;border:1px solid #736048;cursor:pointer}
+#stylesName {margin:0 48px 0 0;font:500 24px/1.45 var(--serif)}
+#stylesLabel {margin:5px 0 18px;color:#d8bd94;font:14px var(--sans)}
+#styleRows>div {display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr));align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}
+#styleRows strong {font:500 14px/1.4 var(--sans);overflow-wrap:anywhere}
+#styleRows button {display:grid;justify-items:center;gap:2px;background:#292628;color:var(--ink);border:1px solid #625649;border-radius:5px;font:14px var(--sans);padding:5px;cursor:pointer}
+#styleRows button:hover,#styleRows button:focus-visible {border-color:#e4c79d;background:#3a332c}
+#styleRows small {color:#dcc398}
+#styleRows img {width:64px;max-width:100%;aspect-ratio:1;object-fit:contain}
+#dStyle .opt,#dColor .opt {min-height:46px;border-color:#817361}
+#dStyle .opt[aria-pressed=true],#dColor .opt[aria-pressed=true] {background:#eee5d6;color:#161515;box-shadow:none}
+@media(max-width:650px){
+ #listGrid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #listGrid button {padding:6px}
+ #listGrid .n {font-size:15px}
+ #listGrid .action {font-size:12px}
+ #designNav button {flex-direction:column;gap:1px;font-size:15px}
+ #designNext span {order:-1}
+ #designNav small {font-size:11px}
+ #storyBody {font-size:14px}
+}
