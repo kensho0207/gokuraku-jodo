@@ -15,7 +15,7 @@
   const LL = (ja, en) => I18N.lang === 'ja' ? ja : en;
   const jstDate = (ts, withTime) => { const d = new Date(ts + 9 * 3600e3); const y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, day = d.getUTCDate(), hh = String(d.getUTCHours()).padStart(2, '0'), mm = String(d.getUTCMinutes()).padStart(2, '0');
     return I18N.lang === 'ja' ? `${y}年${m}月${day}日${withTime ? ` ${hh}:${mm}` : ''}` : `${d.toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' })}${withTime ? ` ${hh}:${mm} JST` : ''}`; };
-  let P = [], N = 0, byId = {};
+  let allProducts = [], P = [], N = 0, byId = {};
   const view = { name: 'home', id: null, pushed: false };
 
   /* ================= ラック ================= */
@@ -29,7 +29,7 @@
 
   function layout() {
     const W = innerWidth, H = innerHeight, mobile = W <= 760;
-    const hdr = mobile ? 54 : 60;
+    const hdr = 12;
     const S = Math.round(mobile ? Math.min(W * 0.80, H * 0.45) : Math.min(H * 0.60, W * 0.34));
     const railY = Math.round(hdr + (mobile ? 14 : 22));
     const rackH = Math.round(railY + S * 0.99 + (mobile ? 26 : 30));
@@ -99,7 +99,7 @@
     };
     requestAnimationFrame(loop);
   }
-  function saveRack() { ss.set('grjd.rack.wa1', { slot: rack.pos / rack.geo.pitch, sel: rack.sel, open: rack.open, flip: rack.flip, y: Math.round(scrollY) }); }
+  function saveRack() { ss.set('grjd.rack.design2', { slot: rack.pos / rack.geo.pitch, sel: rack.sel, open: rack.open, flip: rack.flip, y: Math.round(scrollY) }); }
 
   const groupKey = p => p.design || p.id;
   const groupTitle = p => {
@@ -168,7 +168,7 @@
     requestAnimationFrame(step);
   }
   function nearestSlotOf(id) {
-    const i = byId[id].index;
+    const i = P.findIndex(p => groupKey(p) === groupKey(byId[id]));
     const base = rack.sel !== null ? rack.sel : Math.round(rack.pos / rack.geo.pitch);
     const d = mod(i - base, N);
     return d <= N / 2 ? base + d : base + d - N;
@@ -224,10 +224,10 @@
         e.preventDefault();
         const base = rack.sel ?? Math.round(rack.pos / rack.geo.pitch);
         select(base + (e.key === 'ArrowRight' ? 1 : -1), true);
-      } else if (e.key === 'Enter' && rack.sel !== null) { e.preventDefault(); openDetail(P[mod(rack.sel, N)].id); }
+      } else if (e.key === 'Enter' && rack.sel !== null) { e.preventDefault(); chooseDesign(P[mod(rack.sel, N)]); }
     });
   }
-  $('pickGo').addEventListener('click', () => { if (rack.sel !== null) openDetail(P[mod(rack.sel, N)].id); });
+  $('pickGo').addEventListener('click', () => { if (rack.sel !== null) chooseDesign(P[mod(rack.sel, N)]); });
   function tap(cx, cy) {
     const r = rack.el.getBoundingClientRect(), y = cy - r.top, g = rack.geo;
     if (y < g.railY - 10 || y > g.railY + g.S) return;
@@ -319,7 +319,7 @@
     $('pickName').textContent = I18N.name(p);
     $('pickSub').textContent = [I18N.altName(p), T(p.color), T(p.style)].filter(Boolean).join(' · ');
     $('pickPrice').textContent = yen(p.price);
-    $('pickGo').textContent = T('view');
+    $('pickGo').textContent = LL('アイテムを選ぶ','Choose style');
     if (pick.dataset.id !== p.id || pick.dataset.lang !== I18N.lang) { mediaInto($('pickMedia'), p, { fade: !!pick.dataset.id }); pick.dataset.id = p.id; pick.dataset.lang = I18N.lang; }
     $('listGrid').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', String(b.dataset.id === p.id)));
   }
@@ -336,12 +336,12 @@
     $('motto').textContent = T('motto'); $('mottoAlt').textContent = I18N.other('motto');
     $('mottoBody').textContent = T('mottoBody'); $('mottoBodyAlt').textContent = I18N.other('mottoBody');
     const japanese = I18N.lang === 'ja';
-    $('storyTitle').textContent = japanese ? '一着からつながる寄付' : 'Giving through each piece';
+    $('storyTitle').textContent = japanese ? '10％寄付' : '10% of sales donated';
     $('storyBody').textContent = japanese ? '極楽浄土は毎月、商品売上の10%を寄付する方針です。寄付先は、お支払いが確定した購入者の投票で決めます。' : 'We plan to donate 10% of monthly merchandise sales. Customers with a confirmed payment can vote on where it goes.';
     $('storyBodyAlt').textContent = japanese ? 'We plan to donate 10% of monthly merchandise sales. Buyers help choose the recipient.' : '毎月の商品売上の10%を寄付し、購入者の投票で寄付先を決める方針です。';
     $('storyGiving').textContent = japanese ? '寄付の仕組み・候補を見る →' : 'How giving and voting work →';
     $('storyNotes').textContent = japanese ? 'プレビュー期間中は候補と投票の流れをご覧いただけます。' : 'Explore the proposed recipients and voting process in this preview.';
-    $('listTitle').textContent = I18N.lang === 'ja' ? `全${P.length}商品` : `All ${P.length} items`;
+    $('listTitle').textContent = I18N.lang === 'ja' ? `全${P.length}柄` : `${P.length} designs`;
     $('footNote').textContent = I18N.lang === 'ja' ? 'プレビュー版。実際の販売・決済・寄付はまだ行っていません。' : 'Preview. No real sales, payments or donations are processed yet.';
     $('footDonation').textContent = I18N.lang === 'ja' ? '10%寄付について' : 'About the 10% donation';
     $('footLab').textContent = T('testAdmin');
@@ -353,38 +353,78 @@
     buildList(); syncPick(); syncNav(); updateBagCount();
     if (view.name !== 'home') route(true);
   }
+  function representatives(products) {
+    const groups = new Map();
+    for (const p of products) {
+      const key = groupKey(p);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(p);
+    }
+    const whites = [3,4,12,14,19], tees = [2,4,9,13,14,19];
+    return Array.from(groups.values(), (group, index) => {
+      const no = group[0].waNo;
+      const style = tees.includes(no) ? 'tee' : 'hoodie';
+      const color = whites.includes(no) ? 'white' : 'black';
+      const choice = group.find(p => p.style === style && p.color === color)
+        || group.find(p => p.style === style)
+        || group.find(p => p.style === 'tee' || p.style === 'hoodie') || group[0];
+      return { ...choice, index };
+    });
+  }
+  function chooseDesign(p) {
+    const dialog = $('stylesDialog'), rows = $('styleRows');
+    $('stylesName').textContent = groupTitle(p);
+    $('stylesLabel').textContent = LL('アイテムと色を選ぶ','Choose style and color');
+    $('stylesClose').setAttribute('aria-label', LL('閉じる','Close'));
+    rows.replaceChildren();
+    const group = allProducts.filter(q => groupKey(q) === groupKey(p));
+    for (const style of new Set(group.map(q => q.style))) {
+      const items = group.filter(q => q.style === style);
+      const row = document.createElement('div');
+      const label = document.createElement('strong');
+      label.textContent = T(style);
+      row.append(label);
+      for (const q of items) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.innerHTML = '<img alt=""><span></span><small></small>';
+        b.querySelector('img').src = Catalog.tex(q.id,q.rackView);
+        b.querySelector('span').textContent = T(q.color);
+        b.querySelector('small').textContent = yen(q.price);
+        b.setAttribute('aria-label', [variant(q), yen(q.price)].join(' · '));
+        b.onclick = () => { dialog.close(); openDetail(q.id); };
+        row.append(b);
+      }
+      rows.append(row);
+    }
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  $('stylesClose').onclick = () => $('stylesDialog').close();
+  $('stylesDialog').onclick = e => {
+    if (e.target === $('stylesDialog')) e.target.close();
+  };
   function buildList() {
-    const ul = $('listGrid'), jump = $('designJump'); ul.innerHTML = '';
-    const jumpLabel = LL('柄を選ぶ','Jump to design');
+    const ul = $('listGrid'), jump = $('designJump'); ul.replaceChildren();
+    const jumpLabel = LL('柄を選ぶ','Choose design');
     jump.setAttribute('aria-label', jumpLabel);
     jump.replaceChildren(new Option(jumpLabel,''));
     jump.onchange = () => {
       if (!jump.value) return;
-      const heading = $(jump.value);
-      heading.scrollIntoView({block:'start'});
-      heading.nextElementSibling.querySelector('button').focus({preventScroll:true});
-      jump.value = '';
+      const p = byId[jump.value]; jump.value = '';
+      chooseDesign(p);
     };
-    P.forEach((p, i) => {
-      if (!i || groupKey(P[i-1]) !== groupKey(p)) {
-        const head = document.createElement('li'); head.className = 'design-heading'; head.id = 'group-' + i;
-        jump.add(new Option([code(p),groupTitle(p)].filter(Boolean).join('  '),head.id));
-        head.innerHTML = '<h3><small></small><span></span></h3>';
-        head.querySelector('small').textContent = code(p) || 'GRJD';
-        head.querySelector('span').textContent = groupTitle(p);
-        ul.append(head);
-      }
+    P.forEach(p => {
+      const title = groupTitle(p);
+      jump.add(new Option([code(p),title].filter(Boolean).join('  '),p.id));
       const li = document.createElement('li');
-      li.innerHTML = `<button type="button" data-id="${esc(p.id)}"><img src="${esc(Catalog.tex(p.id, p.rackView))}" alt="" loading="lazy"><span class="n"></span><span class="p"></span></button>`;
-      li.querySelector('.n').textContent = variant(p);
-      li.querySelector('button').setAttribute('aria-label', [groupTitle(p),variant(p),yen(p.price)].join(' · '));
-      li.querySelector('.p').textContent = yen(p.price);
-      li.querySelector('button').addEventListener('click', () => {
-        if (location.hash === '#list') history.replaceState(null,'',location.pathname + location.search);
-        select(nearestSlotOf(p.id));
-        scrollTo({ top: 0, behavior: reduce.matches || scrollY > innerHeight*2 ? 'auto' : 'smooth' });
-        rack.el.focus({preventScroll:true});
-      });
+      li.innerHTML = '<button type="button" aria-haspopup="dialog"><img alt="" loading="lazy"><span class="n"></span><span class="action"></span></button>';
+      const b = li.firstElementChild;
+      b.dataset.id = p.id;
+      b.querySelector('img').src = Catalog.tex(p.id,p.rackView);
+      b.querySelector('.n').textContent = title;
+      b.querySelector('.action').textContent = LL('アイテムを選ぶ','Choose style') + ' ＋';
+      b.onclick = () => chooseDesign(p);
       ul.append(li);
     });
   }
@@ -423,6 +463,7 @@
     if (!name) { $('home').removeAttribute('aria-hidden'); }
   }
   function route() {
+    if ($('stylesDialog').open) $('stylesDialog').close();
     updateCollectionLink();
     const r = parse();
     if (r.name !== 'detail') closeFitPanel();
@@ -431,8 +472,8 @@
       view.name = 'home';
       showOverlay(null);
       render();
-      if (r.name === 'list') $('listView').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
-      else if (was !== 'home') { const s = ss.get('grjd.rack.wa1'); if (s && Number.isFinite(s.y)) scrollTo(0, s.y); rack.el.focus({ preventScroll: true }); }
+      if (r.name === 'list' && was === 'home') $('listView').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
+      else if (was !== 'home') { const s = ss.get('grjd.rack.design2'); if (s && Number.isFinite(s.y)) scrollTo(0, s.y); rack.el.focus({ preventScroll: true }); }
       return;
     }
     if (view.name === 'home') {
@@ -447,7 +488,7 @@
   }
   addEventListener('popstate', () => route());
   addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
+    if (e.key !== 'Escape' || $('stylesDialog').open) return;
     if (!$('dFitPanel').hidden) { closeFitPanel(); return; }
     if (view.name !== 'home') goBack();
   });
@@ -500,7 +541,7 @@
     }
     const active = [...th.children].find(b => b.dataset.face === prior) || th.firstElementChild;
     if (active.dataset.face === 'cg0') active.setAttribute('aria-pressed','true'); else active.click();
-    const group = p.design ? P.filter(q => q.design === p.design) : [];
+    const group = p.design ? allProducts.filter(q => q.design === p.design) : [];
     opts('dColor', 'dColorGroup', group, 'color', p);
     opts('dStyle', 'dStyleGroup', group, 'style', p);
     const sz = $('dSize'); sz.innerHTML = '';
@@ -523,7 +564,8 @@
     const values = [...new Set(group.map(q => q[key]))];
     wrap.hidden = values.length < 2; list.innerHTML = '';
     values.forEach(v => {
-      const target = group.find(q => q[key] === v && ['color', 'style'].every(k => k === key || q[k] === p[k]));
+      const target = group.find(q => q[key] === v && ['color', 'style'].every(k => k === key || q[k] === p[k])) ||
+        (key === 'style' && group.find(q => q.style === v));
       const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = T(v);
       b.setAttribute('aria-pressed', String(p[key] === v)); b.disabled = !target;
       b.addEventListener('click', () => { if (target && target.id !== p.id) go('#item-' + target.id, true); });
@@ -823,10 +865,10 @@
     if (!owned.size) {
       box.innerHTML = heading + '<p>' + (ja ? '購入者の方は、入金確定後にラックを開けます。' : 'Your rack opens after a confirmed purchase.') + '</p>' + back;
     } else {
-      const slots = P.map(p => owned.has(p.id)
+      const slots = allProducts.map(p => owned.has(p.id)
         ? '<li><a href="#item-' + esc(p.id) + '"><img src="catalog/' + esc(p.collectionImage || ('collection/' + p.id + '.webp')) + '" alt=""><span>' + esc(fullName(p)) + '</span></a></li>'
         : '<li class="unowned" aria-label="' + (ja ? '未所持' : 'Uncollected') + '"><span aria-hidden="true">?</span></li>');
-      box.innerHTML = heading + '<p>' + owned.size + ' / ' + P.length + (ja ? ' 着をコレクション' : ' collected') + '</p><ul class="personal-rail">' + slots.join('') + '</ul>' + back;
+      box.innerHTML = heading + '<p>' + owned.size + ' / ' + allProducts.length + (ja ? ' 着をコレクション' : ' collected') + '</p><ul class="personal-rail">' + slots.join('') + '</ul>' + back;
       // 狭い画面では、最初に掛かっている服がレールの中央に来るように送る。
       const rail = box.querySelector('.personal-rail'), first = rail.querySelector('a');
       if (first) {
@@ -1029,10 +1071,13 @@
   addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (!rack.geo) return; rack.motion++; const c = rack.sel ?? rack.pos / rack.geo.pitch; layout(); rack.pos = c * rack.geo.pitch; rack.slots.clear(); render(); }, 80); });
 
   Catalog.load().then(({ products }) => {
-    P = products; N = P.length; P.forEach(p => byId[p.id] = p);
+    allProducts = products;
+    products.forEach(p => byId[p.id] = p);
+    P = representatives(products);
+    N = P.length;
     I18N.set(I18N.lang);
     Cart.load(byId); Market.init(I18N.lang);
-    const saved = ss.get('grjd.rack.wa1');
+    const saved = ss.get('grjd.rack.design2');
     rack.three = !/[?&]no3d\b/.test(location.search) && Rack3D.init(rack.cv, P, Catalog.geo, Catalog.BASE, () => render());
     layout();
     if (!rack.three) build2d();
