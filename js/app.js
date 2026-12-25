@@ -102,13 +102,17 @@
   function saveRack() { ss.set('grjd.rack.design2', { slot: rack.pos / rack.geo.pitch, sel: rack.sel, open: rack.open, flip: rack.flip, y: Math.round(scrollY) }); }
 
   const groupKey = p => p.design || p.id;
-  const groupTitle = p => {
-    const names = {momotaro:['桃太郎','Momotaro'],oiran:['花魁','Oiran'],grjd:['定番ハイエナ','Classic Hyena'],coin:['金貨ハイエナ','Gold Coin Hyena']};
-    return names[p.design] ? LL(...names[p.design]) : I18N.name(p);
+  const titles = {
+    'wa-01':['花街夜曲','Pleasure Quarter Nocturne'],'wa-02':['雷響','Thunderwave'],'wa-03':['骸の夜奏','Bone Serenade'],'wa-04':['猫又録音帖','Nekomata Tapes'],
+    'wa-09':['狐火商店','Foxfire Market'],'wa-11':['狸急便','Tanuki Express'],'wa-12':['月兎茶房','Moon Hare Café'],'wa-13':['金裂般若','Golden Fracture'],
+    'wa-14':['夢見蝶','Dreamwing'],'wa-15':['時渡り鯉','Koi Across Time'],'wa-19':['鶴の糸','Crane Thread'],'wa-20':['風神滑走','Wind God Drift'],
+    yoi:['宵灯り','Dusk Lantern'],momotaro:['鬼ヶ島','Oni Island'],oiran:['花魁道中','Oiran Parade'],chochin:['夜行獣','Night Prowler'],
+    cash:['札喰い','Cash Eater'],grjd:['野性の笑み','Wild Grin'],coin:['黄金牙','Golden Fang']
   };
+  const groupTitle = p => I18N.name(p);
   const code = p => p.waNo ? String(p.waNo).padStart(2, '0') : '';
   const variant = p => [T(p.style), T(p.color)].filter(Boolean).join(' · ');
-  const fullName = p => p.waNo ? I18N.name(p) + ' · ' + variant(p) : I18N.name(p);
+  const fullName = p => I18N.name(p) + ' · ' + variant(p);
   let navState;
   function syncNav() {
     if (!rack.geo || !N) return;
@@ -1088,6 +1092,7 @@
   addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (!rack.geo) return; rack.motion++; const c = rack.sel ?? rack.pos / rack.geo.pitch; layout(); rack.pos = c * rack.geo.pitch; rack.slots.clear(); render(); }, 80); });
 
   Catalog.load().then(({ products }) => {
+    for(const p of products) if(titles[p.design]) [p.name,p.nameEn]=titles[p.design];
     allProducts = products;
     products.forEach(p => byId[p.id] = p);
     P = representatives(products);
